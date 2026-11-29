@@ -11,6 +11,9 @@ import {
   tokenCopyHint,
   codexConfigPath,
   hasCodexServer,
+  agyConfigPath,
+  withAgyServer,
+  withoutAgyServer,
   withClaudeServer,
   withCodexServer,
   withoutCodexServer,
@@ -96,6 +99,22 @@ describe('setup: client configs', () => {
     expect(piConfigPath('/h', { PI_CODING_AGENT_DIR: '/p' })).toBe('/p/mcp.json');
   });
 
+  it('adds and removes the agy entry, keeping user keys and other servers', () => {
+    const before = { mcpServers: { other: { command: 'x', disabled: false }, 'figma-agent': { disabledTools: ['t'], serverUrl: 'old', disabled: true } }, extra: 1 };
+    const added = withAgyServer(before, cmd);
+    expect(added.mcpServers?.['figma-agent']).toEqual({ disabledTools: ['t'], command: 'npx', args: ['-y', 'spec'], disabled: false });
+    expect(added.mcpServers?.other).toEqual(before.mcpServers.other);
+    expect(added.extra).toBe(1);
+    const removed = withoutAgyServer(added);
+    expect(removed.mcpServers?.['figma-agent']).toBeUndefined();
+    expect(removed.mcpServers?.other).toEqual(before.mcpServers.other);
+    expect(withoutAgyServer({})).toEqual({});
+  });
+
+  it('finds the agy config under ~/.gemini/config', () => {
+    expect(agyConfigPath('/h').replaceAll('\\', '/')).toBe('/h/.gemini/config/mcp_config.json');
+  });
+
   it('adds and removes the Claude Code user entry', () => {
     const added = withClaudeServer({ mcpServers: { other: {} }, numStartups: 3 }, cmd);
     expect(added.mcpServers?.['figma-agent']).toEqual({ type: 'stdio', command: 'npx', args: ['-y', 'spec'], env: {} });
@@ -156,7 +175,7 @@ describe('setup: Codex config.toml', () => {
 });
 
 describe('setup: paths and args', () => {
-  it('lists the three global skill folders', () => {
+  it('lists the global skill folders', () => {
     const dirs = skillTargets('/h', {}).map((t) => t.dir.replaceAll('\\', '/'));
     expect(dirs).toEqual(['/h/.claude/skills', '/h/.config/opencode/skills', '/h/.agents/skills']);
   });
@@ -182,7 +201,8 @@ describe('setup: paths and args', () => {
     expect(o.verbose).toBe(false);
     expect(parseArgs(['install', '--verbose']).verbose).toBe(true);
     expect(parseArgs([]).command).toBe('help');
-    expect(parseArgs(['doctor']).clients.size).toBe(4);
+    expect(parseArgs(['doctor']).clients.size).toBe(5);
+    expect([...parseArgs(['install', '--client', 'agy']).clients]).toEqual(['agy']);
   });
 });
 describe('staleNpxCopies', () => {
