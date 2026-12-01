@@ -7,16 +7,6 @@
 - figma-tool: trang HTML tĩnh — bấm chip ra 1 câu prompt chuẩn để sửa màn Figma theo mức L1–L4, kèm thư viện prompt mẫu theo màn
 - Người mới dán prompt là hình dung được kết quả; mẫu đã test xong mới gom thành công cụ chọn nhanh
 
-## Now
-
-- 🔵 **Q-17** P1 Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder
-  - done: npm run lint sạch, vitest 292 pass, commit+push dev/main+tag v1.6.27
-
-## Queue
-
-- ⬜ **Q-1** P0 Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai
-- ⬜ **Q-10** P2 Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt
-
 ## Memory
 
 - 📌 **M-3** P1 figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)
@@ -26,18 +16,19 @@
 
 - **L-1** ×1 [IMPORTANT: User invoked the "frontend-design" skill; follow its instructions. Full skill below.] # Frontend Design Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has
 - **L-2** ×1 Không phải lúc nào cũng tạo ảnh xóa nền đúng khong, chỉ nhắc đến dùng hki cần
+- **L-3** ×1 Release: luôn git fetch trước khi bump — origin/dev đã có v1.6.27 (agy installer) trong lúc local đang sửa 1.6.27; phải merge rồi bump 1.6.28, nếu không sẽ push hai trạng thái khác nhau dưới cùng version.
 
 ## Recently closed
 
-- ✅ **Q-4** figma-tool: tách Tông khỏi Phong cách, các hàng tự thu gọn (accordion) hiện tóm tắt lựa chọn — Orca browser: Màn/loại lên đầu; khối Link riêng (frame + màn mẫu) vào prompt; Phong cách và Tông tách hàng; accordion tự chuyển hàng, hàng mở có vạch + nền xanh; Bảng mẫu mở lưới nhóm theo màn, bấm mẫu là nạp và thu gọn; 390px không tràn
-- ✅ **Q-5** figma-tool: thêm loại 'Màn chức năng' + 4 mẫu L1–L4 — Orca browser: bấm Màn chức năng hiện 4 mẫu L1–L4, câu prompt đúng
-- ✅ **Q-6** figma-tool: nút reset form — Orca: điền link + chọn Home, bấm Làm lại → link trống, prompt về mặc định của Home
-- ✅ **Q-7** MCP INSTRUCTIONS: nhắc skill asset-generator (cut-out xoá nền) cạnh figma-ui-flow — build, typecheck, 290/290 test xanh; dist/server.mjs có câu asset-generator; version 1.6.24; lint src sạch (lỗi lint còn lại chỉ ở file .agentkit/.omp/.opencode/.pi chưa track)
-- ✅ **Q-8** Phát hành 1.6.24: MCP nhắc asset-generator chỉ khi cần ảnh xoá nền — 6f4f005 đã lên dev + main, tag v1.6.24 đã push; 290/290 test
-- ✅ **Q-9** Commit bộ desk (agent-work-kit) lên repo, 1.6.25 — 655c70c, 34 file, đã push dev/main, tag v1.6.25
-- ✅ **Q-11** figma-tool: thêm chế độ Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie (mỗi chế độ ra lệnh skill chuẩn + mẫu riêng) — Orca: 5 chế độ mới ra đúng lệnh skill; bấm mẫu, chip, gõ chữ, lưu mẫu, Làm lại đều chạy; clone đổi bố cục tự lên L3; ads diff trùng bản thì nhắc; Sửa màn giữ nguyên; console 0 lỗi
+- ⏹ **Q-1** Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai — Người dùng nói không cần test prompt mẫu trên màn thật
+- ✅ **Q-10** Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt — eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)
 - ✅ **Q-12** figma-tool Redesign: thêm tính chất chọn/nhập sẵn (kiểu app, nền tảng, cảm giác, màu, giữ, tham khảo, Image MCP, flow theo cách cũ/thử riêng) + chip tự thêm — Orca: mẫu start L4 ra đủ 'Đã chọn sẵn/Cảm giác/Màu/Giữ'; chọn muse2api thêm vào prompt; + Thêm 'Điện ảnh' vào Cảm giác và còn sau reload; build + section + thử riêng hiện Theme/Ảnh/Cảm giác/Màu/Tham khảo; sửa 'cTA' → 'CTA'
 - ✅ **Q-13** figma-tool: nút Copy EN — prompt tiếng Anh cho cả 6 chế độ — 62/62 mẫu (40 sửa màn + 22 chế độ khác) ra tiếng Anh không còn chữ Việt; Orca: Copy EN ở Sửa màn và Redesign copy đúng, toast báo, console 0 lỗi
 - ✅ **Q-14** figma-tool: tuỳ chọn Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP ảnh, prompt nhắc skill asset-generator + MCP đang mở — Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi
 - ✅ **Q-15** Phát hành 1.6.26: figma-tool.html — 77b6d96 trên dev/main, tag v1.6.26 đã push
 - ✅ **Q-16** MCP: tool mở figma-tool.html trong trình duyệt (Windows + macOS) — tool open_prompt_builder; test macOS mở thật; chưa commit
+- ✅ **Q-17** Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder — npm run lint sạch (13 parse error đã hết), vitest 294 pass sau merge, push dev+main ea1aa43, tag v1.6.28
+- ✅ **Q-18** figma-tool: thêm tùy chọn 'Hiểu chức năng & giá trị màn' ở mục Màn / loại, ghép vào prompt Sửa màn (VI+EN) — node --check OK; build() bật understand → câu VI+EN có mặt, tắt → prompt y như cũ; state.understand nằm trong state nên lưu/chia sẻ đi kèm
+- ✅ **Q-19** figma-tool: Phong cách ≥ 20 tùy chọn, 'Theo màn mẫu' lên đầu — BUILT.style 24 mục, [0]=ref; build() VI/EN cho neo-brutalism đúng
+- ✅ **Q-20** figma-tool: mọi hàng tùy chọn (Tông, Màu, Ảnh, Thay đổi, Giữ) có 'Theo màn mẫu' ở đầu — BUILT[g][0]=ref cho 6 hàng; build VI/EN đúng, Màn mẫu: [link] khi thiếu; 40 mẫu không lỗi
+- ✅ **Q-21** figma-tool Redesign app: Tham khảo + Flow/link lên đầu form, thêm 'Theo tham chiếu' ở Theme/Kiểu ảnh/Cảm giác/Màu — fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng

@@ -59,6 +59,7 @@ When unsure, use **New build** for the first screen of a set and **From template
 ## 4. Pass 0 — Prepare (nothing written)
 
 - **Screen contract** (`decision-playbook.md`), one line each: purpose, entry → exit, **one primary action**, information order, states. Key screens (onboarding, paywall, checkout, permission) add success signal + guardrail and a hypothesis. No purpose → don't draw the screen.
+- **Feeling** (`emotion-and-icons.md` §1–3), for key screens: 3 emotion words + 1 metaphor, and per main section its focal point (one tier-3 object or device) and which icons are tier 1 / 2 / 3 / 4.
 - Real content in the user's language. No lorem.
 - **Region map** with sizing, down to the blocks:
   ```
@@ -115,6 +116,7 @@ When unsure, use **New build** for the first screen of a set and **From template
 - [ ] Long-text and large-text stress cases don't overflow; the stress section has been deleted.
 - [ ] Tappable targets ≥ 44pt; exactly 1 primary CTA.
 - [ ] Repeated blocks are instances.
+- [ ] Key screens: each main section uses ≥ 2 depth devices and passes the squint test; status tags are native with live text (`emotion-and-icons.md` §3–4).
 - [ ] The final screenshot at `scale: 1` has been reviewed.
 
 ## 10. Moving to the next screen

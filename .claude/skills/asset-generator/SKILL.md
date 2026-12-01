@@ -158,6 +158,8 @@ Requirements: `pip install numpy pillow scipy`
 Confirm only what's missing: asset ID (`AST-###`), subject, style (match the project's design
 direction/tokens), main colors. Generate **one** image — no variants unless the user asks.
 
+**An existing asset to replace or restyle** (a redesign, "làm lại icon/asset này"): pass the original asset as the reference image (`image_paths` / `refImagePath`) to **keep its information value** — what the object is and says on that screen (a heart = love/favourite, a crown = rank/premium, a winged heart = a romantic pick), its role and recognisability. **Material and image style may change** to the project's direction (glass → clay, flat → 3D…): write the new material and style in the prompt, and say in it that the reference is for the subject and meaning only. Change the motif a little for a sibling app (a winged heart → a heart with a keyhole) so it does not read as a copy. Status tags with words (Hot, New, Top) are not cut-outs: build them natively with live text (`figma-ui-flow/references/process/emotion-and-icons.md` §3).
+
 ## Step 2 — Key color
 | Subject contains… | Key |
 |---|---|
