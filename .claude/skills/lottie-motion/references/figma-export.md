@@ -17,9 +17,10 @@ Steps:
    - **Lottie** — one animation, raw JSON, no built-in compression.
    - **dotLottie** — ZIP with animation(s), images/fonts where applicable; multiple animations per file.
    - **MP4 / WebM / GIF / SVG** — preview only, not the production asset.
-5. Set size and frame rate. Above 1920×1080 or 30 fps requires a paid plan.
+5. Set size **1×** (the frame is already @3x, §2.1) and frame rate. Above 1920×1080 or 30 fps requires a paid plan.
 6. Export. The file opens in a tab; download it.
-7. Save into `motion/<project>/assets/` with the motion ID, not `Frame 123`.
+7. Save as `motion/<project>/assets/<MOT-ID>.figma.json` (the agent gives the absolute path), not `Frame 123` in `~/Downloads`. When the user forgets, the agent copies the newest matching file from `~/Downloads`.
+8. Agent: `python3 scripts/figma_postprocess.py <MOT-ID>.figma.json <name>.json [--blend-normal]`, then `lottie_audit.py`, `motion_smooth.py --loop`, and check the embedded image size (≥ 3 × the displayed size).
 
 If the **Animated** tab or the Lottie/dotLottie option is missing, your Figma plan/build does not expose it. Update Figma, check the file permissions, or use the Python generator/LottieFiles path. Do not claim native export without seeing the format in the tab.
 
@@ -30,7 +31,9 @@ Lottie limitations from Figma:
 | Shaders | Unsupported; flat image |
 | Video | Unsupported; export MP4/WebM/GIF |
 | Angular gradients | Unsupported; flat image |
-| Drop shadows, noise, glass | Partial; appearance frozen at the first frame |
+| Drop shadows, noise, glass | Partial; appearance frozen at the first frame — bake into the image |
+| Images / image fills | Rasterised at 1× of the frame — draw the frame @3x |
+| Anything outside the frame | Cut at the frame edge — size the frame with a safe margin |
 | Text | Font-dependent; outline or bundle |
 | Masks/effects | Supported with runtime caveats; test |
 | Complex blend modes | Partial |
@@ -46,6 +49,18 @@ Lottie limitations from Figma:
 - [ ] Reduce-motion alternative exists.
 - [ ] Loop boundary is clean (first frame = last frame for loops).
 - [ ] The final frame equals the static screen.
+- [ ] Motion frame is a separate top-level frame on free canvas, drawn @3x, with a safe margin (§2.1); `render_frames.py --check --view 3` reports no touched edge.
+- [ ] Every keyframe of a track has the same easing (§4 Easing).
+- [ ] Animated layers are on Normal blend; shadows/glows are baked into the image.
+
+### 2.1 Motion frame: size, safe margin, @3x
+
+The export is the frame: whatever paints outside it is cut, and images are rasterised at the frame's 1× size.
+
+1. **Free spot.** Put the motion frame next to the design node; test the rectangle (with 20 px air) against the page's top-level nodes before creating it. Never resize a frame into its neighbours.
+2. **Safe margin per side** = shadow/glow extent (`figma-ui-flow/references/knowledge/traps.md` §6: top = blur + spread − y, bottom = blur + spread + y, sides = blur + spread ± x) + the motion's reach: translation on that side, `(scale − 1) × half size`, and for rotation `half diagonal × sin(angle)`. Round up and keep the static content centred where it was (record the offset, e.g. 96×72 inside 128×112 at (16, 20)).
+3. **@3x.** Build at 1× first, then remove every track, `frame.rescale(3)` (scales canvas, positions and sizes, not keyframes) and rewrite the timeline from the §4.1 table with `TRANSLATION_X/Y` × 3; `SCALE_*`, `ROTATION`, `OPACITY` unchanged. Image fills keep their source pixels; vectors stay vectors. Name it `MOT-ID · <name> (Lottie @3x W×H → view w×h)`.
+4. **Handoff.** Lottie canvas = 3 × view; the app sets the view to canvas / 3 with aspect-fit, and keeps the tap target at the static size.
 
 ## 3. Verify in Figma Motion
 
@@ -81,7 +96,10 @@ Lottie limitations from Figma:
 | `SCALE_XY` | Needs a `VECTOR` value; use `SCALE_X` + `SCALE_Y` (FLOAT) |
 | `TRANSLATION_X/Y` | Offset from the layer's static position (`baseValue` 0), not an absolute position |
 | `ROTATION` | Degrees, positive = counter-clockwise; origin = layer centre |
-| Easing | Set on a keyframe, it shapes the segment **from** that keyframe to the next; the last keyframe's easing is unused. Default is a cubic `(0.5, 0, 0.5, 1)` |
+| Easing | The API stores easing per keyframe and its docs read it as the segment **from** that key to the next. **The Lottie export applies the easing of the segment's end key instead** (MOT-001: ease-out → ease-in-out → ease-in came out as ease-in-out → ease-in → default, so the motion stopped and restarted). Use **one easing on every key** of a track; `CUSTOM_CUBIC_BEZIER` with `easingFunctionCubicBezier: {x1, y1, x2, y2}` is kept exactly. Default is a cubic `(0.5, 0, 0.5, 1)`. Check the export with `motion_smooth.py` (MECH = shifted easing) |
+| Image fills in the export | Rasterised at **1× of the frame** (86 pt → 88 px PNG + a 98.5 % scale): blurry on @2x/@3x screens. Draw the motion frame @3x (§2.1); `figma_postprocess.py --image` is the fallback |
+| Blend modes in the export | Kept as is (Screen → `bm 2`); partial on mobile. Set animated layers to `NORMAL` before export, or `figma_postprocess.py --blend-normal` |
+| Keyframe `e` | Not written (Lottie 5.7 reads the next key's `s`); fine for current runtimes; `figma_postprocess.py` adds it for old players |
 | Skew / perspective | No skew track. Fake a flat perspective quad with nested frames — see §4.2 |
 | `relativeTransform` with skew | Figma normalises the axes to unit length; put the scale into `width`/`height` |
 | Hidden layers | A `visible: false` layer stays hidden on the timeline; after toggling visibility for checks, restore it and re-scan the frame (`findAll(n => !n.visible)`) |
@@ -128,24 +146,27 @@ node.applyAnimationStyle(style.id, { type: 'CUSTOM', timelineOffset: 0 });
 
 ### 4.1 Write the whole timeline from one table
 
-Keep the choreography in one object (node id → property → `[t, value, easing]`), clear every track in the frame, then write all of it. Re-running it is idempotent; editing one track by hand is how stray keyframes appear.
+Keep the choreography in one object (node id → property → `[easing, [[t, value], …]]`), clear every track in the frame, then write all of it. Re-running it is idempotent; editing one track by hand is how stray keyframes appear. **One easing per track**, written on every key: the Lottie export reads easing from the segment's end key (§4 Easing), so a per-key mix comes out shifted.
 
 ```js
-const E = { out:{type:'EASE_OUT'}, inout:{type:'EASE_IN_AND_OUT'}, lin:{type:'LINEAR'}, hold:{type:'HOLD'} };
+const BZ = (x1, y1, x2, y2) => ({ type: 'CUSTOM_CUBIC_BEZIER', easingFunctionCubicBezier: { x1, y1, x2, y2 } });
+const E = { out: BZ(0, 0, 0.58, 1), inout: BZ(0.42, 0, 0.58, 1), lin: { type: 'LINEAR' } };
 const C = {
-  '8:726': { OPACITY: [[0.4,0,'out'],[0.64,1]], ROTATION: [[0.8,0,'inout'],[0.88,-9,'inout'],[1.0,9,'inout'],[1.12,0]] },
-  '8:1416': { OPACITY: [[2.75,0,'out'],[3.15,1]], TRANSLATION_X: [[2.75,120,'out'],[3.2,0]] }
+  '8:726':  { OPACITY: ['out', [[0.4, 0], [0.64, 1]]], ROTATION: ['inout', [[0.8, 0], [0.88, -9], [1.0, 9], [1.12, 0]]] },
+  '8:1416': { OPACITY: ['out', [[2.75, 0], [3.15, 1]]], TRANSLATION_X: ['out', [[2.75, 120], [3.2, 0]]] }
 };
 const root = await figma.getNodeByIdAsync(FRAME_ID);
-for (const n of root.findAll(() => true))
+for (const n of [root, ...root.findAll(() => true)])
   for (const p of Object.keys(n.manualKeyframeTracks || {})) n.removeManualKeyframeTrack({ type: 'PROPERTY', name: p });
 for (const [id, props] of Object.entries(C)) {
-  const n = await figma.getNodeByIdAsync(id);
-  for (const [prop, kfs] of Object.entries(props))
-    n.applyManualKeyframeTrack({ type: 'PROPERTY', name: prop }, { keyframes: kfs.map(([t, v, e]) => ({ timelinePosition: t, value: { type: 'FLOAT', value: v }, ...(e ? { easing: E[e] } : {}) })) });
+  const n = await figma.getNodeByIdAsync(id);   // getNodeById (sync) fails with documentAccess: dynamic-page
+  for (const [prop, [ease, kfs]] of Object.entries(props))
+    n.applyManualKeyframeTrack({ type: 'PROPERTY', name: prop }, { keyframes: kfs.map(([t, v]) => ({ timelinePosition: t, value: { type: 'FLOAT', value: v }, easing: E[ease] })) });
 }
 root.setTimelineDuration(root.timelines[0].id, 7.6);
 ```
+
+Holds: write the same value on two keys (`[[0, 1], [1.0, 1], …]`); with one easing the flat segment stays flat. Loops: the last key equals the first (rule 7).
 
 After writing, read every track back and compare its keyframe count with the table; any extra keyframe (often sitting exactly at the user's playhead time) is a stray to remove.
 
@@ -173,6 +194,7 @@ The agent cannot scrub the timeline, so re-render it outside Figma:
 2. Export the scene with `execute_code` + `savePath` (script below): one PNG per static layer from a **clone** (never touch the original), each animated ancestor's static box and tracks.
 3. `python3 scripts/render_frames.py <scene.json> <out-dir> --step 0.1` writes one frame per 0.1 s plus labelled contact sheets (`sheet-N.png`, 20 frames each); `--from/--to/--step 0.05` zooms on a segment, `--gif` writes a preview.
 4. Read the sheets: stops/pauses between steps, wrong order, jumps at cross-fades, layers reappearing (stray keyframes), content leaving its container.
+   `--check` renders every frame at 60 fps instead and prints the smallest margin to each canvas edge (exit 1 = the export will clip) and the first-vs-last pixel difference; add `--view 3` for an @3x frame so margins read in app points, `--scale 2` for sharper sheets.
 5. When Motion is open, the user's own playback/screenshot is the only ground truth; ask for an MP4 export (Export → Animated → MP4) and cut it with `ffmpeg -i in.mp4 -vf fps=10 f_%03d.png` when exact pixels matter.
 
 The renderer assumes centre origins and ignores nested clipping; it checks choreography, not pixels.

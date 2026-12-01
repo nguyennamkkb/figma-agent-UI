@@ -39,3 +39,14 @@ Things that go wrong **without a clear error**, or with an error that does not n
 - **"Học cách làm nổi bật phần này" answered with a near copy** → take the technique, change the surface (motif + angle/direction/type) (`emotion-and-icons.md` §5). *(seen: 2026-12-01, original section `6003:31702`)*
 - **Borrowed Top-10 pattern half done** (filled numerals, wrong fade, cover not overlapping #1) → list the pattern's signature details before building (`emotion-and-icons.md` §6). *(seen: 2026-12-01)*
 - **Giant numerals placed by their text box** came out shifted and their tops were cut by an ancestor with `clipsContent` → measure the glyph with `absoluteRenderBounds` on a temporary text node off-canvas (it is null on nodes inside some clipped parents), then offset `y = target top − glyph top`; keep the glyph inside the clipping ancestor. *(seen: 2026-12-01, Weekly Picks numerals, Bricolage Grotesque 96pt ExtraBold 232 px → glyph ≈ 155 px tall, top offset ≈ 62)*
+
+## 6. Shadows cut off
+
+A shadow is painted outside its layer's box, so anything that crops or covers that area eats it. Extent: top = blur + spread − y, bottom = blur + spread + y, sides = blur + spread ± x.
+
+- **Clipped by an ancestor** (`clip: true` on a card, row, scroll list, image frame, the screen) → give the clipping ancestor padding ≥ the shadow extent on every side the shadow reaches (a horizontal carousel needs top/bottom padding too), or put the shadow on a non-clipping wrapper. Never leave a shadowed layer flush against a clipping edge.
+- **Covered by the next sibling** (a later layer paints over the previous layer's lower shadow, or a header over the first card's top shadow) → gap between siblings ≥ the shadow's bottom extent; otherwise move the shadowed layer later in layer order than its neighbours.
+- **Parent too tight** (hugging frame, tight stack) → a shadow never grows its parent; add the room as parent padding or gap.
+- Prefer a soft, short shadow (y 2–8, blur 8–24, 8–16 % opacity): a smaller extent needs less room.
+- Check after writing: `screenshot` at `scale: 2` on the top and bottom edges of every shadowed layer; read `effects` with `get_node` to compute the extent.
+- **Exporting `LINEAR_DODGE` / `SCREEN` / `BACKGROUND_BLUR` on transparent PNG leaves noisy coloured speckles around the blur edge** (Figma's premultiplied-alpha rounding divides near-zero alpha by a `0` backdrop) → group the exportable graphic layers (glow, card/orb, subject, sparkles, shadow) into a single `img_<name>` frame using `NORMAL` blend only (no `BACKGROUND_BLUR`), separate from live translatable text and interactive buttons (`Close`), and attach `@2x/@3x PNG` export settings there. *(seen: 2026-12-01, Novel Bite F7 `On Sale Floating` `6004:38746` → `6004:43569`)*

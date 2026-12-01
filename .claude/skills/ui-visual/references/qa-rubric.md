@@ -16,5 +16,6 @@ Screenshot at scale 1 (real size) and at scale 3 (detail). Write each result in 
 | Q10 | Structure | `get_node` depth 2 | layers named by role (Background, Texture, Glow, Title, CTA, Subject, Sparkles), no stray hidden layers, text is TEXT |
 | Q11 | Touch | CTA height | ≥ 44 pt hit area (visual can be smaller inside a larger frame) |
 | Q12 | Identity | compare with the source | no source mascot, logo, photo or copy left (unless own asset) |
+| Q13 | Export split | check widget structure & Export Preview | non-text graphics sit inside one `img_<name>` frame (`NORMAL` blend, no edge speckles); translatable text and buttons sit outside as siblings |
 
 A failed test is fixed on the specific layer (filter, blend, position, copy), never by regenerating everything. Handoff (◆) lists: final node id, assets folder, the recipe link, and any test that passed with a note.

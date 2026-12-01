@@ -52,8 +52,10 @@ Evidence: scrub in Figma Motion at 0/25/50/75/100%, or render frames with the ta
 For each asset:
 
 - [ ] Frame 0, 25, 50, 75, 100% match the spec.
-- [ ] No clipped text or shape at any frame.
+- [ ] No clipped text or shape at any frame: `render_frames.py <scene.json> <dir> --check [--view 3]` prints a margin > 0 on every side (shadows and the motion's reach included).
+- [ ] Embedded images are ≥ 3 × their displayed size (Figma exports images at 1× of the frame: draw the motion frame @3x).
 - [ ] No visible jump at the loop boundary.
+- [ ] `python3 scripts/motion_smooth.py <file> --loop` has no SEAM or JUMP (and KINK/STOP/STUTTER/MECH are explained).
 - [ ] No missing image/font.
 - [ ] Colours match tokens; no unintended opacity.
 - [ ] Composition holds at 1×, 2×, 3× scale.
@@ -122,6 +124,9 @@ A 90+ asset is handoff-ready. 75–89 is “fix warnings or document”. Below 7
 | Text jumps to another font | Font not bundled/installed; outline instead |
 | Shadow looks doubled on Android | Per-shape shadow on overlapping fills; flatten/bake |
 | Loop jumps | First/last frame differ; intermission not set |
+| Image blurry on the phone, sharp in Figma | Figma Lottie export rasterised it at 1× of the frame; draw the motion frame @3x |
+| Stop-and-go only in the Figma export | Per-key easing mix; Figma's export reads the end key's easing — one easing per track (`motion_smooth.py` MECH) |
+| Shadow or edge cut while moving | Motion frame too tight; add the safe margin (`figma-export.md` §2.1) |
 | File huge | Baked per-frame keyframes, large images, unused layers |
 | Slow on old phones | Masks, effects, many layers, large images |
 | Animation stops after one play | `loop` not set in manifest/app; asset is once-only |
