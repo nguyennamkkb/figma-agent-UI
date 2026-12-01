@@ -493,7 +493,7 @@ const EN = {
   'keeps:ref': 'whatever the reference screen leaves unchanged', 'keeps:copy': 'the copy', 'keeps:func': 'functions and flows', 'keeps:ads': 'ad placements', 'keeps:cta': 'the CTA button',
   'redesign:kind:sibling': 'a sibling app that reads as another product', 'redesign:kind:refresh': 'a refresh of this same app',
   'redesign:follow:same': 'follow the flows already redesigned', 'redesign:follow:trial': 'try another direction as a separate trial on Explore', 'redesign:follow:redo': 'redo this flow from the original',
-  'redesign:theme:light': 'light', 'redesign:theme:dark': 'dark', 'redesign:theme:both': 'light and dark', 'redesign:theme:flip': 'opposite to the original',
+  'redesign:theme:ref': 'from the reference', 'redesign:image:ref': 'from the reference', 'redesign:feel:ref': 'from the reference', 'redesign:color:ref': 'from the reference', 'redesign:theme:light': 'light', 'redesign:theme:dark': 'dark', 'redesign:theme:both': 'light and dark', 'redesign:theme:flip': 'opposite to the original',
   'redesign:image:3d': '3D', 'redesign:image:photo': 'realistic photos', 'redesign:image:flat': 'flat illustration', 'redesign:image:clay': 'clay', 'redesign:image:keep': 'same kind as the original',
   'redesign:feel:premium': 'premium', 'redesign:feel:minimal': 'minimal', 'redesign:feel:playful': 'playful', 'redesign:feel:warm': 'warm', 'redesign:feel:tech': 'techy', 'redesign:feel:soft': 'soft', 'redesign:feel:bold': 'bold',
   'redesign:color:auto': 'your proposal', 'redesign:color:moodboard': 'from the attached moodboard', 'redesign:color:brand': 'keep the brand colours',
@@ -546,29 +546,39 @@ const MODES = {
   edit: { label: 'Sửa màn', skill: 'figma-ui-flow' },
   redesign: {
     label: 'Redesign app', skill: '/app-redesign',
-    defaults: { cmd: 'start', goal: '', kind: 'sibling', scope: 'all', target: '', follow: '', level: 'L3', theme: '', image: '', platform: '', feel: [], color: '', colorText: '', keep: [], ref: '', useImg: '', mcp: '', note: '' },
+    defaults: { cmd: 'start', goal: '', kind: 'sibling', scope: 'all', scopeAuto: false, target: '', follow: '', level: 'L3', theme: '', image: '', platform: '', feel: [], color: '', colorText: '', keep: [], ref: '', useImg: '', mcp: '', note: '' },
     fields: [
+      { id: 'ref', label: 'Tham khảo', type: 'text', placeholder: 'Link app / ảnh / file Figma muốn học theo', show: v => v.cmd !== 'audit' },
+      { id: 'target', label: 'Flow / link', type: 'text', placeholder: 'FL-02 hoặc link section Figma · trống = cả app' },
       { id: 'cmd', label: 'Việc', type: 'chips', options: [{ id: 'start', label: 'Bắt đầu' }, { id: 'build', label: 'Dựng flow' }, { id: 'audit', label: 'Kiểm tra' }] },
       { id: 'goal', label: 'Mục tiêu', type: 'text', placeholder: 'vd: đẩy thêm 1 app cho thị trường Mỹ, giữ đủ chức năng', show: v => v.cmd === 'start' },
       { id: 'kind', label: 'Kiểu', type: 'chips', options: [{ id: 'sibling', label: 'App anh em · khác hẳn', word: 'app anh em, nhìn như sản phẩm khác' }, { id: 'refresh', label: 'Làm mới chính app', word: 'làm mới chính app này' }], show: v => v.cmd === 'start' },
       { id: 'scope', label: 'Phạm vi', type: 'chips', options: [{ id: 'all', label: 'Cả app' }, { id: 'flow', label: 'Một flow' }, { id: 'section', label: 'Section link' }] },
-      { id: 'target', label: 'Flow / link', type: 'text', placeholder: 'FL-02 hoặc link section Figma', show: v => v.scope !== 'all' },
       { id: 'follow', label: 'Flow này', type: 'chips', clear: true, options: [{ id: 'same', label: 'Giống các flow đã làm', word: 'làm giống các flow đã làm' }, { id: 'trial', label: 'Hướng khác · thử riêng', word: 'thử hướng khác, làm riêng trên Explore' }, { id: 'redo', label: 'Làm lại flow này', word: 'làm lại flow này từ bản gốc' }], show: v => v.cmd === 'build' && v.scope !== 'all' },
       { id: 'level', label: 'Mức', type: 'chips', options: LV_CHIPS, clear: true, show: v => v.cmd !== 'audit' },
-      { id: 'theme', label: 'Theme', type: 'chips', clear: true, options: [{ id: 'light', label: 'Sáng' }, { id: 'dark', label: 'Tối' }, { id: 'both', label: 'Cả hai' }, { id: 'flip', label: 'Ngược bản gốc', word: 'ngược với bản gốc' }], show: v => v.cmd === 'start' || v.follow === 'trial' },
-      { id: 'image', label: 'Kiểu ảnh', type: 'chips', clear: true, options: [{ id: '3d', label: '3D', word: '3D' }, { id: 'photo', label: 'Ảnh chụp', word: 'chụp thật' }, { id: 'flat', label: 'Minh hoạ phẳng', word: 'minh hoạ phẳng' }, { id: 'clay', label: 'Clay / đất nặn', word: 'clay' }, { id: 'keep', label: 'Giữ kiểu gốc', word: 'giữ kiểu như bản gốc' }], show: v => v.cmd === 'start' || (v.cmd === 'build' && (v.level === 'L3' || v.level === 'L4')) },
-      { id: 'feel', label: 'Cảm giác', type: 'chips', multi: true, add: true, options: [{ id: 'premium', label: 'Sang trọng' }, { id: 'minimal', label: 'Tối giản' }, { id: 'playful', label: 'Vui tươi' }, { id: 'warm', label: 'Ấm áp' }, { id: 'tech', label: 'Công nghệ' }, { id: 'soft', label: 'Nhẹ nhàng' }, { id: 'bold', label: 'Mạnh mẽ' }], show: v => v.cmd === 'start' || v.follow === 'trial' },
-      { id: 'color', label: 'Màu', type: 'chips', clear: true, options: [{ id: 'auto', label: 'Agent đề xuất', word: 'agent tự đề xuất' }, { id: 'moodboard', label: 'Theo moodboard', word: 'theo moodboard đính kèm' }, { id: 'brand', label: 'Giữ màu brand', word: 'giữ màu thương hiệu' }, { id: 'text', label: 'Tự nhập' }], show: v => v.cmd === 'start' || v.follow === 'trial' },
+      { id: 'theme', label: 'Theme', type: 'chips', clear: true, options: [{ id: 'ref', label: 'Theo tham chiếu', word: 'theo tham chiếu' }, { id: 'light', label: 'Sáng' }, { id: 'dark', label: 'Tối' }, { id: 'both', label: 'Cả hai' }, { id: 'flip', label: 'Ngược bản gốc', word: 'ngược với bản gốc' }], show: v => v.cmd === 'start' || v.follow === 'trial' },
+      { id: 'image', label: 'Kiểu ảnh', type: 'chips', clear: true, options: [{ id: 'ref', label: 'Theo tham chiếu', word: 'theo tham chiếu' }, { id: '3d', label: '3D', word: '3D' }, { id: 'photo', label: 'Ảnh chụp', word: 'chụp thật' }, { id: 'flat', label: 'Minh hoạ phẳng', word: 'minh hoạ phẳng' }, { id: 'clay', label: 'Clay / đất nặn', word: 'clay' }, { id: 'keep', label: 'Giữ kiểu gốc', word: 'giữ kiểu như bản gốc' }], show: v => v.cmd === 'start' || (v.cmd === 'build' && (v.level === 'L3' || v.level === 'L4')) },
+      { id: 'feel', label: 'Cảm giác', type: 'chips', multi: true, add: true, options: [{ id: 'ref', label: 'Theo tham chiếu', word: 'theo tham chiếu' }, { id: 'premium', label: 'Sang trọng' }, { id: 'minimal', label: 'Tối giản' }, { id: 'playful', label: 'Vui tươi' }, { id: 'warm', label: 'Ấm áp' }, { id: 'tech', label: 'Công nghệ' }, { id: 'soft', label: 'Nhẹ nhàng' }, { id: 'bold', label: 'Mạnh mẽ' }], show: v => v.cmd === 'start' || v.follow === 'trial' },
+      { id: 'color', label: 'Màu', type: 'chips', clear: true, options: [{ id: 'ref', label: 'Theo tham chiếu', word: 'theo tham chiếu' }, { id: 'auto', label: 'Agent đề xuất', word: 'agent tự đề xuất' }, { id: 'moodboard', label: 'Theo moodboard', word: 'theo moodboard đính kèm' }, { id: 'brand', label: 'Giữ màu brand', word: 'giữ màu thương hiệu' }, { id: 'text', label: 'Tự nhập' }], show: v => v.cmd === 'start' || v.follow === 'trial' },
       { id: 'colorText', label: 'Màu chủ đạo', type: 'text', placeholder: 'vd: tím than + vàng ánh kim, hoặc #1B1F3B #F5C451', show: v => v.color === 'text' && (v.cmd === 'start' || v.follow === 'trial') },
       { id: 'platform', label: 'Nền tảng', type: 'chips', clear: true, options: [{ id: 'ios', label: 'iOS', word: 'iOS' }, { id: 'android', label: 'Android', word: 'Android' }, { id: 'both', label: 'Cả hai', word: 'iOS + Android' }], show: v => v.cmd === 'start' },
       { id: 'keep', label: 'Giữ', type: 'chips', multi: true, add: true, options: [{ id: 'ads', label: 'Vị trí quảng cáo' }, { id: 'cta', label: 'CTA mua' }, { id: 'copy', label: 'Chữ / copy' }, { id: 'logo', label: 'Logo, tên app' }, { id: 'icons', label: 'Bộ icon' }, { id: 'nav', label: 'Thanh điều hướng' }], show: v => v.cmd !== 'audit' },
-      { id: 'ref', label: 'Tham khảo', type: 'text', placeholder: 'Link app / ảnh / file Figma muốn học theo', show: v => v.cmd === 'start' || v.follow === 'trial' },
       ...imgFields(v => v.cmd !== 'audit'),
       { id: 'note', label: 'Thêm', type: 'text', placeholder: 'Ý riêng' }
     ],
+    onText(v, id) {
+      if (id !== 'target' || (v.scope !== 'all' && !v.scopeAuto)) return;
+      const tg = v.target.trim();
+      v.scope = tg ? (/^FL-?\d/i.test(tg) ? 'flow' : 'section') : 'all';
+      v.scopeAuto = !!tg;
+    },
+    onPick(v, id) {
+      if (id === 'scope') v.scopeAuto = false;
+    },
     build(v) {
       const F = id => fieldOf('redesign', id);
-      const target = v.scope !== 'all' ? ' ' + gap(v.target, v.scope === 'flow' ? 'FL-NN' : t('link section', 'section link')) : '';
+      const scope = v.scope;
+      const target = scope !== 'all' ? ' ' + gap(v.target, scope === 'flow' ? 'FL-NN' : t('link section', 'section link')) : '';
       const level = v.cmd !== 'audit' && v.level ? ' ' + v.level : '';
       let text;
       if (v.cmd === 'start') text = '/app-redesign start ' + gap(ft(v, 'goal'), t('mục tiêu', 'goal')) + level + target;
@@ -586,11 +596,13 @@ const MODES = {
       if (shown('feel') && v.feel.length) lines.push(t('Cảm giác: ', 'Feel: ') + v.feel.map(id => optLabel(F('feel'), id)).join(', ') + '.');
       if (shown('color') && v.color) lines.push(t('Màu: ', 'Colours: ') + (v.color === 'text' ? gap(v.colorText, t('màu chủ đạo', 'main colours')) : optLabel(F('color'), v.color)) + '.');
       if (shown('keep') && v.keep.length) lines.push(t('Giữ: ', 'Keep: ') + v.keep.map(id => optLabel(F('keep'), id)).join(', ') + '.');
-      if (shown('ref') && v.ref.trim()) lines.push(t('Tham khảo: ', 'Reference: ') + v.ref.trim());
+      const refUsed = ['theme', 'image', 'color'].some(id => shown(id) && v[id] === 'ref') || (shown('feel') && v.feel.includes('ref'));
+      if (shown('ref') && (v.ref.trim() || refUsed)) lines.push(t('Tham khảo: ', 'Reference: ') + gap(v.ref, t('link tham khảo', 'reference link')));
       if (shown('useImg') && imageLine(v)) lines.push(imageLine(v));
       if (ft(v, 'note').trim()) lines.push(capFirst(ft(v, 'note').trim().replace(/[.\s]+$/, '')) + '.');
       const need = [];
       if (v.cmd === 'start') need.push('mở bản duplicate, không phải file gốc');
+      if (refUsed && !v.ref.trim()) need.push('dán link tham khảo');
       if (shown('color') && v.color === 'moodboard') need.push('gửi moodboard');
       if (shown('useImg') && v.useImg === 'ref') need.push('gửi ảnh gốc');
       if (shown('useImg') && v.useImg) need.push('mở MCP ảnh (muse / gemini)');
@@ -774,7 +786,13 @@ function renderModeFields() {
       input.placeholder = f.placeholder || '';
       input.value = v[f.id] || '';
       input.dataset.field = f.id;
-      input.addEventListener('input', () => { v[f.id] = input.value; renderOutput(); persist(); });
+      input.addEventListener('input', () => {
+        v[f.id] = input.value;
+        const before = JSON.stringify(v);
+        if (MODES[mode].onText) MODES[mode].onText(v, f.id);
+        if (JSON.stringify(v) !== before) render();
+        else { renderOutput(); persist(); }
+      });
       row.appendChild(input);
       box.appendChild(row);
       if (focused === f.id) setTimeout(() => { input.focus(); input.setSelectionRange(input.value.length, input.value.length); });
@@ -788,6 +806,7 @@ function renderModeFields() {
       b.addEventListener('click', () => {
         if (f.multi) v[f.id] = on ? v[f.id].filter(x => x !== o.id) : v[f.id].concat(o.id);
         else v[f.id] = on && f.clear ? '' : o.id;
+        if (MODES[mode].onPick) MODES[mode].onPick(v, f.id);
         if (MODES[mode].after) MODES[mode].after(v);
         render();
       });
