@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { homedir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BUNDLED_SKILLS,
@@ -35,11 +35,13 @@ import {
   type CliOptions,
   type ServerCommand,
 } from './setup-lib';
+import { bundlePathIn, collectFiles, extractFiles, knowledgeDir, packFiles, unpackBundle } from './knowledge-lib';
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const home = homedir();
 const platform = process.platform;
 const pluginDir = process.env.FIGMA_AGENT_PLUGIN_DIR || join(home, '.figma-agent', 'plugin');
+const libraryDir = knowledgeDir(home, process.env);
 const tokenFile = join(home, '.figma-agent', 'token');
 const pkg = readJson<{ version: string }>(join(packageRoot, 'package.json')) ?? { version: '0.0.0' };
 const options = parseArgs(process.argv.slice(2));
@@ -172,6 +174,43 @@ function installSkills() {
   const details = [...targets.map((t) => tilde(t.dir)), available.join(', ')];
   if (failed.length > 0) row('fail', 'Skills', failed.join('; '), details);
   else row('ok', 'Skills', `${available.length} → ${names}`, details);
+}
+
+function installKnowledge() {
+  const bundle = bundlePathIn(packageRoot);
+  if (!existsSync(bundle)) {
+    row('warn', 'Knowledge', 'no bundle in this package — library left as is', [tilde(libraryDir)]);
+    return;
+  }
+  try {
+    const files = unpackBundle(readFileSync(bundle));
+    if (!options.dryRun) extractFiles(files, libraryDir);
+    row('ok', 'Knowledge', `${files.length} files → ${tilde(libraryDir)}`);
+  } catch (e) {
+    row('fail', 'Knowledge', e instanceof Error ? e.message : String(e));
+  }
+}
+
+function packKnowledge() {
+  header('pack-knowledge');
+  const from = options.from ? resolve(options.from) : libraryDir;
+  const target = options.out ? resolve(options.out) : bundlePathIn(packageRoot);
+  if (!existsSync(from)) {
+    row('fail', 'Knowledge', `folder not found: ${tilde(from)}`);
+    return;
+  }
+  const files = collectFiles(from);
+  if (files.length === 0) {
+    row('fail', 'Knowledge', `nothing to pack in ${tilde(from)}`);
+    return;
+  }
+  const buffer = packFiles(files);
+  if (!options.dryRun) {
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, buffer);
+  }
+  row('ok', 'Knowledge', `${files.length} files, ${buffer.length} bytes → ${isAbsolute(target) ? tilde(target) : target}`);
+  out();
 }
 
 function uninstallSkills() {
@@ -373,6 +412,7 @@ function install() {
   header('install');
   installPlugin();
   if (options.skills) installSkills();
+  if (options.knowledge) installKnowledge();
   if (options.mcp) configureMcp();
   cleanNpxCache(true);
   if (process.exitCode) {
@@ -392,7 +432,7 @@ function uninstall() {
   row('ok', 'Plugin', `removed ${tilde(pluginDir)}`);
   cleanNpxCache(false);
   out();
-  out(dim('  Token kept. Remove the plugin in Figma → Plugins → Development by hand.'));
+  out(dim('  Token and design knowledge kept. Remove the plugin in Figma → Plugins → Development by hand.'));
   out();
 }
 
@@ -456,6 +496,9 @@ async function doctor() {
   if (missing.length === 0) row('ok', 'MCP', configured.join(', '));
   else row('warn', 'MCP', `not configured: ${missing.join(', ')}${configured.length ? ` · ok: ${configured.join(', ')}` : ''}`);
 
+  const libraryReady = existsSync(join(libraryDir, 'index.md'));
+  row(libraryReady ? 'ok' : 'warn', 'Knowledge', libraryReady ? tilde(libraryDir) : 'library not installed — run install', [tilde(libraryDir)]);
+
   row(existsSync(tokenFile) ? 'ok' : 'warn', 'Token', existsSync(tokenFile) ? tilde(tokenFile) : 'not created yet — start a client once');
   const hub = await portInUse(3055);
   row(hub ? 'ok' : 'warn', 'Hub', hub ? 'running on port 3055' : 'not running — start Claude Code / OpenCode');
@@ -472,12 +515,15 @@ function help() {
     figma-agent-ui install   [options]      copy plugin, install skills, configure MCP clients
     figma-agent-ui uninstall [options]      undo install (keeps the token)
     figma-agent-ui doctor    [options]      check the setup
+    figma-agent-ui pack-knowledge [options] pack the design library into the skill bundle
 
   Options
     --client claude,opencode,codex,pi,agy   MCP clients to configure (default: all)
     --skills-to claude,opencode,agents      global skill folders (default: all)
     --no-skills                             skip skills
     --no-mcp                                skip MCP client config
+    --no-knowledge                          keep the design library untouched
+    --from DIR / --out FILE                 pack-knowledge source folder / bundle file
     --dry-run                               show what would change
     --verbose                               show paths and commands
 `);
@@ -486,4 +532,5 @@ function help() {
 if (options.command === 'install') install();
 else if (options.command === 'uninstall') uninstall();
 else if (options.command === 'doctor') await doctor();
+else if (options.command === 'pack-knowledge') packKnowledge();
 else help();

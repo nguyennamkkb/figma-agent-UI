@@ -1,6 +1,6 @@
 {
   "name": "figma-agent-ui",
-  "version": "1.6.30",
+  "version": "1.6.31",
   "description": "Figma plugin + MCP server that lets an AI agent read, create, edit and screenshot designs",
   "main": "code.js",
   "bin": {
@@ -22,7 +22,8 @@
     ".claude/skills/app-redesign",
     ".claude/skills/ui-visual",
     ".claude/skills/lottie-motion",
-    ".claude/skills/screen-from-image"
+    ".claude/skills/screen-from-image",
+    ".claude/skills/product-design-intelligence"
   ],
   "engines": {
     "node": ">=20"
@@ -32,6 +33,7 @@
     "build": "node scripts/build.mjs all",
     "build:plugin": "node scripts/build.mjs plugin",
     "build:server": "node scripts/build.mjs server",
+    "pack:knowledge": "node scripts/build.mjs server && node dist/setup.mjs pack-knowledge",
     "watch": "node scripts/build.mjs plugin --watch",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.server.json",
     "lint": "eslint .",

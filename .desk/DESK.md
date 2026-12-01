@@ -18,12 +18,12 @@
 - **L-2** ×1 Không phải lúc nào cũng tạo ảnh xóa nền đúng khong, chỉ nhắc đến dùng hki cần
 - **L-3** ×1 Release: luôn git fetch trước khi bump — origin/dev đã có v1.6.27 (agy installer) trong lúc local đang sửa 1.6.27; phải merge rồi bump 1.6.28, nếu không sẽ push hai trạng thái khác nhau dưới cùng version.
 - **L-4** ×1 có thể tạo script check được chứ đừng bắt đọc ảnh mất thời gian
+- **L-5** ×1 chế độ auto mode đừng chặt bash vd Bash(git push:*)
 
 ## Recently closed
 
 - ⏹ **Q-1** Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai — Người dùng nói không cần test prompt mẫu trên màn thật
 - ✅ **Q-10** Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt — eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)
-- ✅ **Q-14** figma-tool: tuỳ chọn Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP ảnh, prompt nhắc skill asset-generator + MCP đang mở — Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi
 - ✅ **Q-15** Phát hành 1.6.26: figma-tool.html — 77b6d96 trên dev/main, tag v1.6.26 đã push
 - ✅ **Q-16** MCP: tool mở figma-tool.html trong trình duyệt (Windows + macOS) — tool open_prompt_builder; test macOS mở thật; chưa commit
 - ✅ **Q-17** Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder — npm run lint sạch (13 parse error đã hết), vitest 294 pass sau merge, push dev+main ea1aa43, tag v1.6.28
@@ -33,3 +33,4 @@
 - ✅ **Q-21** figma-tool Redesign app: Tham khảo + Flow/link lên đầu form, thêm 'Theo tham chiếu' ở Theme/Kiểu ảnh/Cảm giác/Màu — fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng
 - ✅ **Q-22** Quy tắc shadow bị cắt vào traps.md §6, đồng bộ global — traps §6 committed 47ce2b6, synced to ~/.claude/skills/figma-ui-flow
 - ✅ **Q-23** Script check độ mượt/loop cho Lottie (không cần đọc ảnh) — motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md
+- ✅ **Q-24** Đóng gói tri thức product-design-intelligence thành bundle nén trong skill; install giải nén ghi đè ~/.figma-agent/design-knowledge (macOS+Windows) — typecheck+lint ok, knowledge/setup tests 27 pass, install/reinstall/doctor/uninstall/env-override verified in temp HOME, npm pack ships bundle

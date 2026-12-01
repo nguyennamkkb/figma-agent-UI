@@ -14,6 +14,7 @@ export const BUNDLED_SKILLS = [
   'ui-visual',
   'lottie-motion',
   'screen-from-image',
+  'product-design-intelligence',
 ] as const;
 export const RETIRED_SKILLS = [
   'phosphor-icons',
@@ -237,18 +238,21 @@ export type McpClient = 'claude' | 'opencode' | 'codex' | 'pi' | 'agy';
 export const MCP_CLIENTS: readonly McpClient[] = ['claude', 'opencode', 'codex', 'pi', 'agy'];
 
 export type CliOptions = {
-  command: 'install' | 'uninstall' | 'doctor' | 'help';
+  command: 'install' | 'uninstall' | 'doctor' | 'pack-knowledge' | 'help';
   dryRun: boolean;
   verbose: boolean;
   skills: boolean;
   mcp: boolean;
+  knowledge: boolean;
+  from?: string;
+  out?: string;
   clients: Set<McpClient>;
   skillTargets: Set<SkillTarget['id']>;
 };
 
 export function parseArgs(argv: string[]): CliOptions {
   const [first = 'help', ...rest] = argv;
-  const command = (['install', 'uninstall', 'doctor'] as const).find((c) => c === first) ?? 'help';
+  const command = (['install', 'uninstall', 'doctor', 'pack-knowledge'] as const).find((c) => c === first) ?? 'help';
   const value = (flag: string) => {
     const inline = rest.find((a) => a.startsWith(`${flag}=`));
     if (inline) return inline.slice(flag.length + 1);
@@ -265,6 +269,9 @@ export function parseArgs(argv: string[]): CliOptions {
     verbose: rest.includes('--verbose') || rest.includes('-v'),
     skills: !rest.includes('--no-skills'),
     mcp: !rest.includes('--no-mcp'),
+    knowledge: !rest.includes('--no-knowledge'),
+    from: value('--from'),
+    out: value('--out'),
     clients: list(value('--client'), MCP_CLIENTS),
     skillTargets: list(value('--skills-to'), ['claude', 'opencode', 'agents'] as const),
   };
