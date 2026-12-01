@@ -3,7 +3,7 @@
   "seq": {
     "Q": 17,
     "M": 3,
-    "L": 2,
+    "L": 3,
     "P": 0
   },
   "goal": [
@@ -65,40 +65,6 @@
       "auto": true
     },
     {
-      "id": "Q-4",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: tách Tông khỏi Phong cách, các hàng tự thu gọn (accordion) hiện tóm tắt lựa chọn",
-      "done": "Phong cách và Tông là 2 hàng; chỉ 1 hàng mở, chọn xong tự sang hàng sau; hàng đóng hiện giá trị đã chọn; có nút Mở hết",
-      "files": [
-        "figma-tool.html"
-      ],
-      "history": [
-        {
-          "at": "2026-11-27T09:24:27Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T09:24:27Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T09:27:12Z",
-          "status": "done",
-          "note": "Orca browser: Màn/loại lên đầu; khối Link riêng (frame + màn mẫu) vào prompt; Phong cách và Tông tách hàng; accordion tự chuyển hàng, hàng mở có vạch + nền xanh; Bảng mẫu mở lưới nhóm theo màn, bấm mẫu là nạp và thu gọn; 390px không tràn"
-        }
-      ],
-      "proof": "Orca browser: Màn/loại lên đầu; khối Link riêng (frame + màn mẫu) vào prompt; Phong cách và Tông tách hàng; accordion tự chuyển hàng, hàng mở có vạch + nền xanh; Bảng mẫu mở lưới nhóm theo màn, bấm mẫu là nạp và thu gọn; 390px không tràn",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
-    },
-    {
       "id": "M-2",
       "kind": "memory",
       "created": "2026-11-27",
@@ -106,40 +72,6 @@
       "uses": 2,
       "prio": "P1",
       "text": "figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng"
-    },
-    {
-      "id": "Q-5",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: thêm loại 'Màn chức năng' + 4 mẫu L1–L4",
-      "done": "Chip Màn chức năng hiện; bảng mẫu có đủ L1–L4",
-      "files": [
-        "figma-tool.html"
-      ],
-      "history": [
-        {
-          "at": "2026-11-27T09:31:56Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T09:31:56Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T09:31:56Z",
-          "status": "done",
-          "note": "Orca browser: bấm Màn chức năng hiện 4 mẫu L1–L4, câu prompt đúng"
-        }
-      ],
-      "proof": "Orca browser: bấm Màn chức năng hiện 4 mẫu L1–L4, câu prompt đúng",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
     },
     {
       "id": "Q-6",
@@ -290,9 +222,9 @@
       "id": "Q-10",
       "kind": "task",
       "created": "2026-11-27",
-      "last": "2026-11-27",
+      "last": "2026-12-01",
       "uses": 1,
-      "status": "todo",
+      "status": "done",
       "prio": "P2",
       "text": "Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt",
       "done": "npm run lint xanh",
@@ -301,8 +233,16 @@
           "at": "2026-11-27T10:07:06Z",
           "status": "todo",
           "note": "added"
+        },
+        {
+          "at": "2026-12-01T03:17:53Z",
+          "status": "done",
+          "note": "eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)"
         }
-      ]
+      ],
+      "proof": "eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)",
+      "closed": "2026-12-01",
+      "archived": "2026-12-01"
     },
     {
       "id": "Q-11",
@@ -518,7 +458,7 @@
       "created": "2026-12-01",
       "last": "2026-12-01",
       "uses": 1,
-      "status": "doing",
+      "status": "done",
       "prio": "P1",
       "text": "Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder",
       "done": "npm run lint sạch, vitest 292 pass, commit+push dev/main+tag v1.6.27",
@@ -532,10 +472,27 @@
           "at": "2026-12-01T03:12:50Z",
           "status": "doing",
           "note": "started"
+        },
+        {
+          "at": "2026-12-01T03:17:53Z",
+          "status": "done",
+          "note": "npm run lint sạch (13 parse error đã hết), vitest 294 pass sau merge, push dev+main ea1aa43, tag v1.6.28"
         }
-      ]
+      ],
+      "proof": "npm run lint sạch (13 parse error đã hết), vitest 294 pass sau merge, push dev+main ea1aa43, tag v1.6.28",
+      "closed": "2026-12-01",
+      "archived": "2026-12-01"
+    },
+    {
+      "id": "L-3",
+      "kind": "lesson",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "text": "Release: luôn git fetch trước khi bump — origin/dev đã có v1.6.27 (agy installer) trong lúc local đang sửa 1.6.27; phải merge rồi bump 1.6.28, nếu không sẽ push hai trạng thái khác nhau dưới cùng version.",
+      "seen": 1
     }
   ],
   "leases": {},
-  "updated": "2026-12-01T03:12:50Z"
+  "updated": "2026-12-01T03:17:53Z"
 }
