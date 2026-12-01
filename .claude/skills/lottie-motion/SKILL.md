@@ -86,18 +86,22 @@ motion/<project>/
 ## `/lottie-motion build [MOT-ID]`
 
 1. Read the spec and tokens. If the spec is incomplete, go back to `start`. Run `python3 scripts/spec_check.py <spec> --markdown`.
-2. Build/reuse the Figma frame with `figma-ui-flow`. The animated frame must be a **top-level frame** for native animation export.
+2. Build/reuse the Figma frame with `figma-ui-flow`. The animated frame must be a **top-level frame** for native animation export. For native export, build a **separate motion frame** next to the design (on free canvas, never over other nodes; the design node stays untouched) and size it before animating (`references/figma-export.md` §2.1):
+   - **@3x:** Figma rasterises images at 1× of the frame, so a 1× frame ships a blurry raster. Draw the motion frame at 3× (canvas, positions, sizes and translation distances × 3; scale, rotation, opacity unchanged), export at 1×, and hand off `view = canvas / 3`.
+   - **Safe margin:** frame = static content + shadow extent (`figma-ui-flow/references/knowledge/traps.md` §6) + the motion's reach (translation, scale growth, rotated corners) on every side; the export is cut at the frame edge.
+   - Animated layers on **Normal** blend; bake shadows/glows into the image (effects freeze or drop in Lottie).
 3. Animate:
    - **Figma Motion:** until a dedicated `set_motion` tool exists, use `execute_code` with `applyAnimationStyle` / `applyManualKeyframeTrack` / `setTimelineDuration`. Read `references/figma-export.md` for the exact calls and traps.
    - **Prototype:** use `set_interactions` for Smart Animate / transitions; read `figma-ui-flow/references/tools/tool-reference.md` §6.
    - **Python path:** write the compact spec JSON (see `references/python-generator.md`) and run `scripts/motion_to_lottie.py`.
 4. Export:
-   - Native: select the top-level frame → **Export → Animated → Lottie** (single) or **dotLottie** (bundle) → save to `motion/<project>/assets/`.
+   - Native: select the top-level frame → **Export → Animated → Lottie** (single) or **dotLottie** (bundle), size **1×**. The agent cannot click Export: tell the user the exact frame name and to save the file as `motion/<project>/assets/<MOT-ID>.figma.json` (give the absolute path). If it is not there, look for the newest matching file in `~/Downloads` and copy it in. Then `python3 scripts/figma_postprocess.py <in> <out>` (adds legacy `e`; `--blend-normal`; `--image "LAYER=PNG"` only as a fallback for a 1× frame).
    - Python: `python3 scripts/motion_to_lottie.py spec.json assets/<name>.json`.
 5. Audit: `python3 scripts/lottie_audit.py assets/<name>.json --markdown`. Fix blockers; review warnings.
    Smoothness, no images: `python3 scripts/motion_smooth.py assets/<name>.json --loop` (omit `--loop` for a one-shot). It samples every frame and reports SEAM (last frame ≠ first), KINK/STOP (speed and holds at the wrap), JUMP, STUTTER, MECH (stop-and-go), SYNC (layers peaking on the same frame = one flick). SEAM and JUMP are blockers; read the contact sheets only for what the script flags.
 6. Visual QA: frames at 0/25/50/75/100%, loop boundary, text clipping, final frame equals the static screen. Compare with Figma Motion scrub.
    Before export, check the choreography every 0.1 s: close Motion, export the scene (`references/figma-export.md` §4.3), run `python3 scripts/render_frames.py <scene.json> <out-dir> --step 0.1` and read the `sheet-N.png` contact sheets — pauses, jumps, stray keys and wrong angles show up there, not in a single screenshot.
+   Clipping and the seam by numbers: `python3 scripts/render_frames.py <scene.json> <out-dir> --check --view 3` (`--view 3` for an @3x frame) prints the smallest margin to each canvas edge over every frame (in app points) and the first-vs-last pixel difference; exit 1 when an edge is touched.
    Iterate in small steps: one beat (one object, one move) per change, shown in Figma before the next.
 7. **Gate:** audit valid + score ≥ 80 + visual pass. Record the evidence in `qa/`.
 
@@ -113,7 +117,9 @@ motion/<project>/
 - `applyManualKeyframeTrack` **merges** with the existing track: `removeManualKeyframeTrack` first, and write the whole timeline from one table (`figma-export.md` §4.1).
 - With Motion open, setting an animated property (opacity, position…) from the plugin **adds a keyframe at the playhead**. Edit static values with Motion closed, then read back keyframe counts.
 - With Motion open, `exportAsync` / `screenshot` / `absoluteRenderBounds` render the **playhead state** (even on clones); `x/y/width/height/rotation` stay static. Close Motion before exporting assets.
-- `SCALE_XY` wants a vector value: use `SCALE_X` + `SCALE_Y`. `TRANSLATION_X/Y` is an offset from the static position; `ROTATION` is degrees, counter-clockwise, around the layer centre; easing on a key drives the segment that starts there.
+- `SCALE_XY` wants a vector value: use `SCALE_X` + `SCALE_Y`. `TRANSLATION_X/Y` is an offset from the static position; `ROTATION` is degrees, counter-clockwise, around the layer centre.
+- **Easing is read differently by the Lottie export.** The plugin API stores easing on a key and its docs say it drives the segment that starts there, but Figma's Lottie export applies the easing of the segment's **end** key (measured on MOT-001: every ease-out/ease-in landed one segment later, giving stop-and-go). Use **one easing on every key** of a track (e.g. one ease-in-out); for a different feel, split the motion into tracks or layers instead of mixing easings. After export, `motion_smooth.py` flags a shift as MECH.
+- Figma's Lottie export rasterises image fills at **1× of the frame** (an 86 pt image ships as 88 px) and keeps the layer's blend mode (Screen → `bm 2`). Draw the motion frame @3x and put animated layers on Normal (build step 2).
 - No skew/perspective track: fake a perspective tilt with nested wrappers rotate → squash → rotate (SVD), then cross-fade into a baked image (`figma-export.md` §4.2).
 - Hidden layers stay hidden in the timeline: check `visible` after cloning or rebuilding.
 
@@ -202,7 +208,8 @@ Include motion ID, trigger, states, choreography, tokens, duration/easing, inter
 | Audit Lottie | `scripts/lottie_audit.py` |
 | Check smoothness and the loop seam by numbers | `scripts/motion_smooth.py` |
 | Pack dotLottie | `scripts/dotlottie_pack.py` |
-| Re-render the Figma timeline every 0.1 s (frames, contact sheets, GIF) | `scripts/render_frames.py` + `references/figma-export.md` §4.3 |
+| Clean a Figma Motion export (legacy `e`, Normal blend, sharper image fallback) | `scripts/figma_postprocess.py` |
+| Re-render the Figma timeline every 0.1 s (frames, contact sheets, GIF); `--check` for clipping margins and the seam | `scripts/render_frames.py` + `references/figma-export.md` §4.3 |
 
 ## Working example
 

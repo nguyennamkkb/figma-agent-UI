@@ -126,6 +126,10 @@ def audit(doc, file_path, limits):
     if not isinstance(doc, dict):
         return finish({}, file_path, ["root phải là JSON object"], warnings, recommendations, features, limits, 0)
 
+    try:
+        modern = tuple(int(x) for x in str(doc.get("v", "0")).split(".")[:2]) >= (5, 5)
+    except ValueError:
+        modern = False
     for field in ("v", "fr", "ip", "op", "w", "h", "layers"):
         if field not in doc:
             blockers.append(f"thiếu field bắt buộc: {field}")
@@ -251,7 +255,12 @@ def audit(doc, file_path, limits):
                 warnings.append(f"{layer.get('nm', index)} {path}: keyframe không tăng dần")
             for frame in group[:-1]:
                 if "e" not in frame:
-                    warnings.append(f"{layer.get('nm', index)} {path}: keyframe thiếu e ở t={frame.get('t')}")
+                    if modern:
+                        # Lottie >= 5.5 (Figma Motion exports 5.7) reads the end value from the next key's "s";
+                        # lottie-ios 4 / lottie-android 6 / lottie-web 5 do not need "e". Info only, no score loss.
+                        features["keyframes_without_e"] = features.get("keyframes_without_e", 0) + 1
+                    else:
+                        warnings.append(f"{layer.get('nm', index)} {path}: keyframe thiếu e ở t={frame.get('t')}")
                     break
 
     features["expressions"] = count_expressions(doc)

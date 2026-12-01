@@ -2,12 +2,20 @@
 
 Usage:
     python3 render_frames.py <scene.json> <out-dir> [--step 0.1] [--from 0] [--to END] [--gif] [--per-sheet 20]
+                             [--scale 1] [--view 1] [--check]
 
 <scene.json> is written by the export snippet in references/figma-export.md §4.3 (execute_code + savePath, with
 Motion closed): {size, duration, nodes: {id: {box, opacity, tracks}}, layers: [{id, parents, png, render}]}.
 Writes <out-dir>/t_SS.SS.png per step, <out-dir>/sheet-N.png contact sheets with time labels and, with --gif,
 <out-dir>/preview.gif. Transforms: TRANSLATION_X/Y offsets, ROTATION degrees counter-clockwise, SCALE_X/Y, OPACITY;
 origin = layer centre; parents are applied outermost first. Nested clipping is ignored. Stdlib + Pillow only.
+
+--scale N   render at N x the scene size (sharper sheets; the scene PNGs are resampled).
+--view N    scene units per app point: 3 for a motion frame drawn @3x (384x336 shown at 128x112); margins are
+            reported in app points.
+--check     render every frame at 60 fps on a transparent canvas and print: the smallest gap between painted pixels
+            (alpha > 8) and each canvas edge over the whole timeline (0 = the export clips: enlarge the frame), and
+            the pixel difference between the first and the last frame (loop seam). Exit 1 when an edge is touched.
 """
 import base64
 import io
@@ -16,7 +24,7 @@ import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 DEFAULTS = {"TRANSLATION_X": 0.0, "TRANSLATION_Y": 0.0, "ROTATION": 0.0, "SCALE_X": 1.0, "SCALE_Y": 1.0}
 
@@ -82,12 +90,12 @@ def inverse(m):
     return (ia, ib, -(ia * c + ib * f), id_, ie, -(id_ * c + ie * f))
 
 
-def render(scene, images, t):
-    w, h = int(scene["size"][0]), int(scene["size"][1])
-    canvas = Image.new("RGBA", (w, h), (255, 255, 255, 255))
+def render(scene, images, t, scale=1.0, transparent=False):
+    w, h = int(round(scene["size"][0] * scale)), int(round(scene["size"][1] * scale))
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0) if transparent else (255, 255, 255, 255))
     nodes = scene["nodes"]
     for layer in scene["layers"]:
-        chain = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+        chain = [[scale, 0, 0], [0, scale, 0], [0, 0, 1]]
         alpha = 1.0
         for nid in layer["parents"] + [layer["id"]]:
             v = values(nodes[nid], t)
@@ -103,7 +111,33 @@ def render(scene, images, t):
         if alpha < 1:
             warped.putalpha(warped.getchannel("A").point(lambda a: int(a * alpha)))
         canvas.alpha_composite(warped)
-    return canvas.convert("RGB")
+    return canvas if transparent else canvas.convert("RGB")
+
+
+def check(scene, images, scale, view):
+    """Clipping margins (app points) and loop seam over every frame at 60 fps."""
+    fps = 60
+    n = int(round(scene["duration"] * fps))
+    w, h = scene["size"]
+    worst = [float("inf")] * 4
+    first = last = None
+    for f in range(n + 1):
+        im = render(scene, images, f / fps, scale, transparent=True)
+        box = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+        if box:
+            gaps = [box[0] / scale, box[1] / scale, w - box[2] / scale, h - box[3] / scale]
+            worst = [min(a, b / view) for a, b in zip(worst, gaps)]
+        if f == 0:
+            first = im
+        last = im
+    diff = [ImageChops.difference(first, last).getchannel(c).getextrema()[1] for c in "RGBA"]
+    print(f"{n + 1} frames @ {fps} fps")
+    print("min margin to canvas edge (app pt) left/top/right/bottom: " + " / ".join(f"{m:.1f}" for m in worst))
+    print(f"loop seam: max channel diff first vs last frame = {max(diff)}/255" + (" (identical)" if max(diff) == 0 else ""))
+    touched = min(worst) < 0.5
+    if touched:
+        print("CLIPPED: painted pixels reach the canvas edge; enlarge the motion frame (figma-export.md §2.1)")
+    return 1 if touched else 0
 
 
 def contact_sheet(frames, path, cols=5, thumb=(270, 360)):
@@ -137,10 +171,13 @@ def main():
     end = opt("--to", scene["duration"])
     per = int(opt("--per-sheet", 20))
     images = {l["id"]: Image.open(io.BytesIO(base64.b64decode(l["png"]))).convert("RGBA") for l in scene["layers"]}
+    scale, view = opt("--scale", 1.0), opt("--view", 1.0)
+    if "--check" in args:
+        sys.exit(check(scene, images, scale, view))
     frames = []
     for i in range(int(round((end - start) / step)) + 1):
         t = round(start + i * step, 3)
-        im = render(scene, images, t)
+        im = render(scene, images, t, scale)
         im.save(out / f"t_{t:05.2f}.png")
         frames.append((t, im))
     for k in range(0, len(frames), per):
