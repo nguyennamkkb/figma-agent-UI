@@ -54,6 +54,7 @@ For each asset:
 - [ ] Frame 0, 25, 50, 75, 100% match the spec.
 - [ ] No clipped text or shape at any frame.
 - [ ] No visible jump at the loop boundary.
+- [ ] `python3 scripts/motion_smooth.py <file> --loop` has no SEAM or JUMP (and KINK/STOP/STUTTER/MECH are explained).
 - [ ] No missing image/font.
 - [ ] Colours match tokens; no unintended opacity.
 - [ ] Composition holds at 1×, 2×, 3× scale.

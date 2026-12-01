@@ -30,7 +30,10 @@ No argument: list `motion/*/spec/*.yaml` and ask which motion to work on.
 4. **Text is a runtime decision.** Outline text for identical rendering, or bundle the font (dotLottie v2). Never rely on a font that may be absent on the device.
 5. **No unsupported feature without a test.** Expressions, 3D, luma mattes, merge paths, angular gradients, effects, video and shaders are blocked or partial on mobile. Test on the target runtime or remove them.
 6. **Budgets are part of the spec.** Defaults: ≤ 500 KB, ≤ 100 layers, ≤ 500 keyframes, ≤ 10 s, 30/60 fps, one animation per asset. A project may override with a reason.
-7. **Loop boundary is designed.** First and last frame must match for seamless loops; test the wrap, not only the middle.
+7. **Loop boundary is designed.** Spec the start state and end state of every repeating motion, then pick one way to make the wrap invisible; test the wrap, not only the middle:
+   - **Closed loop** — the end state equals the start state (same position, rotation, opacity, scale, and the same velocity: ease out into the first key, no stop-and-go at the seam). For cycles that return naturally (spin, pulse, float, ripple).
+   - **Fade seam** — the motion does not return (drift, rise, fall, travel, particles): fade in over the first beat (opacity 0 → 1, ~0.2–0.5 s) and fade out over the last beat (1 → 0); the object is invisible exactly at the wrap, and the loop length is the visible time plus both fades. Stagger objects so the fades do not all land on the same frame.
+   - Never leave a cut: an object that is visible and mid-move on the last frame but at its start pose on the first frame jumps.
 8. **Reduce Motion is a second asset or a state change.** Lottie does not read the OS setting; the app chooses. Spec the alternative.
 9. **Audit every export.** `lottie_audit.py` must pass with no blockers before handoff. A visual-only check is not enough.
 10. **Version everything.** Motion ID, asset version, checksum, runtime versions, source Figma frame. Handoff without version is not handoff.
@@ -92,6 +95,7 @@ motion/<project>/
    - Native: select the top-level frame → **Export → Animated → Lottie** (single) or **dotLottie** (bundle) → save to `motion/<project>/assets/`.
    - Python: `python3 scripts/motion_to_lottie.py spec.json assets/<name>.json`.
 5. Audit: `python3 scripts/lottie_audit.py assets/<name>.json --markdown`. Fix blockers; review warnings.
+   Smoothness, no images: `python3 scripts/motion_smooth.py assets/<name>.json --loop` (omit `--loop` for a one-shot). It samples every frame and reports SEAM (last frame ≠ first), KINK/STOP (speed and holds at the wrap), JUMP, STUTTER, MECH (stop-and-go), SYNC (layers peaking on the same frame = one flick). SEAM and JUMP are blockers; read the contact sheets only for what the script flags.
 6. Visual QA: frames at 0/25/50/75/100%, loop boundary, text clipping, final frame equals the static screen. Compare with Figma Motion scrub.
    Before export, check the choreography every 0.1 s: close Motion, export the scene (`references/figma-export.md` §4.3), run `python3 scripts/render_frames.py <scene.json> <out-dir> --step 0.1` and read the `sheet-N.png` contact sheets — pauses, jumps, stray keys and wrong angles show up there, not in a single screenshot.
    Iterate in small steps: one beat (one object, one move) per change, shown in Figma before the next.
@@ -196,6 +200,7 @@ Include motion ID, trigger, states, choreography, tokens, duration/easing, inter
 | Validate spec | `scripts/spec_check.py` |
 | Generate Lottie | `scripts/motion_to_lottie.py` |
 | Audit Lottie | `scripts/lottie_audit.py` |
+| Check smoothness and the loop seam by numbers | `scripts/motion_smooth.py` |
 | Pack dotLottie | `scripts/dotlottie_pack.py` |
 | Re-render the Figma timeline every 0.1 s (frames, contact sheets, GIF) | `scripts/render_frames.py` + `references/figma-export.md` §4.3 |
 

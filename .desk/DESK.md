@@ -17,13 +17,12 @@
 - **L-1** ×1 [IMPORTANT: User invoked the "frontend-design" skill; follow its instructions. Full skill below.] # Frontend Design Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has
 - **L-2** ×1 Không phải lúc nào cũng tạo ảnh xóa nền đúng khong, chỉ nhắc đến dùng hki cần
 - **L-3** ×1 Release: luôn git fetch trước khi bump — origin/dev đã có v1.6.27 (agy installer) trong lúc local đang sửa 1.6.27; phải merge rồi bump 1.6.28, nếu không sẽ push hai trạng thái khác nhau dưới cùng version.
+- **L-4** ×1 có thể tạo script check được chứ đừng bắt đọc ảnh mất thời gian
 
 ## Recently closed
 
 - ⏹ **Q-1** Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai — Người dùng nói không cần test prompt mẫu trên màn thật
 - ✅ **Q-10** Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt — eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)
-- ✅ **Q-12** figma-tool Redesign: thêm tính chất chọn/nhập sẵn (kiểu app, nền tảng, cảm giác, màu, giữ, tham khảo, Image MCP, flow theo cách cũ/thử riêng) + chip tự thêm — Orca: mẫu start L4 ra đủ 'Đã chọn sẵn/Cảm giác/Màu/Giữ'; chọn muse2api thêm vào prompt; + Thêm 'Điện ảnh' vào Cảm giác và còn sau reload; build + section + thử riêng hiện Theme/Ảnh/Cảm giác/Màu/Tham khảo; sửa 'cTA' → 'CTA'
-- ✅ **Q-13** figma-tool: nút Copy EN — prompt tiếng Anh cho cả 6 chế độ — 62/62 mẫu (40 sửa màn + 22 chế độ khác) ra tiếng Anh không còn chữ Việt; Orca: Copy EN ở Sửa màn và Redesign copy đúng, toast báo, console 0 lỗi
 - ✅ **Q-14** figma-tool: tuỳ chọn Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP ảnh, prompt nhắc skill asset-generator + MCP đang mở — Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi
 - ✅ **Q-15** Phát hành 1.6.26: figma-tool.html — 77b6d96 trên dev/main, tag v1.6.26 đã push
 - ✅ **Q-16** MCP: tool mở figma-tool.html trong trình duyệt (Windows + macOS) — tool open_prompt_builder; test macOS mở thật; chưa commit
@@ -32,3 +31,5 @@
 - ✅ **Q-19** figma-tool: Phong cách ≥ 20 tùy chọn, 'Theo màn mẫu' lên đầu — BUILT.style 24 mục, [0]=ref; build() VI/EN cho neo-brutalism đúng
 - ✅ **Q-20** figma-tool: mọi hàng tùy chọn (Tông, Màu, Ảnh, Thay đổi, Giữ) có 'Theo màn mẫu' ở đầu — BUILT[g][0]=ref cho 6 hàng; build VI/EN đúng, Màn mẫu: [link] khi thiếu; 40 mẫu không lỗi
 - ✅ **Q-21** figma-tool Redesign app: Tham khảo + Flow/link lên đầu form, thêm 'Theo tham chiếu' ở Theme/Kiểu ảnh/Cảm giác/Màu — fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng
+- ✅ **Q-22** Quy tắc shadow bị cắt vào traps.md §6, đồng bộ global — traps §6 committed 47ce2b6, synced to ~/.claude/skills/figma-ui-flow
+- ✅ **Q-23** Script check độ mượt/loop cho Lottie (không cần đọc ảnh) — motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md

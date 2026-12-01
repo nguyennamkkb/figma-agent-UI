@@ -1,9 +1,9 @@
 {
   "version": 2,
   "seq": {
-    "Q": 21,
+    "Q": 23,
     "M": 3,
-    "L": 3,
+    "L": 4,
     "P": 0
   },
   "goal": [
@@ -126,74 +126,6 @@
       "prio": "P1",
       "text": "figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)",
       "pin": true
-    },
-    {
-      "id": "Q-12",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool Redesign: thêm tính chất chọn/nhập sẵn (kiểu app, nền tảng, cảm giác, màu, giữ, tham khảo, Image MCP, flow theo cách cũ/thử riêng) + chip tự thêm",
-      "done": "Các hàng mới hiện đúng theo việc; prompt có dòng 'Đã chọn sẵn'; + Thêm lưu được; test Orca",
-      "files": [
-        "figma-tool.html"
-      ],
-      "history": [
-        {
-          "at": "2026-11-27T10:27:08Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T10:27:08Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T10:28:29Z",
-          "status": "done",
-          "note": "Orca: mẫu start L4 ra đủ 'Đã chọn sẵn/Cảm giác/Màu/Giữ'; chọn muse2api thêm vào prompt; + Thêm 'Điện ảnh' vào Cảm giác và còn sau reload; build + section + thử riêng hiện Theme/Ảnh/Cảm giác/Màu/Tham khảo; sửa 'cTA' → 'CTA'"
-        }
-      ],
-      "proof": "Orca: mẫu start L4 ra đủ 'Đã chọn sẵn/Cảm giác/Màu/Giữ'; chọn muse2api thêm vào prompt; + Thêm 'Điện ảnh' vào Cảm giác và còn sau reload; build + section + thử riêng hiện Theme/Ảnh/Cảm giác/Màu/Tham khảo; sửa 'cTA' → 'CTA'",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
-    },
-    {
-      "id": "Q-13",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: nút Copy EN — prompt tiếng Anh cho cả 6 chế độ",
-      "done": "Copy EN ra câu tiếng Anh đúng nghĩa với bản Việt ở mọi chế độ; test Orca",
-      "files": [
-        "figma-tool.html"
-      ],
-      "history": [
-        {
-          "at": "2026-11-27T10:37:10Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T10:37:10Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T10:39:36Z",
-          "status": "done",
-          "note": "62/62 mẫu (40 sửa màn + 22 chế độ khác) ra tiếng Anh không còn chữ Việt; Orca: Copy EN ở Sửa màn và Redesign copy đúng, toast báo, console 0 lỗi"
-        }
-      ],
-      "proof": "62/62 mẫu (40 sửa màn + 22 chế độ khác) ra tiếng Anh không còn chữ Việt; Orca: Copy EN ở Sửa màn và Redesign copy đúng, toast báo, console 0 lỗi",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
     },
     {
       "id": "Q-14",
@@ -454,8 +386,80 @@
       "proof": "fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng",
       "closed": "2026-12-01",
       "archived": "2026-12-01"
+    },
+    {
+      "id": "Q-22",
+      "kind": "task",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Quy tắc shadow bị cắt vào traps.md §6, đồng bộ global",
+      "done": "traps §6 có trong repo + ~/.claude/skills, commit 47ce2b6",
+      "history": [
+        {
+          "at": "2026-12-01T09:11:17Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-01T09:11:17Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-01T09:11:19Z",
+          "status": "done",
+          "note": "traps §6 committed 47ce2b6, synced to ~/.claude/skills/figma-ui-flow"
+        }
+      ],
+      "proof": "traps §6 committed 47ce2b6, synced to ~/.claude/skills/figma-ui-flow",
+      "closed": "2026-12-01",
+      "archived": "2026-12-01"
+    },
+    {
+      "id": "L-4",
+      "kind": "lesson",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "text": "có thể tạo script check được chứ đừng bắt đọc ảnh mất thời gian",
+      "seen": 1,
+      "auto": true
+    },
+    {
+      "id": "Q-23",
+      "kind": "task",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Script check độ mượt/loop cho Lottie (không cần đọc ảnh)",
+      "done": "script chạy trên example, báo seam/velocity/key dày; ghi vào SKILL+qa",
+      "history": [
+        {
+          "at": "2026-12-01T09:20:59Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-01T09:20:59Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-01T09:22:13Z",
+          "status": "done",
+          "note": "motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md"
+        }
+      ],
+      "proof": "motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md",
+      "closed": "2026-12-01",
+      "archived": "2026-12-01"
     }
   ],
   "leases": {},
-  "updated": "2026-12-01T04:09:52Z"
+  "updated": "2026-12-01T09:22:13Z"
 }
