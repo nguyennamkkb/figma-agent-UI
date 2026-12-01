@@ -1,7 +1,7 @@
 {
   "version": 2,
   "seq": {
-    "Q": 14,
+    "Q": 17,
     "M": 3,
     "L": 2,
     "P": 0
@@ -15,8 +15,8 @@
       "id": "Q-1",
       "kind": "task",
       "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
+      "last": "2026-12-01",
+      "uses": 2,
       "status": "todo",
       "prio": "P0",
       "text": "Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai",
@@ -65,76 +65,6 @@
       "auto": true
     },
     {
-      "id": "Q-2",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "Cho phép thêm tính chất vào danh sách chọn: form trong trang + lưu localStorage + nhập/xuất JSON",
-      "done": "Thêm 1 tính chất trong UI, tick chọn, prompt sinh ra có clause đó; reload vẫn còn; xuất/nhập JSON khôi phục được",
-      "history": [
-        {
-          "at": "2026-11-27T09:05:02Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T09:05:02Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T09:18:50Z",
-          "status": "todo",
-          "note": "parked for Q-3"
-        },
-        {
-          "at": "2026-11-27T09:22:58Z",
-          "status": "done",
-          "note": "gộp vào Q-3: chip '+ Thêm' mọi nhóm, localStorage, Dữ liệu → xuất/nhập JSON (đọc cả định dạng cũ)"
-        }
-      ],
-      "proof": "gộp vào Q-3: chip '+ Thêm' mọi nhóm, localStorage, Dữ liệu → xuất/nhập JSON (đọc cả định dạng cũ)",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
-    },
-    {
-      "id": "Q-3",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P0",
-      "text": "Làm lại figma-tool.html: chọn chip → 1 câu prompt chuẩn (như 'Sửa onboard theo mức L3, ảnh gốc làm tham chiếu, phong cách giáng sinh, giữ cảm xúc…'), thư viện prompt mẫu theo màn, ít chữ",
-      "done": "Mở file: chọn màn/mức/phong cách/ảnh/giữ ra đúng câu mẫu của user; mẫu theo màn nạp được; khoá chip theo mức; thêm chip riêng lưu localStorage + xuất/nhập JSON",
-      "files": [
-        "figma-tool.html"
-      ],
-      "history": [
-        {
-          "at": "2026-11-27T09:18:50Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T09:18:50Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T09:22:58Z",
-          "status": "done",
-          "note": "Orca browser: mẫu L4 ra đúng câu; L1 bỏ ảnh phong cách mới; bấm chip khoá tự lên L4; hex, chip riêng, Lưu mẫu, reload giữ nguyên, Copy + phạm vi; mobile 390px không tràn"
-        }
-      ],
-      "proof": "Orca browser: mẫu L4 ra đúng câu; L1 bỏ ảnh phong cách mới; bấm chip khoá tự lên L4; hex, chip riêng, Lưu mẫu, reload giữ nguyên, Copy + phạm vi; mobile 390px không tràn",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
-    },
-    {
       "id": "Q-4",
       "kind": "task",
       "created": "2026-11-27",
@@ -172,8 +102,8 @@
       "id": "M-2",
       "kind": "memory",
       "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
+      "last": "2026-12-01",
+      "uses": 2,
       "prio": "P1",
       "text": "figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng"
     },
@@ -412,10 +342,11 @@
       "id": "M-3",
       "kind": "memory",
       "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
+      "last": "2026-12-01",
+      "uses": 3,
       "prio": "P1",
-      "text": "figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)"
+      "text": "figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)",
+      "pin": true
     },
     {
       "id": "Q-12",
@@ -518,8 +449,93 @@
       "proof": "Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi",
       "closed": "2026-11-27",
       "archived": "2026-11-27"
+    },
+    {
+      "id": "Q-15",
+      "kind": "task",
+      "created": "2026-11-27",
+      "last": "2026-11-27",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Phát hành 1.6.26: figma-tool.html",
+      "done": "dev + main + tag v1.6.26",
+      "history": [
+        {
+          "at": "2026-11-27T10:55:16Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-11-27T10:55:16Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-11-27T10:55:17Z",
+          "status": "done",
+          "note": "77b6d96 trên dev/main, tag v1.6.26 đã push"
+        }
+      ],
+      "proof": "77b6d96 trên dev/main, tag v1.6.26 đã push",
+      "closed": "2026-11-27",
+      "archived": "2026-11-27"
+    },
+    {
+      "id": "Q-16",
+      "kind": "task",
+      "created": "2026-11-30",
+      "last": "2026-11-30",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "MCP: tool mở figma-tool.html trong trình duyệt (Windows + macOS)",
+      "done": "tool đăng ký, file ship trong package, test pass",
+      "history": [
+        {
+          "at": "2026-11-30T04:26:42Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-11-30T04:26:42Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-11-30T04:27:51Z",
+          "status": "done",
+          "note": "tool open_prompt_builder; test macOS mở thật; chưa commit"
+        }
+      ],
+      "proof": "tool open_prompt_builder; test macOS mở thật; chưa commit",
+      "closed": "2026-11-30",
+      "archived": "2026-11-30"
+    },
+    {
+      "id": "Q-17",
+      "kind": "task",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "status": "doing",
+      "prio": "P1",
+      "text": "Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder",
+      "done": "npm run lint sạch, vitest 292 pass, commit+push dev/main+tag v1.6.27",
+      "history": [
+        {
+          "at": "2026-12-01T03:12:50Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-01T03:12:50Z",
+          "status": "doing",
+          "note": "started"
+        }
+      ]
     }
   ],
   "leases": {},
-  "updated": "2026-11-27T10:54:25Z"
+  "updated": "2026-12-01T03:12:50Z"
 }

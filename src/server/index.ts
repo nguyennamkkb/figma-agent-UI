@@ -1,9 +1,10 @@
 #!/usr/bin/env node
+import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
@@ -28,7 +29,7 @@ import {
 import sharp from 'sharp';
 import { Bridge, PluginError } from './bridge';
 import { inlineImages } from './images';
-import { tokenCopyHint } from './setup-lib';
+import { openFileCommand, tokenCopyHint } from './setup-lib';
 
 const log = (msg: string) => process.stderr.write(`[figma-agent] ${msg}\n`);
 const MAX_TEXT = Number(process.env.FIGMA_AGENT_MAX_OUTPUT ?? 20000);
@@ -181,6 +182,50 @@ server.registerTool(
         }),
       ],
     };
+  },
+);
+
+function promptBuilderPath(): string | null {
+  for (const rel of ['../figma-tool.html', '../../figma-tool.html']) {
+    const p = fileURLToPath(new URL(rel, import.meta.url));
+    if (existsSync(p)) return p;
+  }
+  return null;
+}
+
+function openInBrowser(path: string): Promise<void> {
+  const { command, args } = openFileCommand(process.platform, path);
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { detached: true, stdio: 'ignore', windowsHide: true });
+    child.once('error', reject);
+    child.once('spawn', () => {
+      child.unref();
+      resolve();
+    });
+  });
+}
+
+server.registerTool(
+  'open_prompt_builder',
+  {
+    description:
+      'Open figma-tool.html (the prompt builder: pick screen, change level L1–L4, style, mood, colour, image use → one ready prompt for editing a Figma screen, plus /app-redesign, /ui-visual, /screen-from-image, /ads-board, /lottie-motion modes) in the default browser on macOS, Windows or Linux. Call it when the user asks to open the prompt tool / figma-tool. Set launch: false to only get the path and file URL.',
+    inputSchema: z.object({
+      launch: z.boolean().optional().describe('Open the browser (default true); false only returns the path'),
+    }),
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  async (args) => {
+    const path = promptBuilderPath();
+    if (!path) return failure(new Error('figma-tool.html not found next to the server bundle. Reinstall: npx github:nguyennamkkb/figma-agent-UI install'));
+    const url = pathToFileURL(path).href;
+    if (args?.launch === false) return { content: [text({ path, url, opened: false })] };
+    try {
+      await openInBrowser(path);
+      return { content: [text({ path, url, opened: true, platform: process.platform })] };
+    } catch (e) {
+      return { content: [text({ path, url, opened: false, error: e instanceof Error ? e.message : String(e), fix: `Open ${url} in a browser by hand.` })] };
+    }
   },
 );
 

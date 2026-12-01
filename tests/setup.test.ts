@@ -9,6 +9,7 @@ import {
   staleNpxCopies,
   type NpxCacheEntry,
   tokenCopyHint,
+  openFileCommand,
   codexConfigPath,
   hasCodexServer,
   withClaudeServer,
@@ -171,6 +172,12 @@ describe('setup: paths and args', () => {
     expect(tokenCopyHint('darwin')).toContain('pbcopy');
     expect(tokenCopyHint('win32')).toContain('clip');
     expect(tokenCopyHint('linux')).toContain('xclip');
+  });
+
+  it('opens a file in the browser per OS', () => {
+    expect(openFileCommand('darwin', '/a/figma-tool.html')).toEqual({ command: 'open', args: ['/a/figma-tool.html'] });
+    expect(openFileCommand('win32', 'C:\\a b\\figma-tool.html')).toEqual({ command: 'rundll32', args: ['url.dll,FileProtocolHandler', 'C:\\a b\\figma-tool.html'] });
+    expect(openFileCommand('linux', '/a/figma-tool.html').command).toBe('xdg-open');
   });
 
   it('parses commands and filters', () => {

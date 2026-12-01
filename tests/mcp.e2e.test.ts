@@ -37,7 +37,7 @@ beforeAll(async () => {
 
   const { tools } = await client.listTools();
   const commands = [
-    ...tools.map((t) => t.name).filter((n) => n !== 'figma_status' && n !== 'figma_doctor'),
+    ...tools.map((t) => t.name).filter((n) => n !== 'figma_status' && n !== 'figma_doctor' && n !== 'open_prompt_builder'),
     'snapshot_read',
     'snapshot_images',
     'snapshot_write',
@@ -202,6 +202,7 @@ describe('MCP server', () => {
         'list_fonts',
         'manage_pages',
         'move_nodes',
+        'open_prompt_builder',
         'paste_nodes',
         'rename_by_rule',
         'render_foundations',
@@ -229,6 +230,14 @@ describe('MCP server', () => {
     expect(body.files).toMatchObject([{ fileName: 'E2E', pluginVersion: '1.0.0 (e2e)' }]);
     expect(body.server.version).toMatch(/^\d+\.\d+\.\d+/);
     expect(typeof body.server.build).toBe('string');
+  });
+
+  it('finds the prompt builder without launching a browser', async () => {
+    const r = await client.callTool({ name: 'open_prompt_builder', arguments: { launch: false } });
+    const body = JSON.parse((r.content as { text: string }[])[0].text);
+    expect(body.path).toMatch(/figma-tool\.html$/);
+    expect(body.url).toMatch(/^file:\/\/.*figma-tool\.html$/);
+    expect(body.opened).toBe(false);
   });
 
   it('validates, fills defaults, inlines images and strips the file param', async () => {

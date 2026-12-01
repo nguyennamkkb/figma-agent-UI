@@ -7,6 +7,11 @@
 - figma-tool: trang HTML tĩnh — bấm chip ra 1 câu prompt chuẩn để sửa màn Figma theo mức L1–L4, kèm thư viện prompt mẫu theo màn
 - Người mới dán prompt là hình dung được kết quả; mẫu đã test xong mới gom thành công cụ chọn nhanh
 
+## Now
+
+- 🔵 **Q-17** P1 Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder
+  - done: npm run lint sạch, vitest 292 pass, commit+push dev/main+tag v1.6.27
+
 ## Queue
 
 - ⬜ **Q-1** P0 Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai
@@ -14,8 +19,8 @@
 
 ## Memory
 
+- 📌 **M-3** P1 figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)
 - · **M-2** P1 figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng
-- · **M-3** P1 figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)
 
 ## Lessons
 
@@ -24,8 +29,6 @@
 
 ## Recently closed
 
-- ✅ **Q-2** Cho phép thêm tính chất vào danh sách chọn: form trong trang + lưu localStorage + nhập/xuất JSON — gộp vào Q-3: chip '+ Thêm' mọi nhóm, localStorage, Dữ liệu → xuất/nhập JSON (đọc cả định dạng cũ)
-- ✅ **Q-3** Làm lại figma-tool.html: chọn chip → 1 câu prompt chuẩn (như 'Sửa onboard theo mức L3, ảnh gốc làm tham chiếu, phong cách giáng sinh, giữ cảm xúc…'), thư viện prompt mẫu theo màn, ít chữ — Orca browser: mẫu L4 ra đúng câu; L1 bỏ ảnh phong cách mới; bấm chip khoá tự lên L4; hex, chip riêng, Lưu mẫu, reload giữ nguyên, Copy + phạm vi; mobile 390px không tràn
 - ✅ **Q-4** figma-tool: tách Tông khỏi Phong cách, các hàng tự thu gọn (accordion) hiện tóm tắt lựa chọn — Orca browser: Màn/loại lên đầu; khối Link riêng (frame + màn mẫu) vào prompt; Phong cách và Tông tách hàng; accordion tự chuyển hàng, hàng mở có vạch + nền xanh; Bảng mẫu mở lưới nhóm theo màn, bấm mẫu là nạp và thu gọn; 390px không tràn
 - ✅ **Q-5** figma-tool: thêm loại 'Màn chức năng' + 4 mẫu L1–L4 — Orca browser: bấm Màn chức năng hiện 4 mẫu L1–L4, câu prompt đúng
 - ✅ **Q-6** figma-tool: nút reset form — Orca: điền link + chọn Home, bấm Làm lại → link trống, prompt về mặc định của Home
@@ -36,3 +39,5 @@
 - ✅ **Q-12** figma-tool Redesign: thêm tính chất chọn/nhập sẵn (kiểu app, nền tảng, cảm giác, màu, giữ, tham khảo, Image MCP, flow theo cách cũ/thử riêng) + chip tự thêm — Orca: mẫu start L4 ra đủ 'Đã chọn sẵn/Cảm giác/Màu/Giữ'; chọn muse2api thêm vào prompt; + Thêm 'Điện ảnh' vào Cảm giác và còn sau reload; build + section + thử riêng hiện Theme/Ảnh/Cảm giác/Màu/Tham khảo; sửa 'cTA' → 'CTA'
 - ✅ **Q-13** figma-tool: nút Copy EN — prompt tiếng Anh cho cả 6 chế độ — 62/62 mẫu (40 sửa màn + 22 chế độ khác) ra tiếng Anh không còn chữ Việt; Orca: Copy EN ở Sửa màn và Redesign copy đúng, toast báo, console 0 lỗi
 - ✅ **Q-14** figma-tool: tuỳ chọn Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP ảnh, prompt nhắc skill asset-generator + MCP đang mở — Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi
+- ✅ **Q-15** Phát hành 1.6.26: figma-tool.html — 77b6d96 trên dev/main, tag v1.6.26 đã push
+- ✅ **Q-16** MCP: tool mở figma-tool.html trong trình duyệt (Windows + macOS) — tool open_prompt_builder; test macOS mở thật; chưa commit

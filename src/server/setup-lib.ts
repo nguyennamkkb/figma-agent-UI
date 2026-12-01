@@ -202,6 +202,12 @@ export function tokenCopyHint(platform: Platform): string {
   return 'xclip -selection clipboard < ~/.figma-agent/token';
 }
 
+export function openFileCommand(platform: Platform, path: string): ServerCommand {
+  if (platform === 'darwin') return { command: 'open', args: [path] };
+  if (platform === 'win32') return { command: 'rundll32', args: ['url.dll,FileProtocolHandler', path] };
+  return { command: 'xdg-open', args: [path] };
+}
+
 export type McpClient = 'claude' | 'opencode' | 'codex' | 'pi';
 export const MCP_CLIENTS: readonly McpClient[] = ['claude', 'opencode', 'codex', 'pi'];
 

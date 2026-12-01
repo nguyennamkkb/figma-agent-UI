@@ -34,6 +34,6 @@ module.exports = tseslint.config(
     },
   },
   {
-    ignores: ['code.js', 'dist', 'out', 'eslint.config.js', 'node_modules', 'vitest.config.ts', '.skill-eval/**', 'scripts/**', '.claude/**'],
+    ignores: ['code.js', 'dist', 'out', 'eslint.config.js', 'node_modules', 'vitest.config.ts', '.skill-eval/**', 'scripts/**', '.claude/**', '.agentkit/**', '.omp/**', '.opencode/**', '.pi/**'],
   },
 )
