@@ -12,6 +12,7 @@
     "code.js",
     "ui.html",
     "manifest.json",
+    "figma-tool.html",
     ".claude/skills/figma-ui-flow",
     ".claude/skills/asset-generator",
     ".claude/skills/design-md-writer",
