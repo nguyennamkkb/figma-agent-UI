@@ -31,3 +31,11 @@ Things that go wrong **without a clear error**, or with an error that does not n
 
 - **"Sửa lại màn đó theo phong cách đã tạo phía trên" came back as a recolour** — the agent read "phong cách" as tokens and used the source screen as the template, so layout, rows and images stayed the source's and only colours changed → treat "theo phong cách/mẫu" of a reference screen as L3: mapping table, clone the reference, pour the source content in, accept side by side with the reference and with the silhouette test (`../process/rework-after-reference.md`). *(seen: 2026-11-26, baby-tracker `06 · Explore (WIP)`: source `53:6901`, reference `52:6676`, wrong result `53:7035`, expected direction `53:7160`)*
 
+
+## 5. Feeling, icons and highlight sections
+
+- **First version boxy and flat** — sections built from blocks and solid fills, decoration added last → decide 3 emotion words + metaphor and a focal point per section in Pass 0; each key section ≥ 2 depth devices, squint test (`../process/emotion-and-icons.md` §1–4). *(seen: 2026-12-01, Novel Bite F7 FL-05 Home trial)*
+- **AI badges with baked-in words (HOT / TOP / NEW, enamel pins) rejected** as toy-like, all the same weight → status tags are native vectors with live text; AI only for one meaningful object per section (`emotion-and-icons.md` §3). *(seen: 2026-12-01, same build)*
+- **"Học cách làm nổi bật phần này" answered with a near copy** → take the technique, change the surface (motif + angle/direction/type) (`emotion-and-icons.md` §5). *(seen: 2026-12-01, original section `6003:31702`)*
+- **Borrowed Top-10 pattern half done** (filled numerals, wrong fade, cover not overlapping #1) → list the pattern's signature details before building (`emotion-and-icons.md` §6). *(seen: 2026-12-01)*
+- **Giant numerals placed by their text box** came out shifted and their tops were cut by an ancestor with `clipsContent` → measure the glyph with `absoluteRenderBounds` on a temporary text node off-canvas (it is null on nodes inside some clipped parents), then offset `y = target top − glyph top`; keep the glyph inside the clipping ancestor. *(seen: 2026-12-01, Weekly Picks numerals, Bricolage Grotesque 96pt ExtraBold 232 px → glyph ≈ 155 px tall, top offset ≈ 62)*

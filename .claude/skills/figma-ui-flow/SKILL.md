@@ -40,6 +40,7 @@ Full table and levels: `references/process/rework-after-reference.md` §1.
 | Buttons and CTAs | `references/standards/cta-playbook.md` |
 | Page structure, naming, flow Sections, grids, ad slots | `references/standards/file-standards.md` |
 | Explore directions, critique, motion | `references/process/creative-process.md` (style from a reference → `style-direction`) |
+| Feeling of a screen, icon tiers (functional / tag / emotional object / atmosphere), highlight sections, learning a technique from a reference section, borrowed patterns (Top 10…) | `references/process/emotion-and-icons.md` |
 | Why this screen, screen contract, monetization | `references/process/decision-playbook.md` |
 | QA, accessibility, handoff | `references/process/handoff-qa.md` |
 | A flow of 15+ frames with subagents | `references/process/flow-with-subagents.md` |
@@ -71,6 +72,7 @@ Do not read everything at once. Each stage below states which file it needs.
 | Wrong size: a frame hugged, text overflows or clips, a footer floats | `references/tools/render-tree-dsl.md` §4 → `references/process/build-loop.md` §3 |
 | Wrong colour, a recoloured icon, a flat pattern, a missing image edge, an onboarding hero fade | `references/knowledge/traps.md` |
 | A reworked screen came back as the old screen recoloured | `references/process/rework-after-reference.md` + `references/knowledge/traps.md` §4 |
+| A section looks boxy / flat, "chưa nổi", badges look like toys, "học cách làm nổi bật phần này" | `references/process/emotion-and-icons.md` + `references/knowledge/traps.md` §5 |
 | `audit_design` finding that looks wrong | `references/knowledge/troubleshooting.md` → Audit false positives |
 | `execute_code` hangs or throws | `references/tools/execute-code.md` §0 + `references/knowledge/troubleshooting.md` → Plugin API |
 | What the plugin cannot do (publish, Code Connect, multi-mode on free plan) | `references/tools/connect.md` §3 |
@@ -196,7 +198,7 @@ Read `references/process/creative-process.md`. When the user names a style, give
 Read `references/process/build-loop.md` — **mandatory** for every screen.
 
 1. **Pick the mode:** **Sketch** (quick idea, Stage 4), **From template** (a similar screen exists: clone and edit what differs), **New build** (complex, no template), **From a reference image** (recreate a screenshot or shot: the `screen-from-image` skill). First screen of a set = New build, the rest = From template.
-2. **Pass 0 Prepare:** the screen contract (`references/process/decision-playbook.md`: purpose, entry → exit, one primary action, information order, states), real content, a region map down to block sizes, which blocks repeat (→ components), images generated up front.
+2. **Pass 0 Prepare:** the screen contract (`references/process/decision-playbook.md`: purpose, entry → exit, one primary action, information order, states), for key screens the feeling (3 emotion words + metaphor, focal point per section, icon tiers: `references/process/emotion-and-icons.md`), real content, a region map down to block sizes, which blocks repeat (→ components), images generated up front.
 3. **Pass 1 Layout (1–2 writes):** start from `assets/frames/<device>.render-tree.json` (`references/standards/file-standards.md` §4.3) — root frame at the platform size + named regions + **sized placeholder blocks** carrying their final Auto Layout. Numeric check, then one screenshot: the screen should already read as the final layout in grey boxes.
 4. **Pass 2 Fill:** components first for anything repeated ≥ 3 times (Stage 3), then fill placeholders **by cluster** (several blocks per write) and add real text, icons, images in batches. Numeric check after each write; one screenshot at the end of the pass, extra ones only for unusual blocks.
 5. **Pass 3 Lock:** audit + stress + one final screenshot, fix until it meets the **Definition of Done** (skipped in Sketch).
