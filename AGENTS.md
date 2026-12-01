@@ -29,6 +29,11 @@ All work lives on the desk (`.desk/desk.json`): goal, the task in progress, queu
 - Flow: `/speckit.constitution` → `/speckit.specify` → (`/speckit.clarify` optional) → `/speckit.plan` → `/speckit.tasks` → (`/speckit.analyze` + `/speckit.checklist`) → `/speckit.implement` → `/speckit.converge`. Specs live in `specs/<nnn>-*/` (`spec.md`, `plan.md`, `tasks.md`).
 - `specify check` verifies agent CLIs; `specify integration list/upgrade` manages the opencode integration — never hand-edit generated `.opencode/commands/speckit.*.md`.
 
+## Release (when the user says commit / push)
+- Do these without being asked: `npm run pack:knowledge` (writes `.claude/skills/product-design-intelligence/knowledge/library.bundle.gz` from `~/.figma-agent/design-knowledge`; skip if that folder is missing or empty), bump `version` in `package.json`, stage the bundle and the bump with the change, then commit.
+- On a push request also merge to `main`, push, and push the `vX.Y.Z` tag. Never commit or push unless the user asks in that turn.
+- The design library lives outside the skill so `install` never erases it; users get it by running the normal `install`, which unpacks the bundle (same-path files overwritten, others kept).
+
 ## Code Style
 - No comments in code: do not write `//`, `/* */`, `<!-- -->`, or JSDoc comments in source files (`src/`, `tests/`, `scripts/`, `ui.html`, `eslint.config.js`). Express intent through names and structure instead.
 - Exceptions (functional, must stay): `#!/usr/bin/env node` shebangs, `eslint-disable` directives, and the `/* @ports-start */ … /* @ports-end */` marker block in `ui.html` (used by `scripts/build.mjs`).

@@ -1,9 +1,9 @@
 {
   "version": 2,
   "seq": {
-    "Q": 23,
+    "Q": 24,
     "M": 3,
-    "L": 4,
+    "L": 5,
     "P": 0
   },
   "goal": [
@@ -126,40 +126,6 @@
       "prio": "P1",
       "text": "figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)",
       "pin": true
-    },
-    {
-      "id": "Q-14",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: tuỳ chọn Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP ảnh, prompt nhắc skill asset-generator + MCP đang mở",
-      "done": "Redesign, Clone, Vẽ từ ảnh có hàng Dùng ảnh + MCP; Sửa màn có MCP khi tạo ảnh; câu nhắc VI + EN đúng; test Orca",
-      "files": [
-        "figma-tool.html"
-      ],
-      "history": [
-        {
-          "at": "2026-11-27T10:52:53Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T10:52:53Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T10:54:25Z",
-          "status": "done",
-          "note": "Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi"
-        }
-      ],
-      "proof": "Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
     },
     {
       "id": "Q-15",
@@ -458,8 +424,49 @@
       "proof": "motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md",
       "closed": "2026-12-01",
       "archived": "2026-12-01"
+    },
+    {
+      "id": "L-5",
+      "kind": "lesson",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "text": "chế độ auto mode đừng chặt bash vd Bash(git push:*)",
+      "seen": 1,
+      "auto": true
+    },
+    {
+      "id": "Q-24",
+      "kind": "task",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Đóng gói tri thức product-design-intelligence thành bundle nén trong skill; install giải nén ghi đè ~/.figma-agent/design-knowledge (macOS+Windows)",
+      "done": "pack + install + doctor/uninstall + test pass, SKILL.md đọc thư viện ngoài",
+      "history": [
+        {
+          "at": "2026-12-01T10:39:58Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-01T10:39:58Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-01T10:41:09Z",
+          "status": "done",
+          "note": "typecheck+lint ok, knowledge/setup tests 27 pass, install/reinstall/doctor/uninstall/env-override verified in temp HOME, npm pack ships bundle"
+        }
+      ],
+      "proof": "typecheck+lint ok, knowledge/setup tests 27 pass, install/reinstall/doctor/uninstall/env-override verified in temp HOME, npm pack ships bundle",
+      "closed": "2026-12-01",
+      "archived": "2026-12-01"
     }
   ],
   "leases": {},
-  "updated": "2026-12-01T09:22:13Z"
+  "updated": "2026-12-01T10:41:09Z"
 }
