@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BUNDLED_SKILLS,
+  agyConfigPath,
   RETIRED_SKILLS,
   PLUGIN_FILES,
   SERVER_NAME,
@@ -21,10 +22,12 @@ import {
   skillTargets,
   staleNpxCopies,
   tokenCopyHint,
+  withAgyServer,
   withClaudeServer,
   withCodexServer,
   withOpencodeServer,
   withPiServer,
+  withoutAgyServer,
   withoutClaudeServer,
   withoutCodexServer,
   withoutOpencodeServer,
@@ -227,6 +230,14 @@ function configurePi(cmd: ServerCommand): string | undefined {
   return undefined;
 }
 
+function configureAgy(cmd: ServerCommand): string | undefined {
+  const file = agyConfigPath(home);
+  const config = existsSync(file) ? readJson<Record<string, unknown>>(file) : {};
+  if (!config) return `cannot parse ${tilde(file)} — add "${SERVER_NAME}" under "mcpServers" by hand`;
+  writeJsonWithBackup(file, withAgyServer(config, cmd));
+  return undefined;
+}
+
 function configureMcp() {
   const cmd = resolveServerCommand();
   const done: string[] = [];
@@ -255,6 +266,12 @@ function configureMcp() {
     if (err) errors.push(`Pi: ${err}`);
     else done.push('Pi');
     details.push(`Pi           ${tilde(piConfigPath(home, process.env))}`);
+  }
+  if (options.clients.has('agy')) {
+    const err = configureAgy(cmd);
+    if (err) errors.push(`agy: ${err}`);
+    else done.push('agy');
+    details.push(`agy          ${tilde(agyConfigPath(home))}`);
   }
   details.push(`command      ${[cmd.command, ...cmd.args].join(' ')}`);
   if (done.length > 0) row('ok', 'MCP', done.join(', '), details);
@@ -289,6 +306,12 @@ function unconfigureMcp() {
     const config = readJson<Record<string, unknown>>(file);
     if (config) writeJsonWithBackup(file, withoutPiServer(config));
     done.push('Pi');
+  }
+  if (options.clients.has('agy')) {
+    const file = agyConfigPath(home);
+    const config = readJson<Record<string, unknown>>(file);
+    if (config) writeJsonWithBackup(file, withoutAgyServer(config));
+    done.push('agy');
   }
   row('ok', 'MCP', `removed from ${done.join(', ')}`);
 }
@@ -340,7 +363,7 @@ function nextSteps() {
   out(`  ${bold('Next steps')}`);
   out(`  1. Figma → Plugins → Development → Import plugin from manifest…`);
   out(`     ${tilde(join(pluginDir, 'manifest.json'))}`);
-  out(`  2. Restart Claude Code / OpenCode / Codex / Pi (or /reload in Pi)`);
+  out(`  2. Restart Claude Code / OpenCode / Codex / Pi / agy (or /reload in Pi)`);
   out(`  3. Copy the token   ${tokenCopyHint(platform)}`);
   out(`  4. Open the plugin in Figma → paste the token → Connect`);
   out();
@@ -426,6 +449,10 @@ async function doctor() {
     const config = readJson<{ mcpServers?: Record<string, unknown> }>(piConfigPath(home, process.env));
     (config?.mcpServers?.[SERVER_NAME] ? configured : missing).push('Pi');
   }
+  if (options.clients.has('agy')) {
+    const config = readJson<{ mcpServers?: Record<string, unknown> }>(agyConfigPath(home));
+    (config?.mcpServers?.[SERVER_NAME] ? configured : missing).push('agy');
+  }
   if (missing.length === 0) row('ok', 'MCP', configured.join(', '));
   else row('warn', 'MCP', `not configured: ${missing.join(', ')}${configured.length ? ` · ok: ${configured.join(', ')}` : ''}`);
 
@@ -441,18 +468,18 @@ function help() {
   ${bold(`figma-agent-ui ${pkg.version}`)}
 
   Usage
-    figma-agent-ui                       start the MCP server (stdio)
-    figma-agent-ui install   [options]   copy plugin, install skills, configure MCP clients
-    figma-agent-ui uninstall [options]   undo install (keeps the token)
-    figma-agent-ui doctor    [options]   check the setup
+    figma-agent-ui                          start the MCP server (stdio)
+    figma-agent-ui install   [options]      copy plugin, install skills, configure MCP clients
+    figma-agent-ui uninstall [options]      undo install (keeps the token)
+    figma-agent-ui doctor    [options]      check the setup
 
   Options
-    --client claude,opencode,codex,pi    MCP clients to configure (default: all)
-    --skills-to claude,opencode,agents   global skill folders (default: all)
-    --no-skills                          skip skills
-    --no-mcp                             skip MCP client config
-    --dry-run                            show what would change
-    --verbose                            show paths and commands
+    --client claude,opencode,codex,pi,agy   MCP clients to configure (default: all)
+    --skills-to claude,opencode,agents      global skill folders (default: all)
+    --no-skills                             skip skills
+    --no-mcp                                skip MCP client config
+    --dry-run                               show what would change
+    --verbose                               show paths and commands
 `);
 }
 

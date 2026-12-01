@@ -71,7 +71,7 @@ export function skillTargets(home: string, env: NodeJS.ProcessEnv): SkillTarget[
   return [
     { id: 'claude', label: 'Claude Code', dir: join(home, '.claude', 'skills') },
     { id: 'opencode', label: 'OpenCode', dir: join(xdg, 'opencode', 'skills') },
-    { id: 'agents', label: 'Agents', dir: join(home, '.agents', 'skills') },
+    { id: 'agents', label: 'Agents (Codex, Pi, agy)', dir: join(home, '.agents', 'skills') },
   ];
 }
 
@@ -151,6 +151,31 @@ export function withoutPiServer(config: PiConfig): PiConfig {
   return { ...config, mcpServers: rest };
 }
 
+export function agyConfigPath(home: string): string {
+  return join(home, '.gemini', 'config', 'mcp_config.json');
+}
+
+type AgyConfig = { mcpServers?: Record<string, Record<string, unknown>>; [key: string]: unknown };
+
+export function withAgyServer(config: AgyConfig, cmd: ServerCommand): AgyConfig {
+  const previous = config.mcpServers?.[SERVER_NAME] ?? {};
+  const { serverUrl: _serverUrl, headers: _headers, ...kept } = previous;
+  return {
+    ...config,
+    mcpServers: {
+      ...(config.mcpServers ?? {}),
+      [SERVER_NAME]: { ...kept, command: cmd.command, args: cmd.args, disabled: false },
+    },
+  };
+}
+
+export function withoutAgyServer(config: AgyConfig): AgyConfig {
+  if (!config.mcpServers?.[SERVER_NAME]) return config;
+  const rest = { ...config.mcpServers };
+  delete rest[SERVER_NAME];
+  return { ...config, mcpServers: rest };
+}
+
 export function shortPath(path: string, home: string, platform: Platform): string {
   if (!home || !path.startsWith(home)) return path;
   return (platform === 'win32' ? '%USERPROFILE%' : '~') + path.slice(home.length);
@@ -208,8 +233,8 @@ export function openFileCommand(platform: Platform, path: string): ServerCommand
   return { command: 'xdg-open', args: [path] };
 }
 
-export type McpClient = 'claude' | 'opencode' | 'codex' | 'pi';
-export const MCP_CLIENTS: readonly McpClient[] = ['claude', 'opencode', 'codex', 'pi'];
+export type McpClient = 'claude' | 'opencode' | 'codex' | 'pi' | 'agy';
+export const MCP_CLIENTS: readonly McpClient[] = ['claude', 'opencode', 'codex', 'pi', 'agy'];
 
 export type CliOptions = {
   command: 'install' | 'uninstall' | 'doctor' | 'help';
