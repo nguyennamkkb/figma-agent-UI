@@ -220,6 +220,7 @@ input[type=text]:focus{outline:2px solid var(--accent-soft);border-color:var(--a
       <section class="card screen-card edit-only">
         <div class="screen-head"><h2>Màn / loại</h2><span>chọn trước — mẫu bên dưới đổi theo</span></div>
         <div class="chips" id="screen"></div>
+        <label class="opt"><input type="checkbox" id="understand"> Hiểu chức năng và giá trị của màn trước khi sửa</label>
       </section>
       <section class="card link-card edit-only">
         <div class="screen-head"><h2>Link</h2><span>tuỳ chọn — dán từ Figma (Copy link to selection)</span></div>
@@ -334,10 +335,14 @@ const BUILT = {
     { id: 'settings', label: 'Cài đặt', word: 'màn Cài đặt' }
   ],
   style: [
+    { id: 'ref', label: 'Theo màn mẫu' },
     { id: 'xmas', label: 'Giáng sinh' },
     { id: 'tet', label: 'Tết', word: 'Tết' },
+    { id: 'midautumn', label: 'Trung thu', word: 'Trung thu' },
     { id: 'halloween', label: 'Halloween', word: 'Halloween' },
     { id: 'valentine', label: 'Valentine', word: 'Valentine' },
+    { id: 'summer', label: 'Mùa hè' },
+    { id: 'blackfriday', label: 'Black Friday', word: 'Black Friday' },
     { id: 'aura', label: 'Aura' },
     { id: 'glass', label: 'Liquid glass' },
     { id: 'pastel', label: 'Pastel' },
@@ -345,9 +350,18 @@ const BUILT = {
     { id: 'luxury', label: 'Cao cấp' },
     { id: 'cute3d', label: '3D dễ thương', word: '3D dễ thương' },
     { id: 'neon', label: 'Neon' },
-    { id: 'ref', label: 'Theo màn mẫu' }
+    { id: 'material', label: 'Material 3', word: 'Material 3 (Material You)' },
+    { id: 'ios', label: 'iOS native', word: 'iOS native theo Apple HIG' },
+    { id: 'bento', label: 'Bento', word: 'bento (lưới thẻ bo góc)' },
+    { id: 'brutal', label: 'Neo-brutalism', word: 'neo-brutalism (viền đậm, bóng cứng, màu phẳng)' },
+    { id: 'clay', label: 'Clay', word: 'clay (khối mềm, bóng đổ êm)' },
+    { id: 'gradient', label: 'Gradient', word: 'gradient mesh rực rỡ' },
+    { id: 'retro', label: 'Retro Y2K', word: 'retro Y2K' },
+    { id: 'doodle', label: 'Vẽ tay', word: 'vẽ tay (doodle)' },
+    { id: 'kawaii', label: 'Kawaii', word: 'kawaii' }
   ],
   mood: [
+    { id: 'ref', label: 'Theo màn mẫu', word: 'theo màn mẫu' },
     { id: 'bright', label: 'sáng' },
     { id: 'dark', label: 'tối' },
     { id: 'warm', label: 'ấm' },
@@ -358,18 +372,21 @@ const BUILT = {
     { id: 'premium', label: 'sang trọng' }
   ],
   color: [
+    { id: 'ref', label: 'Theo màn mẫu' },
     { id: 'style', label: 'Theo phong cách' },
     { id: 'moodboard', label: 'Từ moodboard' },
     { id: 'brand', label: 'Giữ màu brand' },
     { id: 'hex', label: 'Tự chọn' }
   ],
   image: [
+    { id: 'ref', label: 'Theo màn mẫu', min: 'L2', clause: 'ảnh gốc được đưa vào tham chiếu, vẽ lại theo phong cách ảnh trong màn mẫu', expect: 'Ảnh cùng chủ thể, phong cách theo màn mẫu.' },
     { id: 'keep', label: 'Giữ nguyên', min: 'L1', clause: 'giữ nguyên ảnh', expect: 'Ảnh giữ nguyên.' },
     { id: 'light', label: 'Đổi nhẹ', min: 'L2', clause: 'ảnh gốc được đưa vào tham chiếu, chỉ đổi nhân vật và màu nhấn', expect: 'Ảnh giống gốc, khác nhân vật và màu nhấn.' },
     { id: 'redraw', label: 'Vẽ lại theo bố cục', min: 'L3', clause: 'ảnh gốc được đưa vào tham chiếu, vẽ lại theo bố cục mới', expect: 'Ảnh vẽ lại, cùng chủ thể và cảm xúc.' },
     { id: 'new', label: 'Phong cách mới', min: 'L4', expect: 'Ảnh mới theo phong cách đã chọn.' }
   ],
   changes: [
+    { id: 'ref', label: 'Theo màn mẫu', min: 'L2', clause: 'đổi theo những gì màn mẫu khác bản gốc, trong phạm vi mức' },
     { id: 'comp', label: 'Component', min: 'L2', clause: 'làm mới component' },
     { id: 'icon', label: 'Bộ icon', min: 'L2', clause: 'đổi bộ icon' },
     { id: 'copy', label: 'Chữ gọn hơn', min: 'L2', clause: 'viết lại chữ gọn hơn' },
@@ -384,6 +401,7 @@ const BUILT = {
     { id: 'entry', structure: true, label: 'Điểm vào luồng', min: 'L4', clause: 'đổi điểm vào luồng' }
   ],
   keeps: [
+    { id: 'ref', label: 'Theo màn mẫu', word: 'những phần màn mẫu không đổi' },
     { id: 'emotion', label: 'Cảm xúc ảnh' },
     { id: 'info', label: 'Thông tin ảnh' },
     { id: 'copy', label: 'Nội dung chữ' },
@@ -446,7 +464,7 @@ const STORE = 'figma-tool.v3';
 const LEGACY = 'figma-tool.custom-properties.v1';
 
 function blankState() {
-  return { screen: 'onboard', link: '', level: 'L3', style: '', refLink: '', moods: [], color: 'style', hex: [], image: '', mcp: '', changes: [], keeps: ['func'], note: '', scope: false };
+  return { screen: 'onboard', link: '', level: 'L3', style: '', refLink: '', moods: [], color: 'style', hex: [], image: '', mcp: '', changes: [], keeps: ['func'], note: '', scope: false, understand: false };
 }
 
 function blankCustom() { return { screen: [], style: [], mood: [], changes: [], keeps: [] }; }
@@ -468,11 +486,11 @@ function withEn(values) {
 }
 const EN = {
   'screen:onboard': 'the onboarding screens', 'screen:splash': 'the splash screen', 'screen:home': 'the Home screen', 'screen:paywall': 'the paywall', 'screen:popup': 'the popup', 'screen:list': 'the list screen', 'screen:detail': 'the detail screen', 'screen:feature': 'the feature screen', 'screen:result': 'the result screen', 'screen:settings': 'the Settings screen',
-  'style:xmas': 'Christmas', 'style:tet': 'Lunar New Year', 'style:halloween': 'Halloween', 'style:valentine': 'Valentine', 'style:aura': 'Aura', 'style:glass': 'liquid glass', 'style:pastel': 'pastel', 'style:minimal': 'minimal', 'style:luxury': 'premium', 'style:cute3d': 'cute 3D', 'style:neon': 'neon',
+  'style:xmas': 'Christmas', 'style:tet': 'Lunar New Year', 'style:halloween': 'Halloween', 'style:valentine': 'Valentine', 'style:aura': 'Aura', 'style:glass': 'liquid glass', 'style:pastel': 'pastel', 'style:minimal': 'minimal', 'style:luxury': 'premium', 'style:cute3d': 'cute 3D', 'style:neon': 'neon', 'style:midautumn': 'Mid-Autumn Festival', 'style:summer': 'summer', 'style:blackfriday': 'Black Friday', 'style:material': 'Material 3 (Material You)', 'style:ios': 'native iOS following Apple HIG', 'style:bento': 'bento (rounded card grid)', 'style:brutal': 'neo-brutalism (bold outlines, hard shadows, flat colours)', 'style:clay': 'clay (soft volumes, gentle shadows)', 'style:gradient': 'vivid mesh gradient', 'style:retro': 'retro Y2K', 'style:doodle': 'hand-drawn (doodle)', 'style:kawaii': 'kawaii',
   'mood:bright': 'bright', 'mood:dark': 'dark', 'mood:warm': 'warm', 'mood:cool': 'cool', 'mood:soft': 'soft', 'mood:vivid': 'vivid', 'mood:playful': 'playful', 'mood:premium': 'luxurious',
-  'image:keep': 'keep the images as they are', 'image:light': 'use the original image as reference and change only the character and accent colours', 'image:redraw': 'use the original image as reference and redraw it for the new layout',
-  'changes:comp': 'refresh the components', 'changes:icon': 'change the icon set', 'changes:copy': 'rewrite the copy shorter', 'changes:motion': 'add a light entrance animation', 'changes:order': 'reorder the blocks', 'changes:merge': 'merge or split blocks', 'changes:focus': 'change the most prominent block', 'changes:view': 'change the display pattern (list, grid, carousel)', 'changes:size': 'resize the main block', 'changes:mergeScreen': 'merge screens, keeping every state and action', 'changes:splitScreen': 'split the screen', 'changes:entry': 'move the flow entry point',
-  'keeps:copy': 'the copy', 'keeps:func': 'functions and flows', 'keeps:ads': 'ad placements', 'keeps:cta': 'the CTA button',
+  'image:ref': 'use the original image as reference and redraw it in the image style of the reference screen', 'image:keep': 'keep the images as they are', 'image:light': 'use the original image as reference and change only the character and accent colours', 'image:redraw': 'use the original image as reference and redraw it for the new layout',
+  'changes:ref': 'change what the reference screen does differently from the original, within the level', 'changes:comp': 'refresh the components', 'changes:icon': 'change the icon set', 'changes:copy': 'rewrite the copy shorter', 'changes:motion': 'add a light entrance animation', 'changes:order': 'reorder the blocks', 'changes:merge': 'merge or split blocks', 'changes:focus': 'change the most prominent block', 'changes:view': 'change the display pattern (list, grid, carousel)', 'changes:size': 'resize the main block', 'changes:mergeScreen': 'merge screens, keeping every state and action', 'changes:splitScreen': 'split the screen', 'changes:entry': 'move the flow entry point',
+  'keeps:ref': 'whatever the reference screen leaves unchanged', 'keeps:copy': 'the copy', 'keeps:func': 'functions and flows', 'keeps:ads': 'ad placements', 'keeps:cta': 'the CTA button',
   'redesign:kind:sibling': 'a sibling app that reads as another product', 'redesign:kind:refresh': 'a refresh of this same app',
   'redesign:follow:same': 'follow the flows already redesigned', 'redesign:follow:trial': 'try another direction as a separate trial on Explore', 'redesign:follow:redo': 'redo this flow from the original',
   'redesign:theme:light': 'light', 'redesign:theme:dark': 'dark', 'redesign:theme:both': 'light and dark', 'redesign:theme:flip': 'opposite to the original',
@@ -968,7 +986,7 @@ function screenWord(s) {
 
 function styleClause(s, imageNew) {
   const st = find('style', s.style);
-  const moods = s.moods.map(id => find('mood', id)).filter(Boolean).map(m => wordOf('mood', m));
+  const moods = s.moods.filter(id => id !== 'ref').map(id => find('mood', id)).filter(Boolean).map(m => wordOf('mood', m));
   if (LANG === 'en') {
     if (st && st.id === 'ref') return (imageNew ? 'make the screen and images follow' : 'follow') + ' the style of the reference screen' + (s.refLink ? ' ' + s.refLink : '') + (moods.length ? ', ' + moods.join(', ') + ' tone' : '');
     const lead = imageNew ? 'switch the screen and images to' : 'switch to';
@@ -987,7 +1005,12 @@ function styleClause(s, imageNew) {
   return '';
 }
 
+function usesRef(s) {
+  return s.style === 'ref' || s.color === 'ref' || s.image === 'ref' || ['moods', 'changes', 'keeps'].some(k => s[k].includes('ref'));
+}
+
 function colorClause(s) {
+  if (s.color === 'ref') return t('lấy bảng màu từ màn mẫu', 'take the palette from the reference screen');
   if (s.color === 'moodboard') return t('sử dụng bảng màu trong moodboard', 'use the palette from the moodboard');
   if (s.color === 'brand') return t('giữ màu thương hiệu', 'keep the brand colours');
   if (s.color === 'hex') return s.hex.length ? t('dùng bảng màu ', 'use the palette ') + s.hex.join(' ') : t('dùng bảng màu tự chọn', 'use a custom palette');
@@ -1023,7 +1046,8 @@ function build(s, opts) {
   if (img && !imageNew && allowed(img.min, s)) parts.push(LANG === 'en' ? EN['image:' + img.id] : img.clause);
   const st = styleClause(s, imageNew);
   if (st) parts.push(st);
-  else if (imageNew) parts.push(t('ảnh theo art direction mới', 'give the images a new art direction'));
+  if (s.moods.includes('ref')) parts.push(t('tông màu theo màn mẫu', 'match the tone of the reference screen'));
+  if (!st && imageNew) parts.push(t('ảnh theo art direction mới', 'give the images a new art direction'));
   const color = colorClause(s);
   if (color) parts.push(color);
   const changes = s.changes.map(id => find('changes', id)).filter(c => c && allowed(c.min, s));
@@ -1036,7 +1060,9 @@ function build(s, opts) {
   const keep = keepClause(s);
   if (keep) parts.push(keep);
   let text = parts.join(', ') + '.';
+  if (s.understand) text += ' ' + t('Trước khi sửa, đọc màn và nêu ngắn chức năng (màn để làm gì, action chính, các state) và giá trị (người dùng được gì, thông điệp chính); bản sửa giữ đủ chức năng và làm giá trị đó rõ hơn.', 'Before editing, read the screen and briefly state its function (what it is for, the main actions, its states) and its value (what the user gets, the key message); the edit keeps every function and makes that value clearer.');
   if (img && img.id !== 'keep' && allowed(img.min, s)) text += ' ' + t('Tạo ảnh bằng skill asset-generator, qua ' + mcpText(s.mcp) + '.', 'Generate the images with the asset-generator skill through ' + mcpText(s.mcp) + '.');
+  if (usesRef(s) && s.style !== 'ref') text += ' ' + t('Màn mẫu: ', 'Reference screen: ') + (s.refLink.trim() || t('[link màn mẫu]', '[reference link]')) + '.';
   const note = ft(s, 'note').trim();
   if (note) text += ' ' + capFirst(note.replace(/[.\s]+$/, '')) + '.';
   let scope = '';
@@ -1052,14 +1078,14 @@ function attachments(s) {
   const img = find('image', s.image);
   if (img && img.id !== 'keep' && allowed(img.min, s)) { out.push('gửi ảnh gốc'); out.push('mở MCP ảnh (muse / gemini)'); }
   if (s.color === 'moodboard') out.push('gửi moodboard');
-  if (s.style === 'ref' && !s.refLink.trim()) out.push('dán link màn mẫu ở mục Link');
+  if (usesRef(s) && !s.refLink.trim()) out.push('dán link màn mẫu ở mục Link');
   if (!s.link.trim()) out.push('chọn frame hoặc dán link ở mục Link');
   return out;
 }
 
 function expectation(s) {
   const img = find('image', s.image);
-  let t = LEVELS[s.level].expect;
+  let t = (s.understand ? 'Agent nêu chức năng và giá trị của màn trước. ' : '') + LEVELS[s.level].expect;
   if (img && allowed(img.min, s)) t += ' ' + img.expect;
   return t;
 }
@@ -1231,7 +1257,7 @@ function sampleStates() {
 
 function sampleCard(x) {
   const s = x.state;
-  const card = el('button', 'sample' + (build(s).text === build(state).text ? ' cur' : ''));
+  const card = el('button', 'sample' + (build(Object.assign({}, s, { understand: state.understand })).text === build(state).text ? ' cur' : ''));
   card.type = 'button';
   const head = el('div');
   head.appendChild(el('span', 'tag', s.level));
@@ -1249,8 +1275,8 @@ function sampleCard(x) {
     card.appendChild(del);
   }
   card.addEventListener('click', () => {
-    const link = state.link;
-    state = withEn(Object.assign(blankState(), structuredClone(s), { link }));
+    const { link, understand } = state;
+    state = withEn(Object.assign(blankState(), structuredClone(s), { link, understand }));
     showAll = false;
     openRow = '';
     render();
@@ -1342,6 +1368,7 @@ function renderOutput() {
   ex.appendChild(document.createTextNode(r.expect));
   $('barText').textContent = r.text;
   $('scope').checked = !!state.scope;
+  $('understand').checked = !!state.understand;
   return r;
 }
 
@@ -1531,8 +1558,8 @@ function bind() {
   }));
   $('mReset').addEventListener('click', () => { modeState[mode] = structuredClone(MODES[mode].defaults); render(); toast('Đã làm lại form'); });
   $('resetForm').addEventListener('click', () => {
-    const screen = state.screen;
-    state = Object.assign(blankState(), { screen });
+    const { screen, understand } = state;
+    state = Object.assign(blankState(), { screen, understand });
     openRow = 'level';
     showAll = false;
     render();
@@ -1546,6 +1573,7 @@ function bind() {
   $('samplesAll').addEventListener('click', () => { showAll = !showAll; renderSamples(); });
   $('samplesTitle').addEventListener('click', () => { showAll = !showAll; renderSamples(); });
   $('scope').addEventListener('change', () => { state.scope = $('scope').checked; renderOutput(); persist(); });
+  $('understand').addEventListener('change', () => { state.understand = $('understand').checked; renderOutput(); renderSamples(); persist(); });
   $('copyBtn').addEventListener('click', () => copyPrompt('vi'));
   $('copyEnBtn').addEventListener('click', () => copyPrompt('en'));
   $('barCopy').addEventListener('click', () => copyPrompt('vi'));
