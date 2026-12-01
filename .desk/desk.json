@@ -1,7 +1,7 @@
 {
   "version": 2,
   "seq": {
-    "Q": 20,
+    "Q": 21,
     "M": 3,
     "L": 3,
     "P": 0
@@ -116,40 +116,6 @@
       "proof": "eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)",
       "closed": "2026-12-01",
       "archived": "2026-12-01"
-    },
-    {
-      "id": "Q-11",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: thêm chế độ Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie (mỗi chế độ ra lệnh skill chuẩn + mẫu riêng)",
-      "done": "Chọn từng chế độ ra đúng lệnh /app-redesign, /ui-visual, /screen-from-image, /ads-board, /lottie-motion; mẫu nạp được; Sửa màn không đổi; test Orca",
-      "files": [
-        "figma-tool.html"
-      ],
-      "history": [
-        {
-          "at": "2026-11-27T10:20:14Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T10:20:14Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T10:24:32Z",
-          "status": "done",
-          "note": "Orca: 5 chế độ mới ra đúng lệnh skill; bấm mẫu, chip, gõ chữ, lưu mẫu, Làm lại đều chạy; clone đổi bố cục tự lên L3; ads diff trùng bản thì nhắc; Sửa màn giữ nguyên; console 0 lỗi"
-        }
-      ],
-      "proof": "Orca: 5 chế độ mới ra đúng lệnh skill; bấm mẫu, chip, gõ chữ, lưu mẫu, Làm lại đều chạy; clone đổi bố cục tự lên L3; ads diff trùng bản thì nhắc; Sửa màn giữ nguyên; console 0 lỗi",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
     },
     {
       "id": "M-3",
@@ -457,8 +423,39 @@
       "proof": "BUILT[g][0]=ref cho 6 hàng; build VI/EN đúng, Màn mẫu: [link] khi thiếu; 40 mẫu không lỗi",
       "closed": "2026-12-01",
       "archived": "2026-12-01"
+    },
+    {
+      "id": "Q-21",
+      "kind": "task",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "figma-tool Redesign app: Tham khảo + Flow/link lên đầu form, thêm 'Theo tham chiếu' ở Theme/Kiểu ảnh/Cảm giác/Màu",
+      "done": "2 ô đầu form; chip ref đầu 4 hàng; prompt VI/EN có Tham khảo hoặc [link tham khảo]; gõ link tự chọn Phạm vi",
+      "history": [
+        {
+          "at": "2026-12-01T04:09:52Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-01T04:09:52Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-01T04:09:52Z",
+          "status": "done",
+          "note": "fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng"
+        }
+      ],
+      "proof": "fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng",
+      "closed": "2026-12-01",
+      "archived": "2026-12-01"
     }
   ],
   "leases": {},
-  "updated": "2026-12-01T04:06:15Z"
+  "updated": "2026-12-01T04:09:52Z"
 }

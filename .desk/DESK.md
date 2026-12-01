@@ -22,7 +22,6 @@
 
 - ⏹ **Q-1** Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai — Người dùng nói không cần test prompt mẫu trên màn thật
 - ✅ **Q-10** Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt — eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)
-- ✅ **Q-11** figma-tool: thêm chế độ Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie (mỗi chế độ ra lệnh skill chuẩn + mẫu riêng) — Orca: 5 chế độ mới ra đúng lệnh skill; bấm mẫu, chip, gõ chữ, lưu mẫu, Làm lại đều chạy; clone đổi bố cục tự lên L3; ads diff trùng bản thì nhắc; Sửa màn giữ nguyên; console 0 lỗi
 - ✅ **Q-12** figma-tool Redesign: thêm tính chất chọn/nhập sẵn (kiểu app, nền tảng, cảm giác, màu, giữ, tham khảo, Image MCP, flow theo cách cũ/thử riêng) + chip tự thêm — Orca: mẫu start L4 ra đủ 'Đã chọn sẵn/Cảm giác/Màu/Giữ'; chọn muse2api thêm vào prompt; + Thêm 'Điện ảnh' vào Cảm giác và còn sau reload; build + section + thử riêng hiện Theme/Ảnh/Cảm giác/Màu/Tham khảo; sửa 'cTA' → 'CTA'
 - ✅ **Q-13** figma-tool: nút Copy EN — prompt tiếng Anh cho cả 6 chế độ — 62/62 mẫu (40 sửa màn + 22 chế độ khác) ra tiếng Anh không còn chữ Việt; Orca: Copy EN ở Sửa màn và Redesign copy đúng, toast báo, console 0 lỗi
 - ✅ **Q-14** figma-tool: tuỳ chọn Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP ảnh, prompt nhắc skill asset-generator + MCP đang mở — Orca: Vẽ từ ảnh/Clone/Redesign có hàng Dùng ảnh (Có / Có + tham chiếu / Phong cách mới) + MCP; Sửa màn hiện MCP ảnh khi chọn ảnh đổi; prompt nhắc skill asset-generator qua MCP đã chọn hoặc 'MCP đang mở'; EN không còn chữ Việt; console 0 lỗi
@@ -32,3 +31,4 @@
 - ✅ **Q-18** figma-tool: thêm tùy chọn 'Hiểu chức năng & giá trị màn' ở mục Màn / loại, ghép vào prompt Sửa màn (VI+EN) — node --check OK; build() bật understand → câu VI+EN có mặt, tắt → prompt y như cũ; state.understand nằm trong state nên lưu/chia sẻ đi kèm
 - ✅ **Q-19** figma-tool: Phong cách ≥ 20 tùy chọn, 'Theo màn mẫu' lên đầu — BUILT.style 24 mục, [0]=ref; build() VI/EN cho neo-brutalism đúng
 - ✅ **Q-20** figma-tool: mọi hàng tùy chọn (Tông, Màu, Ảnh, Thay đổi, Giữ) có 'Theo màn mẫu' ở đầu — BUILT[g][0]=ref cho 6 hàng; build VI/EN đúng, Màn mẫu: [link] khi thiếu; 40 mẫu không lỗi
+- ✅ **Q-21** figma-tool Redesign app: Tham khảo + Flow/link lên đầu form, thêm 'Theo tham chiếu' ở Theme/Kiểu ảnh/Cảm giác/Màu — fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng
