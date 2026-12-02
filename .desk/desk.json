@@ -1,7 +1,7 @@
 {
   "version": 2,
   "seq": {
-    "Q": 24,
+    "Q": 25,
     "M": 3,
     "L": 6,
     "P": 0
@@ -126,37 +126,6 @@
       "prio": "P1",
       "text": "figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)",
       "pin": true
-    },
-    {
-      "id": "Q-15",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "Phát hành 1.6.26: figma-tool.html",
-      "done": "dev + main + tag v1.6.26",
-      "history": [
-        {
-          "at": "2026-11-27T10:55:16Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T10:55:16Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T10:55:17Z",
-          "status": "done",
-          "note": "77b6d96 trên dev/main, tag v1.6.26 đã push"
-        }
-      ],
-      "proof": "77b6d96 trên dev/main, tag v1.6.26 đã push",
-      "closed": "2026-11-27",
-      "archived": "2026-11-27"
     },
     {
       "id": "Q-16",
@@ -475,8 +444,39 @@
       "text": "làm xong, cài dặt cho claudecode cli [Image #2] Đừng bắt tôi nhấn",
       "seen": 1,
       "auto": true
+    },
+    {
+      "id": "Q-25",
+      "kind": "task",
+      "created": "2026-12-02",
+      "last": "2026-12-02",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Commit skill figma-ui-flow mystical playbook + cập nhật global + push release",
+      "done": "commit f1f8b0d, push dev+main+tag v1.6.32, install 11 skills → 3 global folders",
+      "history": [
+        {
+          "at": "2026-12-02T07:19:41Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-02T07:19:41Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-02T07:19:41Z",
+          "status": "done",
+          "note": "commit f1f8b0d; pushed dev 66bee99 + main 66bee99 + tag v1.6.32; install verified mystical-card-playbook.md in ~/.claude, ~/.config/opencode, ~/.agents"
+        }
+      ],
+      "proof": "commit f1f8b0d; pushed dev 66bee99 + main 66bee99 + tag v1.6.32; install verified mystical-card-playbook.md in ~/.claude, ~/.config/opencode, ~/.agents",
+      "closed": "2026-12-02",
+      "archived": "2026-12-02"
     }
   ],
   "leases": {},
-  "updated": "2026-12-01T10:46:59Z"
+  "updated": "2026-12-02T07:19:41Z"
 }
