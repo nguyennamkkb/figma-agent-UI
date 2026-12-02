@@ -38,6 +38,7 @@ Full table and levels: `references/process/rework-after-reference.md` §1.
 | New project from scratch | the 8 stages below, from Stage 1; per stage the tool calls are in `references/process/stage-recipes.md` |
 | Design system: tokens, styles, components | `references/standards/design-system.md` → `references/process/stage-recipes.md` (Stages 2–3) → `references/tools/execute-code.md` when no tool fits |
 | Buttons and CTAs | `references/standards/cta-playbook.md` |
+| Divination / Tarot / Mystical UI & anti-slop craft | `references/standards/mystical-card-playbook.md` → `references/process/handoff-qa.md` (§1.G) |
 | Page structure, naming, flow Sections, grids, ad slots | `references/standards/file-standards.md` |
 | Explore directions, critique, motion | `references/process/creative-process.md` (style from a reference → `style-direction`) |
 | Feeling of a screen, icon tiers (functional / tag / emotional object / atmosphere), highlight sections, learning a technique from a reference section, borrowed patterns (Top 10…) | `references/process/emotion-and-icons.md` |

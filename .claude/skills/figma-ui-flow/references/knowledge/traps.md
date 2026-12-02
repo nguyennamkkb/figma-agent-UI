@@ -50,3 +50,11 @@ A shadow is painted outside its layer's box, so anything that crops or covers th
 - Prefer a soft, short shadow (y 2–8, blur 8–24, 8–16 % opacity): a smaller extent needs less room.
 - Check after writing: `screenshot` at `scale: 2` on the top and bottom edges of every shadowed layer; read `effects` with `get_node` to compute the extent.
 - **Exporting `LINEAR_DODGE` / `SCREEN` / `BACKGROUND_BLUR` on transparent PNG leaves noisy coloured speckles around the blur edge** (Figma's premultiplied-alpha rounding divides near-zero alpha by a `0` backdrop) → group the exportable graphic layers (glow, card/orb, subject, sparkles, shadow) into a single `img_<name>` frame using `NORMAL` blend only (no `BACKGROUND_BLUR`), separate from live translatable text and interactive buttons (`Close`), and attach `@2x/@3x PNG` export settings there. *(seen: 2026-12-01, Novel Bite F7 `On Sale Floating` `6004:38746` → `6004:43569`)*
+
+## 7. Mystical UI, Tarot cards and anti-slop
+*(seen: 2026-12-02, `AI Tarot F2` Draft)*
+
+- **Ornate `2:3` Tarot card corners clipped by `cornerRadius` or overlapping `stroke`** → AI-generated Tarot cards with gold filigree borders running to the edge lose their corner flourishes when rounded (`6–16px`) or stroked; set `cornerRadius = 0` and `strokes = []`, using only a soft neutral `DROP_SHADOW` (`../standards/mystical-card-playbook.md` §2).
+- **Translucent glass or glowing subjects generated with `background: "transparent"` refract green** inside the glass and leave green fringe on thin orbital rings → generate translucent/glowing subjects with `background: "opaque"` directly on the UI's dark hex (`#090617` / `#12101A`), reserving `transparent` for opaque hard-edged cutouts (plus green-despill if thin rings remain).
+- **Box-in-box on dark cosmic cards** (a `1:1` dark-framed picture pasted inside a rounded glass card) → either use full-bleed `2:3` card art with a dark bottom `cartouche`, or a transparent frame-breaking cutout (`clipsContent: false`).
+- **Over-unslopping a divination app into a dry SaaS dashboard** (flat dark boxes + plain white rectangular buttons) → keep chrome quiet (no purple-pink gradients, no `✦` sparkles), but preserve nocturnal atmosphere (cosmic backdrop + scrim, moonlight mist, twinkling stars, champagne-brass `#F5C469` ritual accents).

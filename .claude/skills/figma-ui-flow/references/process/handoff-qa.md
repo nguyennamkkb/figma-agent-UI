@@ -47,6 +47,12 @@
 - [ ] Microcopy tone is consistent (buttons are verbs: "Save", "Continue").
 - [ ] Error messages say what happened and how to fix it.
 
+### G. Anti-Slop & Craft
+- [ ] No purple-to-pink hue gradients on CTA buttons/active tabs, and no colored drop-shadow glows spread across every card.
+- [ ] No decorative emoji/`✦` sparkles in labels, headings, or count/status pills (`1 card`, `Upright` use sentence case and quiet text).
+- [ ] At most 3 text color roles from one neutral ramp (`primary`, `secondary`, `muted`) and 2 main weights (`400`, `500`).
+- [ ] Richness is concentrated in 1–2 product **Moments** (hero art, card deck, chart/diagram) while surrounding chrome stays quiet.
+
 ## 2. Accessibility in detail
 
 | Item | Threshold / rule |

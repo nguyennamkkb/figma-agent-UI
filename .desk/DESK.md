@@ -19,6 +19,7 @@
 - **L-3** ×1 Release: luôn git fetch trước khi bump — origin/dev đã có v1.6.27 (agy installer) trong lúc local đang sửa 1.6.27; phải merge rồi bump 1.6.28, nếu không sẽ push hai trạng thái khác nhau dưới cùng version.
 - **L-4** ×1 có thể tạo script check được chứ đừng bắt đọc ảnh mất thời gian
 - **L-5** ×1 chế độ auto mode đừng chặt bash vd Bash(git push:*)
+- **L-6** ×1 làm xong, cài dặt cho claudecode cli [Image #2] Đừng bắt tôi nhấn
 
 ## Recently closed
 

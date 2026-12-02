@@ -3,7 +3,7 @@
   "seq": {
     "Q": 24,
     "M": 3,
-    "L": 5,
+    "L": 6,
     "P": 0
   },
   "goal": [
@@ -465,8 +465,18 @@
       "proof": "typecheck+lint ok, knowledge/setup tests 27 pass, install/reinstall/doctor/uninstall/env-override verified in temp HOME, npm pack ships bundle",
       "closed": "2026-12-01",
       "archived": "2026-12-01"
+    },
+    {
+      "id": "L-6",
+      "kind": "lesson",
+      "created": "2026-12-01",
+      "last": "2026-12-01",
+      "uses": 1,
+      "text": "làm xong, cài dặt cho claudecode cli [Image #2] Đừng bắt tôi nhấn",
+      "seen": 1,
+      "auto": true
     }
   ],
   "leases": {},
-  "updated": "2026-12-01T10:41:09Z"
+  "updated": "2026-12-01T10:46:59Z"
 }
