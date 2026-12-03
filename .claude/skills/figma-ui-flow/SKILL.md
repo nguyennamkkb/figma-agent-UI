@@ -74,6 +74,7 @@ Do not read everything at once. Each stage below states which file it needs.
 | Wrong colour, a recoloured icon, a flat pattern, a missing image edge, an onboarding hero fade | `references/knowledge/traps.md` |
 | A reworked screen came back as the old screen recoloured | `references/process/rework-after-reference.md` + `references/knowledge/traps.md` §4 |
 | A section looks boxy / flat, "chưa nổi", badges look like toys, "học cách làm nổi bật phần này" | `references/process/emotion-and-icons.md` + `references/knowledge/traps.md` §5 |
+| "Tăng hiệu ứng", "bắt mắt hơn", "học hiệu ứng của frame gốc", a redesign that looks poorer than its original | `ui-visual` → `/ui-visual fx` (`references/blend-recipes.md` §8: ten techniques, `compose.js` ops, `fx_profile.py` score) |
 | `audit_design` finding that looks wrong | `references/knowledge/troubleshooting.md` → Audit false positives |
 | `execute_code` hangs or throws | `references/tools/execute-code.md` §0 + `references/knowledge/troubleshooting.md` → Plugin API |
 | What the plugin cannot do (publish, Code Connect, multi-mode on free plan) | `references/tools/connect.md` §3 |
@@ -261,8 +262,8 @@ Read `references/process/handoff-qa.md` sections 4–6.
 - **Dark mode by duplicating screens** → use modes on the Semantic collection.
 - **Drawing both themes by default** → the brief decides the theme; a single-theme project never gets Dark/Light variants or mode checks.
 - **Groups instead of Frames** → Groups have no Auto Layout, padding, or clipping; use Groups only for illustrations.
-- **"Creative" = adding effects** → creativity lies in how content is organized and the emotion it evokes; effects only serve the idea.
+- **Effects without an idea** → creativity lies in how content is organized and the emotion it evokes; effects serve that idea. The opposite trap is as costly: **a screen poorer in effects than the original or the reference** reads as a downgrade even with a better layout — measure both with `ui-visual/scripts/fx_profile.py` and close the gap (`ui-visual/references/blend-recipes.md` §8).
 - **Agent writes a big chunk before checking** (a whole finished screen, or all 3 screens, in one write) → errors pile on errors and fixing costs many times more. Lock the layout with placeholders first, then fill.
 - **Checking too densely** (a screenshot after every small block) → slow and token-heavy, and most shots find nothing. Check numbers every write with `get_node`, look once per pass.
-- **Polishing before the gate** → building out all 3 directions in detail before the user has chosen. In Stage 4, build each direction in Sketch mode (Pass 1–2), just enough to compare, then stop.
+- **Polishing before the gate** → building out all 3 directions in detail before the user has chosen. In Stage 4, build each direction in Sketch mode (Pass 1–2), just enough to compare, then stop. Sketch mode still carries each direction's **effect language** (one `compose.js` batch per screen: glow, particles, sheen/rim, lip): directions compared without their effects are judged flat and rebuilt.
 - **Copying a famous app verbatim** → references must state which principle is being taken, not the surface.

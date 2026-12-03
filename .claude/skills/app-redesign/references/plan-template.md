@@ -29,6 +29,7 @@ Bảng khoảng cách 10 trục (questions.md §2): bản gốc | A | B | C — 
 | Bảng màu (hex) | Chữ | Bo góc / đổ bóng | Ảnh | CTA | Sửa được gì | Rủi ro |
 Hướng đã chọn: … (lý do) · hướng bị loại: … (lý do) · 3 màn main: <tên> (page Explore, section …)
 Ảnh: bảng gốc → mới (giữ / đổi gì) cho các ảnh hero
+Hiệu ứng (`effects.md` §2): "điều làm bản gốc giàu" (5–10 dòng) · bảng 10 ô hiệu ứng gốc | A | B | C · điểm `fx_profile.py` gốc → mỗi hướng (≥ 85 %)
 
 ## 5. Component và CTA
 - Component theo dạng màn: …

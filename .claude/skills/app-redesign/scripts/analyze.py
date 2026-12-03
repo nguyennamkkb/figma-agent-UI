@@ -187,6 +187,16 @@ def short(name, n=40):
     return name if len(name) <= n else name[: n - 1] + "…"
 
 
+
+def check_truncated(inv, path):
+    """figma-agent cuts any saved array longer than 500 items to 500 + a "<N more>" string."""
+    for key in ("screens", "sections", "connectors"):
+        arr = inv.get(key) or []
+        if arr and isinstance(arr[-1], str) and arr[-1].endswith("more>"):
+            raise SystemExit(f"{path}: '{key}' was cut at 500 items ({arr[-1]}) by the savePath array cap. "
+                             "Rescan page by page (scan.js pages: [one page]) and merge the arrays.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("inventory")
@@ -194,6 +204,7 @@ def main():
     a = ap.parse_args()
     inv_path = Path(a.inventory)
     inv = json.loads(inv_path.read_text())
+    check_truncated(inv, inv_path)
     assign_banner_sections(inv)
     out_dir = Path(a.out) if a.out else inv_path.parent
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -218,9 +218,13 @@ input[type=text]:focus{outline:2px solid var(--accent-soft);border-color:var(--a
         </main>
       </div>
       <section class="card screen-card edit-only">
-        <div class="screen-head"><h2>Màn / loại</h2><span>chọn trước — mẫu bên dưới đổi theo</span></div>
+        <div class="screen-head"><h2>Phạm vi sửa</h2><span>cả màn hoặc một section</span></div>
+        <div class="chips" id="scopeType"></div>
+      </section>
+      <section class="card screen-card edit-only">
+        <div class="screen-head"><h2>Màn / loại</h2><span>chọn trước — bấm lại để bỏ chọn</span></div>
         <div class="chips" id="screen"></div>
-        <label class="opt"><input type="checkbox" id="understand"> Hiểu chức năng và giá trị của màn trước khi sửa</label>
+        <div class="chips" id="understandChip"></div>
       </section>
       <section class="card link-card edit-only">
         <div class="screen-head"><h2>Link</h2><span>tuỳ chọn — dán từ Figma (Copy link to selection)</span></div>
@@ -464,7 +468,7 @@ const STORE = 'figma-tool.v3';
 const LEGACY = 'figma-tool.custom-properties.v1';
 
 function blankState() {
-  return { screen: 'onboard', link: '', level: 'L3', style: '', refLink: '', moods: [], color: 'style', hex: [], image: '', mcp: '', changes: [], keeps: ['func'], note: '', scope: false, understand: false };
+  return { screen: 'onboard', scopeType: 'screen', link: '', level: 'L3', style: '', refLink: '', moods: [], color: 'style', hex: [], image: '', mcp: '', changes: [], keeps: ['func'], note: '', scope: false, understand: false };
 }
 
 function blankCustom() { return { screen: [], style: [], mood: [], changes: [], keeps: [] }; }
@@ -562,7 +566,7 @@ const MODES = {
       { id: 'color', label: 'Màu', type: 'chips', clear: true, options: [{ id: 'ref', label: 'Theo tham chiếu', word: 'theo tham chiếu' }, { id: 'auto', label: 'Agent đề xuất', word: 'agent tự đề xuất' }, { id: 'moodboard', label: 'Theo moodboard', word: 'theo moodboard đính kèm' }, { id: 'brand', label: 'Giữ màu brand', word: 'giữ màu thương hiệu' }, { id: 'text', label: 'Tự nhập' }], show: v => v.cmd === 'start' || v.follow === 'trial' },
       { id: 'colorText', label: 'Màu chủ đạo', type: 'text', placeholder: 'vd: tím than + vàng ánh kim, hoặc #1B1F3B #F5C451', show: v => v.color === 'text' && (v.cmd === 'start' || v.follow === 'trial') },
       { id: 'platform', label: 'Nền tảng', type: 'chips', clear: true, options: [{ id: 'ios', label: 'iOS', word: 'iOS' }, { id: 'android', label: 'Android', word: 'Android' }, { id: 'both', label: 'Cả hai', word: 'iOS + Android' }], show: v => v.cmd === 'start' },
-      { id: 'keep', label: 'Giữ', type: 'chips', multi: true, add: true, options: [{ id: 'ads', label: 'Vị trí quảng cáo' }, { id: 'cta', label: 'CTA mua' }, { id: 'copy', label: 'Chữ / copy' }, { id: 'logo', label: 'Logo, tên app' }, { id: 'icons', label: 'Bộ icon' }, { id: 'nav', label: 'Thanh điều hướng' }], show: v => v.cmd !== 'audit' },
+      { id: 'keep', label: 'Giữ', type: 'chips', multi: true, add: true, options: [{ id: 'func', label: 'Chức năng, luồng' }, { id: 'ads', label: 'Vị trí quảng cáo' }, { id: 'cta', label: 'CTA mua' }, { id: 'copy', label: 'Chữ / copy' }, { id: 'logo', label: 'Logo, tên app' }, { id: 'icons', label: 'Bộ icon' }, { id: 'nav', label: 'Thanh điều hướng' }], show: v => v.cmd !== 'audit' },
       ...imgFields(v => v.cmd !== 'audit'),
       { id: 'note', label: 'Thêm', type: 'text', placeholder: 'Ý riêng' }
     ],
@@ -685,14 +689,15 @@ const MODES = {
   },
   ads: {
     label: 'Ads board', skill: '/ads-board',
-    defaults: { cmd: 'one', flow: 'first-open', version: 'V2.0.0', v2: 'V2.0.0', newver: '', note: '' },
+    defaults: { cmd: 'one', flow: 'first-open', version: 'V2.0.0', v2: 'V2.0.0', newver: '', note: '', request: '' },
     fields: [
       { id: 'cmd', label: 'Việc', type: 'chips', options: [{ id: 'one', label: 'Vẽ 1 phiên bản' }, { id: 'add', label: 'Thêm phiên bản' }, { id: 'all', label: 'Vẽ tất cả' }, { id: 'diff', label: 'So sánh 2 bản' }, { id: 'matrix', label: 'Ma trận' }] },
       { id: 'flow', label: 'Luồng', type: 'text', placeholder: 'first-open', show: v => v.cmd === 'one' || v.cmd === 'add' },
       { id: 'version', label: 'Phiên bản', type: 'chips', options: ADS_VERSIONS, show: v => v.cmd === 'one' || v.cmd === 'diff', labelFor: v => v.cmd === 'diff' ? 'Bản cũ' : 'Phiên bản' },
       { id: 'v2', label: 'Bản mới', type: 'chips', options: ADS_VERSIONS, show: v => v.cmd === 'diff' },
       { id: 'newver', label: 'Bản mới', type: 'text', placeholder: 'vd: V2.1.0', show: v => v.cmd === 'add' },
-      { id: 'note', label: 'Thay đổi', type: 'text', placeholder: 'vd: thêm native ở màn Language', show: v => v.cmd === 'add' }
+      { id: 'note', label: 'Thay đổi', type: 'text', placeholder: 'vd: thêm native ở màn Language', show: v => v.cmd === 'add' },
+      { id: 'request', label: 'Yêu cầu vẽ', type: 'text', placeholder: 'vd: vẽ lại onboarding 01–05; giữ ad 1–3', show: v => v.cmd === 'one' || v.cmd === 'all' }
     ],
     build(v) {
       const flow = v.flow.trim() && v.flow.trim() !== 'first-open' ? v.flow.trim() + ' ' : '';
@@ -702,43 +707,50 @@ const MODES = {
       else if (v.cmd === 'all') text = '/ads-board all';
       else if (v.cmd === 'diff') text = '/ads-board diff ' + v.version + ' ' + v.v2;
       else text = '/ads-board matrix';
+      const request = ft(v, 'request').trim();
+      if (request && (v.cmd === 'one' || v.cmd === 'all')) text += '\n' + capFirst(request.replace(/[.\s]+$/, '')) + '.';
       const need = v.cmd === 'add' ? ['gửi spec YAML + ảnh wireframe bản mới'] : [];
       if (v.cmd === 'diff' && v.version === v.v2) need.push('chọn 2 bản khác nhau');
       return { text, need, expect: { one: 'Vẽ lại section của bản đó: hàng có quảng cáo và hàng không quảng cáo.', add: 'Thêm section phiên bản mới kèm ghi chú thay đổi so với bản trước.', all: 'Vẽ lại mọi phiên bản và bộ Ads Kit.', diff: 'Bảng khác biệt giữa 2 bản, không vẽ gì.', matrix: 'Bảng màn × phiên bản, tô các ô thay đổi.' }[v.cmd] };
     },
     samples: [
-      { cmd: 'one', version: 'V1.9.0' },
+      { cmd: 'one', version: 'V1.9.0', request: 'vẽ lại onboarding 01–05; giữ ad 1–3' },
       { cmd: 'add', newver: 'V2.1.0', note: 'thêm native ở màn Language', en: { note: 'add a native ad on the Language screen' } },
       { cmd: 'diff', version: 'V1.9.0', v2: 'V2.0.0' },
-      { cmd: 'all' }
+      { cmd: 'all', request: 'cập nhật toàn bộ board' }
     ]
   },
   lottie: {
     label: 'Lottie', skill: '/lottie-motion',
-    defaults: { cmd: 'start', kind: 'loading', brief: '', platforms: ['ios', 'android'], id: '', file: '' },
+    defaults: { cmd: 'start', kind: 'loading', section: '', brief: '', platforms: ['ios', 'android'], id: '', file: '' },
     fields: [
-      { id: 'cmd', label: 'Việc', type: 'chips', options: [{ id: 'start', label: 'Bắt đầu' }, { id: 'build', label: 'Dựng + xuất' }, { id: 'audit', label: 'Kiểm tra file' }, { id: 'handoff', label: 'Bàn giao' }] },
+      { id: 'cmd', label: 'Việc', type: 'chips', options: [{ id: 'start', label: 'Dựng' }, { id: 'audit', label: 'Kiểm tra' }] },
       { id: 'kind', label: 'Loại', type: 'chips', options: [{ id: 'loading', label: 'Loading' }, { id: 'success', label: 'Thành công' }, { id: 'icon', label: 'Icon động' }, { id: 'onboarding', label: 'Onboarding' }, { id: 'empty', label: 'Empty state' }, { id: 'button', label: 'Nút / CTA' }], show: v => v.cmd === 'start' },
+      { id: 'section', label: 'Link section chứa asset / mẫu *', type: 'text', placeholder: 'vd: https://www.figma.com/design/...?node-id=...', show: v => v.cmd === 'start' },
       { id: 'brief', label: 'Mô tả', type: 'text', placeholder: 'vd: vòng tròn tím xoay 1.2s, lặp, dưới 30KB', show: v => v.cmd === 'start' },
       { id: 'platforms', label: 'Nền tảng', type: 'chips', multi: true, options: [{ id: 'ios', label: 'iOS', word: 'iOS' }, { id: 'android', label: 'Android', word: 'Android' }, { id: 'web', label: 'Web', word: 'Web' }], show: v => v.cmd === 'start' },
-      { id: 'id', label: 'Mã motion', type: 'text', placeholder: 'MOT-01 (để trống = cái đang làm)', show: v => v.cmd === 'build' || v.cmd === 'handoff' },
+      { id: 'id', label: 'Mã motion', type: 'text', placeholder: 'MOT-01 (để trống = cái đang làm)', show: v => v.cmd === 'start' },
       { id: 'file', label: 'File', type: 'text', placeholder: 'Đường dẫn .json hoặc .lottie', show: v => v.cmd === 'audit' }
     ],
     build(v) {
       let text;
       if (v.cmd === 'start') {
         const pf = v.platforms.map(id => optLabel(fieldOf('lottie', 'platforms'), id));
+        const section = ft(v, 'section').trim();
         text = '/lottie-motion start ' + optLabel(fieldOf('lottie', 'kind'), v.kind) + ': ' + gap(ft(v, 'brief'), t('mô tả chuyển động', 'motion description')) + (pf.length ? t(', cho ', ', for ') + pf.join(' + ') : '');
-      } else if (v.cmd === 'audit') text = '/lottie-motion audit ' + gap(v.file, 'file');
-      else text = '/lottie-motion ' + v.cmd + (v.id.trim() ? ' ' + v.id.trim() : '');
-      return { text, need: [], expect: { start: 'Bản đặc tả chuyển động, cách xuất và giới hạn dung lượng để duyệt; chưa vẽ.', build: 'Animation trong Figma + file Lottie/dotLottie, điểm audit ≥ 80.', audit: 'Báo cáo lỗi chặn, cảnh báo và điểm; không sửa file.', handoff: 'Gói bàn giao: spec, file, preview, ghi chú iOS/Android, QA.' }[v.cmd] };
+        text += '\n' + t('Link section mẫu: ', 'Source section link: ') + (section || t('[dán link section chứa asset/mẫu]', '[paste the section link with the asset/sample]'));
+        if (v.id.trim()) text += '\nMã motion: ' + v.id.trim();
+        text += '\n' + t('Sau khi duyệt spec: build + export + audit.', 'After spec approval: build + export + audit.');
+      } else {
+        text = '/lottie-motion audit ' + gap(v.file, 'file');
+      }
+      const need = v.cmd === 'start' && !ft(v, 'section').trim() ? [t('dán link section chứa asset/mẫu', 'paste the section link with the asset/sample')] : [];
+      return { text, need, expect: { start: 'Bản đặc tả chuyển động, cách xuất và giới hạn dung lượng để duyệt; duyệt xong mới build + export.', audit: 'Báo cáo lỗi chặn, cảnh báo và điểm; không sửa file.' }[v.cmd] };
     },
     samples: [
-      { cmd: 'start', kind: 'loading', brief: 'vòng tròn tím xoay 1.2s, lặp, dưới 30KB', en: { brief: 'purple ring spinning 1.2s, looping, under 30KB' } },
-      { cmd: 'start', kind: 'success', brief: 'dấu tick vẽ nét rồi nảy nhẹ, 0.8s, chạy một lần', en: { brief: 'checkmark draws its stroke then bounces lightly, 0.8s, plays once' } },
-      { cmd: 'build' },
-      { cmd: 'audit' },
-      { cmd: 'handoff' }
+      { cmd: 'start', tag: 'Dựng', kind: 'loading', section: 'https://www.figma.com/design/FILE?node-id=101-202', brief: 'vòng tròn tím xoay 1.2s, lặp, dưới 30KB', en: { brief: 'purple ring spinning 1.2s, looping, under 30KB' } },
+      { cmd: 'start', tag: 'Dựng', kind: 'success', section: 'https://www.figma.com/design/FILE?node-id=303-404', brief: 'dấu tick vẽ nét rồi nảy nhẹ, 0.8s, chạy một lần', en: { brief: 'checkmark draws its stroke then bounces lightly, 0.8s, plays once' } },
+      { cmd: 'audit', tag: 'Kiểm tra' }
     ]
   }
 };
@@ -751,6 +763,7 @@ function mv(m) {
   const cur = modeState[k] || (modeState[k] = {});
   const defs = MODES[k].defaults;
   Object.keys(defs).forEach(key => { if (!(key in cur)) cur[key] = structuredClone(defs[key]); });
+  if (k === 'lottie' && !['start', 'audit'].includes(cur.cmd)) cur.cmd = 'start';
   return cur;
 }
 
@@ -882,7 +895,8 @@ function renderModeSamples() {
     const card = el('button', 'sample' + (text === current ? ' cur' : ''));
     card.type = 'button';
     const head = el('div');
-    head.appendChild(el('span', 'tag', (text.split(/\s+/)[1] || MODES[mode].skill).replace(/^\[.*/, MODES[mode].skill)));
+    const tag = (x.values.tag || text.split(/\s+/)[1] || MODES[mode].skill).replace(/^\[.*/, MODES[mode].skill);
+    head.appendChild(el('span', 'tag', tag));
     if (x.own) head.appendChild(el('span', 'who', 'Mẫu của bạn'));
     card.appendChild(head);
     card.appendChild(el('p', '', text));
@@ -1019,7 +1033,7 @@ function styleClause(s, imageNew) {
     if (moods.length) x += ', tông ' + moods.join(', ');
     return x;
   }
-  if (st) return lead + 'chuyển sang phong cách ' + [wordOf('style', st)].concat(moods).join(', ');
+  if (st) return lead + 'chuyển sang phong cách ' + wordOf('style', st) + (moods.length ? ', tông ' + moods.join(', ') : '');
   if (moods.length) return lead + 'chuyển sang tông ' + moods.join(', ');
   return '';
 }
@@ -1057,9 +1071,18 @@ function build(s, opts) {
   const parts = [];
   const gaps = [];
   const screen = screenWord(s);
+  const screenLabel = (find('screen', s.screen) || {}).label || '';
   const screenGap = t('[màn]', '[screen]');
-  if (!screen) gaps.push(screenGap);
-  parts.push(t('Sửa ', 'Edit ') + (screen || screenGap) + (s.link ? ' (' + s.link + ')' : '') + t(' theo mức ', ' at level ') + s.level);
+  const sectionScope = s.scopeType === 'section';
+  if (sectionScope) {
+    if (!s.link.trim()) gaps.push(t('[link section]', '[section link]'));
+  } else if (!screen) {
+    gaps.push(screenGap);
+  }
+  const target = sectionScope
+    ? t('Sửa section', 'Edit section') + (screenLabel ? t(' trong màn ', ' in the screen ') + screenLabel : '') + (s.link ? ' (' + s.link + ')' : ' ' + t('[link section]', '[section link]'))
+    : t('Sửa ', 'Edit ') + (screen || screenGap) + (s.link ? ' (' + s.link + ')' : '');
+  parts.push(target + t(' theo mức ', ' at level ') + s.level);
   const img = find('image', s.image);
   const imageNew = !!(img && img.id === 'new' && allowed(img.min, s));
   if (img && !imageNew && allowed(img.min, s)) parts.push(LANG === 'en' ? EN['image:' + img.id] : img.clause);
@@ -1084,6 +1107,7 @@ function build(s, opts) {
   if (usesRef(s) && s.style !== 'ref') text += ' ' + t('Màn mẫu: ', 'Reference screen: ') + (s.refLink.trim() || t('[link màn mẫu]', '[reference link]')) + '.';
   const note = ft(s, 'note').trim();
   if (note) text += ' ' + capFirst(note.replace(/[.\s]+$/, '')) + '.';
+  if (sectionScope) text += ' ' + t('Chỉ sửa section này, không đụng phần còn lại của màn.', 'Edit only this section; leave the rest of the screen untouched.');
   let scope = '';
   if (o.scope) {
     const lv = LANG === 'en' ? LEVELS_EN[s.level] : LEVELS[s.level];
@@ -1150,7 +1174,12 @@ function pick(group, item) {
       }
     }
   } else if (group === 'screen') {
-    state.screen = item.id;
+    if (state.screen === item.id) {
+      state.screen = '';
+      state.understand = true;
+    } else {
+      state.screen = item.id;
+    }
     showAll = false;
     openRow = 'level';
   } else {
@@ -1209,6 +1238,35 @@ function addChip(group) {
   return b;
 }
 
+function renderScopeType() {
+  const box = $('scopeType');
+  box.textContent = '';
+  [['screen', 'Cả màn'], ['section', 'Section']].forEach(([id, label]) => {
+    const b = el('button', 'chip' + (state.scopeType === id ? ' on' : ''), label);
+    b.type = 'button';
+    b.addEventListener('click', () => { state.scopeType = id; render(); });
+    box.appendChild(b);
+  });
+}
+
+function renderUnderstandChip() {
+  const box = $('understandChip');
+  box.textContent = '';
+  const b = el('button', 'chip' + (state.understand ? ' on' : ''), 'Đọc hiểu chức năng');
+  b.type = 'button';
+  b.title = 'Đọc màn, nêu chức năng, action chính, state và giá trị trước khi sửa';
+  b.setAttribute('aria-pressed', state.understand ? 'true' : 'false');
+  b.addEventListener('click', () => {
+    state.understand = !state.understand;
+    b.classList.toggle('on', state.understand);
+    b.setAttribute('aria-pressed', String(state.understand));
+    renderOutput();
+    renderSamples();
+    persist();
+  });
+  box.appendChild(b);
+}
+
 function renderChips(group) {
   const box = $(group);
   box.textContent = '';
@@ -1221,6 +1279,8 @@ function renderChips(group) {
     if (!ok) {
       b.title = 'Bấm để lên ' + item.min;
       b.appendChild(el('small', '', item.min + '+'));
+    } else if (group === 'screen' && on) {
+      b.title = 'Bấm lại để bỏ chọn';
     } else if (GATED[group] && item.clause) {
       b.title = item.clause;
     }
@@ -1387,7 +1447,6 @@ function renderOutput() {
   ex.appendChild(document.createTextNode(r.expect));
   $('barText').textContent = r.text;
   $('scope').checked = !!state.scope;
-  $('understand').checked = !!state.understand;
   return r;
 }
 
@@ -1431,7 +1490,9 @@ function render() {
     return;
   }
   renderRows();
+  renderScopeType();
   ['screen', 'style', 'mood', 'color', 'image', 'changes', 'keeps'].forEach(renderChips);
+  renderUnderstandChip();
   renderLevels();
   renderSamples();
   renderHex();
@@ -1592,7 +1653,6 @@ function bind() {
   $('samplesAll').addEventListener('click', () => { showAll = !showAll; renderSamples(); });
   $('samplesTitle').addEventListener('click', () => { showAll = !showAll; renderSamples(); });
   $('scope').addEventListener('change', () => { state.scope = $('scope').checked; renderOutput(); persist(); });
-  $('understand').addEventListener('change', () => { state.understand = $('understand').checked; renderOutput(); renderSamples(); persist(); });
   $('copyBtn').addEventListener('click', () => copyPrompt('vi'));
   $('copyEnBtn').addEventListener('click', () => copyPrompt('en'));
   $('barCopy').addEventListener('click', () => copyPrompt('vi'));

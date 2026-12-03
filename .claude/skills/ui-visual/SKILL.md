@@ -1,6 +1,6 @@
 ---
 name: ui-visual
-description: Professional UI visuals in Figma — banners, promo/VIP cards, popups with an illustrated header, hero and thumbnail art, coupons, topic cards, empty/success art. Measures a reference visual's style DNA and layer recipe instead of guessing, decides per layer what is AI-generated (scene or cut-out), native vector/effect or live text, generates the pieces through asset-generator, and composites them with filters, blend modes, masks, glows, glass strokes and frame-breaking subjects, then checks a QA rubric. Commands — `/ui-visual clone REF [L1-L4] [changes]`, `/ui-visual create BRIEF [ref]`, `/ui-visual extract REF`. Use when the user wants a visual "like this one", "sao chép visual này nhưng đổi…", "làm banner/popup/coupon theo phong cách này", "tạo ảnh minh hoạ ghép nhiều lớp", "phân tích visual". Not for whole screens (figma-ui-flow, screen-from-image).
+description: Professional UI visuals in Figma — banners, promo/VIP cards, popups with an illustrated header, hero and thumbnail art, coupons, topic cards, empty/success art. Measures a reference visual's style DNA and layer recipe instead of guessing, decides per layer what is AI-generated (scene or cut-out), native vector/effect or live text, generates the pieces through asset-generator, composites them with filters, blends, masks, glows and frame-breaking subjects, then checks a QA rubric. Also scores the effect layer of a finished screen against its original (`fx_profile.py`) and adds what is missing. Commands — `/ui-visual clone REF [L1-L4] [changes]`, `/ui-visual create BRIEF [ref]`, `/ui-visual extract REF`, `/ui-visual fx TARGET [BASELINE]`. Use when the user wants a visual "like this one", "sao chép visual này nhưng đổi…", "làm banner/popup/coupon theo phong cách này", "phân tích visual", "tăng hiệu ứng", "học hiệu ứng của frame gốc". Not for building whole screens (figma-ui-flow, screen-from-image).
 ---
 
 # ui-visual — measure, decompose, generate, composite, prove
@@ -60,6 +60,9 @@ Steps 0 (slot = the reference's), 1, 2, 4 → `recipe.md` + `ratios.md`. Ends wi
 ### `/ui-visual clone <ref> [L1|L2|L3|L4] [changes]`
 Full pipeline. Default level `L2` when the user says "đổi chút" without detail; ask (◆) when the change touches layout or subject and is unclear. Build the clone next to the reference (`h.freeSpot()` or the slot the user names), never on top of it.
 
+### `/ui-visual fx <target> [baseline]`
+Effect pass on a finished screen, card or set of screens (also called by `app-redesign` and `figma-ui-flow`). 1) `decode.js` on the baseline (the original frame, or the user's reference) and on each target → `fx_profile.py baseline target…` → which of the ten techniques of `references/blend-recipes.md` §8 are thin or missing. 2) Map each missing technique to the target's own material (a neon line in a tech direction, a pearl sheen in a glass one) and write the op list. 3) `compose.js` with those ops, `unclip` first. 4) Screenshot, fix boxes and covered text, rerun `fx_profile.py` until FX-OK (≥ 85 % of the baseline) or the user asks for calmer. No layout, copy or CTA class changes.
+
 ### `/ui-visual create <brief> [ref]`
 Full pipeline at `L4`. Without a reference, pick the archetype (`references/archetypes.md`) and the style through `style-direction` (one direction, or three to choose from when the brief is open), then run steps 2–8 on that archetype's default layer stack.
 
@@ -69,7 +72,8 @@ Full pipeline at `L4`. Without a reference, pick the archetype (`references/arch
 |---|---|
 | Self-questions per step, change levels | `references/decode-checklist.md` |
 | Layer decision tree, what AI cannot do well | `references/layer-taxonomy.md` |
-| Native recipes: glass stroke, glow, beam, sparkle, color blob, CTA 2-band, ticket, fade, ground shadow, color wrap, image grading | `references/blend-recipes.md` |
+| Native recipes: glass stroke, glow, beam, sparkle, color blob, CTA 2-band, ticket, fade, ground shadow, color wrap, image grading | `references/blend-recipes.md` §1–7 |
+| Screen-level effects: the ten techniques with numbers, rules, measuring richness | `references/blend-recipes.md` §8 |
 | Archetypes: layer stack + ratios for banner, popup, hero, thumb, coupon, topic card | `references/archetypes.md` |
 | AST entry, style block, negative block, asset QC, regeneration table | `references/prompt-blocks.md` |
 | QA tests and pass marks | `references/qa-rubric.md` |
@@ -81,8 +85,9 @@ Full pipeline at `L4`. Without a reference, pick the archetype (`references/arch
 
 | Script | Run | Does |
 |---|---|---|
-| `scripts/decode.js` | `execute_code` body; set `OPTIONS.rootId`; pass `savePath: visuals/<slug>/decode.json` | Layer tree with boxes, ratios to the root, fills (solid / gradient stops / image filters), strokes, effects, blend, masks, rotation, overflow + `breaksFrame` (escapes the root) + `breaksCard` (escapes a sibling card it overlaps), text specs; summary with palette shares, blend and effect counts, fonts |
+| `scripts/decode.js` | `execute_code` body; set `OPTIONS.rootId`; pass `savePath: visuals/<slug>/decode.json` | Layer tree with boxes, ratios to the root, fills (solid / gradient stops / image filters), strokes, effects, blend, masks, rotation, overflow + `breaksFrame` (escapes the root) + `breaksCard` (escapes a sibling card it overlaps), text specs; summary with palette shares, blend and effect counts, fonts. Lists over 400 layers come back as `layerChunks` (figma-agent cuts saved arrays at 500 items); the Python readers flatten them |
 | `scripts/ratios.py` | `python3 ratios.py decode.json [--target 360x200] [--out ratios.md]` | Turns the measurements into rules (font ÷ height, blur ÷ size, stroke ÷ height, radius ÷ short side, subject coverage and overflow, rotation ladder) and recomputes them for the target |
-| `scripts/compose.js` | `execute_code` body; set `OPTIONS.parentId` and `OPTIONS.ops` | Ops: `filter`, `blend`, `glow`, `blob`, `beam`, `sparkle`, `glassStroke`, `glass`, `groundShadow`, `colorWrap`, `ticket`, `fade`. Returns the created/changed id per op, errors per op without stopping the batch |
+| `scripts/compose.js` | `execute_code` body; set `OPTIONS.parentId` and `OPTIONS.ops` | Visual ops: `filter`, `blend`, `glow`, `blob`, `beam`, `sparkle`, `glassStroke`, `glass`, `groundShadow`, `colorWrap`, `ticket`, `fade`. Screen ops (§8): `sheen`, `rim`, `glint`, `particles`, `floorLight`, `textExtrude`, `buttonLip`, `stackedShadow`, `horizon`, `blurClone`, `dim`, `unclip`. Returns the created/changed id per op, errors per op without stopping the batch |
+| `scripts/fx_profile.py` | `python3 fx_profile.py base.json [new.json …] [--out fx-profile.md] [--json] [--min-ratio 0.85]` | Effect profile from decode.json: counts per technique (system chrome excluded), weighted richness score, techniques used; with several files flags **FX-POOR** targets and names the missing technique + op. Exit 2 on FX-POOR |
 
 Images reach the canvas through `render_tree` (`image` node, `src` = absolute local path); `compose.js` then works on their node ids. Read a script file and paste its body into `execute_code` with `OPTIONS` filled in; do not edit the script itself per run.

@@ -185,8 +185,16 @@ const paletteOut = [...palette.entries()]
   .slice(0, 24)
   .map(([color, w]) => ({ color, share: round(w / total, 3) }));
 
-return {
+// figma-agent truncates any array longer than 500 items when it writes savePath ("<N more>"):
+// send long layer lists as chunks of 400; readers flatten `layerChunks` (ratios.py, fx_profile.py).
+const CHUNK = 400;
+const out = {
   root: { id: root.id, name: root.name, type: root.type, width: round(RW), height: round(RH) },
   summary: { ...counts, depthMax, truncated, blends, effects: effectStats, fonts, palette: paletteOut },
-  layers,
 };
+if (layers.length <= CHUNK) out.layers = layers;
+else {
+  out.layerChunks = [];
+  for (let i = 0; i < layers.length; i += CHUNK) out.layerChunks.push(layers.slice(i, i + CHUNK));
+}
+return out;

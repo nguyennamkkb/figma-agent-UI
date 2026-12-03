@@ -41,6 +41,14 @@ Matching: pinned `currentId` first; otherwise text similarity (after `copyMap`),
 | LVL-SIZE | warn | L1 flow: the frame size changed |
 | LVL-LIGHT | warn | L3 flow: a master is too close to the baseline — fewer than 3 recorded `moves` or no structural (S) move, or, with no moves recorded, text order agreement ≥ 0.97. Add moves (`levels.md` §1.1) or record the flow as L2 |
 
+5. Effect richness: `decode.js` on each master of the flow and its baseline screen, then `python3 ui-visual/scripts/fx_profile.py <baseline> <current> …` (`effects.md` §4):
+
+| Code | Level | Rule |
+|---|---|---|
+| FX-POOR | error | a master scores < 85 % of its baseline screen or uses 2+ fewer techniques — run `/ui-visual fx` on it; allowed only when `project.md` → Decisions records a calmer look |
+| FX-MISSING | warn | a technique the baseline relies on (≥ 2 uses) is not carried and not replaced by one of equal weight |
+| FX-BOX | warn | a glow or blur ends in a straight edge (clipped by a frame) — `unclip` |
+
 Heuristics can be wrong: open the screen before reporting a warning as a defect.
 
 ## 3. Quality

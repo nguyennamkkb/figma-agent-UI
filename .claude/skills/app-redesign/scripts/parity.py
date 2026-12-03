@@ -49,7 +49,15 @@ L3_MIN_MOVES = 3
 
 
 def load(p):
-    return json.loads(Path(p).read_text()) if p and Path(p).exists() else None
+    if not (p and Path(p).exists()):
+        return None
+    d = json.loads(Path(p).read_text())
+    for key in ("screens", "sections", "connectors"):
+        arr = d.get(key) if isinstance(d, dict) else None
+        if arr and isinstance(arr[-1], str) and arr[-1].endswith("more>"):
+            raise SystemExit(f"{p}: '{key}' was cut at 500 items ({arr[-1]}) by the savePath array cap. "
+                             "Rescan page by page and merge the arrays.")
+    return d
 
 
 def usable(inv):

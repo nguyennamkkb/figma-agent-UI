@@ -36,7 +36,7 @@ At L3 and L4 the "Keep" column above shrinks to the image's message and emotion;
 
 ## Onboarding images — the baked bottom fade (mandatory)
 
-Model: AI Chatbot F4, frame `Compare · OB2b · E · fade 76→92%` (`13002:22650`): hero 360×640 at the top of a 360×800 screen whose fill is the background colour (`#FBF6F3`), the fade baked into the image pixels from 76 % to 92 % of its height, the copy block (pager, title, body) starting at y ≈ 592 (92 % of 640) on the flat colour, Next button below. Earlier model kept for the scene recipe: `examples/onboarding-fade-reference.png`.
+Model (approved): hero 360×640 at the top of a 360×800 screen whose fill is the background colour (`#FBF6F3`), the fade baked into the image pixels from 76 % to 92 % of its height, the copy block (pager, title, body) starting at y ≈ 592 (92 % of 640) on the flat colour, Next button below. Earlier model kept for the scene recipe: `examples/onboarding-fade-reference.png`.
 
 Two steps: **the AI makes the scene, the script makes the fade.** A fade drawn by the image model lands anywhere between 70 and 95 % and never hits the exact hex; `bake_fade.py` is exact and repeatable.
 
@@ -80,8 +80,8 @@ Each onboarding page has **one** image used by both versions; never generate a s
 4. No extra `Fade` layer or alpha mask on top: the fade is in the pixels. Hide an old `Fade` layer left from the baseline. A mask is only needed when the screen background is not a flat colour (gradient, aura): then bake to its colour at the hero's bottom edge and add a short alpha mask (last 4 %) to hide the seam.
 5. Check both versions by screenshot: no image detail behind the title or subtitle, no hard edge at the fade, no second status bar from a phone mockup.
 
-Lessons: AI Chatbot 2026-11-18 — full-height images ran behind the No Ads titles, separate Ads images doubled the set, a crop with a transparent alpha ramp added afterwards was rejected (seam on the screen background), a 35 % fade left the open zone too long. AI Chatbot F4 2026-11-26 — the approved fade is baked opaque into the image, 76 → 92 % with progressive blur, to the frame's exact background hex (`bake_fade.py`).
+Lessons (2026-11-18) — full-height images ran behind the No Ads titles, separate Ads images doubled the set, a crop with a transparent alpha ramp added afterwards was rejected (seam on the screen background), a 35 % fade left the open zone too long. 2026-11-26 — the approved fade is baked opaque into the image, 76 → 92 % with progressive blur, to the frame's exact background hex (`bake_fade.py`).
 
 Cut-out assets (icons, stickers, mascots) follow asset-generator Part B. User photos, partner logos and screenshots of real products are not regenerated: list their hashes in `image-map.json` → `keep`.
 
-Lesson (AI Cine Video, 2026-11-16): onboarding images made from a new style prompt (dark cinematic gold/teal) were rejected as unattractive; regenerated with the original images as reference they were approved. "Chất liệu giống gốc" means: use the source image as reference.
+Lesson (2026-11-16): onboarding images made from a new style prompt (dark cinematic gold/teal) were rejected as unattractive; regenerated with the original images as reference they were approved. "Chất liệu giống gốc" means: use the source image as reference.

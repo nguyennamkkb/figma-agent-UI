@@ -28,7 +28,7 @@ Lệnh này cài bản mới nhất của nhánh `main`. Muốn ghim một phiê
 
 Lệnh này chạy được trên macOS, Windows và Linux, và làm 3 việc:
 - copy plugin ra `~/.figma-agent/plugin/` (Windows: `%USERPROFILE%\.figma-agent\plugin\`)
-- cài 10 skill vào thư mục skill **global** của Claude Code (`~/.claude/skills/`), OpenCode (`~/.config/opencode/skills/`) và agent chung (`~/.agents/skills/`, Codex, Pi và agy đọc thư mục này); skill cũ cùng tên bị thay bằng bản mới, và skill đã gộp/thay thế (`app-asset-generator`, `generating-oneshot-image-prompts`, `ios-style-screen-creator`) bị xoá
+- cài 11 skill vào thư mục skill **global** của Claude Code (`~/.claude/skills/`), OpenCode (`~/.config/opencode/skills/`) và agent chung (`~/.agents/skills/`, Codex, Pi và agy đọc thư mục này); skill cũ cùng tên bị thay bằng bản mới, và skill đã gộp/thay thế (`app-asset-generator`, `generating-oneshot-image-prompts`, `ios-style-screen-creator`, `phosphor-icons`, `figma-agent-tools`) bị xoá
 - thêm MCP server `figma-agent` vào Claude Code (user scope), OpenCode (`~/.config/opencode/opencode.json`), Codex (`~/.codex/config.toml`, hoặc `$CODEX_HOME/config.toml`) và Pi (`~/.pi/agent/mcp.json`, hoặc `$PI_CODING_AGENT_DIR/mcp.json`; muốn chỉ dùng trong một dự án thì chép entry sang `.pi/mcp.json` của dự án đó) và agy (`~/.gemini/config/mcp_config.json`, file chung của Antigravity CLI và IDE), mỗi file đều có backup `.bak`; trên Windows lệnh tự dùng `cmd /c npx`
 
 Lần chạy đầu mất vài chục giây vì phải tải và build.
@@ -129,11 +129,11 @@ Mọi tool nhận `page` (id/tên) để chạy trên page đó rồi trả page
 
 **Panel plugin (300×300):** panel mặc định nhỏ gọn 300×300. Menu `⋯` gộp mọi thứ: đổi kích thước (S 240×240 · M 300×300 · L 420×560), thu phóng 80–150%, chọn file đích cho agent, developer mode, và chi tiết kết nối (port, user, phiên bản, file key, số lệnh). Nhật ký lệnh ở giữa panel, có lọc / xoá / sao chép / mở rộng JSON. Mọi thành phần nằm trong luồng — không có gì chồng lên nhau.
 
-**FigJam:** plugin chạy trong FigJam (`editorType` gồm `figma`, `figjam`, `slides`; sửa manifest ⇒ import lại plugin). Trên board FigJam, `render_tree`/`update_nodes` dùng FigJam types (`sticky`, `shape`, `connector`, `code`, `table`); các tool Design-only (prototype, dev-mode, variables/styles) từ chối với message rõ ràng. Chi tiết: `specs/001-figjam-integration/` + mục J trong `TESTING.md`.
+**FigJam:** plugin chạy trong FigJam (`editorType` gồm `figma`, `figjam`, `slides`; sửa manifest ⇒ import lại plugin). Trên board FigJam, `render_tree`/`update_nodes` dùng FigJam types (`sticky`, `shape`, `connector`, `code`, `table`); các tool Design-only (prototype, dev-mode, variables/styles) từ chối với message rõ ràng. Chi tiết: mục J trong `TESTING.md`.
 
-**Figma Slides:** agent đọc và dựng slide trong deck Slides. 7 tool chỉ dành cho Design bị từ chối (`set_interactions`, `annotate`, `set_dev_status`, `bind_variables`, `create_component_set`, `stress_test`, `render_foundations`); variables, styles và token (`create_variables`, `create_styles`, `import_tokens`, `export_tokens`, `get_design_system`, `search_design_system`) vẫn dùng được. Chi tiết: `specs/002-slides-integration/`.
+**Figma Slides:** agent đọc và dựng slide trong deck Slides. 7 tool chỉ dành cho Design bị từ chối (`set_interactions`, `annotate`, `set_dev_status`, `bind_variables`, `create_component_set`, `stress_test`, `render_foundations`); variables, styles và token (`create_variables`, `create_styles`, `import_tokens`, `export_tokens`, `get_design_system`, `search_design_system`) vẫn dùng được. Chi tiết: `DESIGN_ONLY_TOOLS` / `SLIDES_DESIGN_ONLY_TOOLS` trong `src/shared/figjam.ts`.
 
-**Skill:** repo kèm 10 skill trong `.claude/skills/`, được `install` cài global:
+**Skill:** repo kèm 11 skill trong `.claude/skills/`, được `install` cài global:
 
 | Skill | Dùng cho |
 |---|---|
@@ -147,6 +147,7 @@ Mọi tool nhận `page` (id/tên) để chạy trên page đó rồi trả page
 | `ui-visual` | tạo visual UI chuyên nghiệp (banner, popup có header minh hoạ, hero, thumbnail, coupon, topic card): `clone <ref> [L1–L4]` sao chép có kiểm soát mức thay đổi, `create <brief>`, `extract <ref>`; đo mẫu bằng `scripts/decode.js`, tính tỷ lệ cho slot mới bằng `ratios.py`, sinh từng mảnh bằng `gemini-image-mcp` + `asset-generator`, ghép lớp bằng `compose.js` (filter ảnh, blend, mask, glow, viền kính, phá khung), kiểm tra bằng 12 bài QA |
 | `lottie-motion` | thiết kế và xuất Lottie/dotLottie chuẩn chuyên gia: `start <brief>` (motion spec + tokens + chọn đường xuất), `build [MOT-ID]` (Figma Motion hoặc Python generator + audit), `audit <file>` (cấu trúc, feature risk, budget, score), `handoff [MOT-ID]` (spec, asset, preview, runtime report, iOS/Android notes); kèm `scripts/spec_check.py`, `motion_to_lottie.py`, `lottie_audit.py`, `dotlottie_pack.py`, ma trận runtime iOS/Android/web và QA 4 lớp |
 | `screen-from-image` | vẽ lại một hoặc nhiều màn từ ảnh (screenshot, shot Dribbble, mockup) nhanh nhất: phiếu đọc mỗi màn (chức năng, cây auto layout, token, cảm xúc ảnh) rồi một `render_tree` mỗi màn; nhiều màn thì dựng 1 màn tiêu biểu để duyệt trước. Ảnh tạo bằng gemini-image-mcp hoặc muse2api — bật cả hai thì skill hỏi dùng cái nào trước khi làm |
+| `product-design-intelligence` | phân tích file Figma và reference thành tri thức product/UX/interaction/visual có dẫn chứng, duy trì knowledge pack theo category, rồi chuyển thành concept + blueprint cho app mới; thư viện thiết kế nằm ngoài skill tại `~/.figma-agent/design-knowledge` (`design-knowledge` được `install` giải nén từ bundle, không bị thay khi cập nhật skill) |
 
 Ví dụ DSL: `examples/fintech-wallet.json` (dán vào ô *Test render_tree locally* trong plugin để thử không cần agent).
 

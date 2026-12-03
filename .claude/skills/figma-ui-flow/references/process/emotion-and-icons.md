@@ -1,5 +1,7 @@
 # Emotion first, blocks second — feeling, icons and highlight sections
 
+> Effect layer (glows, particles, sheen and rim, floor light, extruded numerals, 3D button lips) with numbers and ops: one home in `ui-visual/references/blend-recipes.md` §8; measure richness against the original with `ui-visual/scripts/fx_profile.py`.
+
 A screen built from blocks, tokens and solid fills, with decoration added at the end, comes out correct but boxy. Decide the feeling of each section **before** its structure, then pick the visual devices that carry it. Read this in Pass 0 of `build-loop.md` for every key screen (home, onboarding, paywall, results) and whenever the user says a section "chưa nổi", "đóng khuôn", "chưa ổn", or points at a section to learn from.
 
 ## 1. Three emotion words + one metaphor
@@ -8,7 +10,7 @@ Write them before the region map, per app and refined per key section:
 
 ```text
 App:      longing · secret · intimacy   → metaphor: a love letter read at midnight
-Section:  Weekly Picks → pride of rank   → metaphor: a podium / a top-10 wall
+Section:  Top picks   → pride of rank   → metaphor: a podium / a top-10 wall
           You Might Like → being understood → metaphor: notes pinned on a mood board
 ```
 

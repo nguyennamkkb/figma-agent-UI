@@ -4,7 +4,7 @@ Usage:
     python3 bake_fade.py in.png out.png [start] [end] [--bg #FBF6F3] [--blur 0.03] [--lead 0.08]
 
 start / end   fraction of the image height where the fade begins and where the image is
-              fully the background colour (default 0.76 -> 0.92, the AI Chatbot F4 model)
+              fully the background colour (default 0.76 -> 0.92, the approved onboarding model)
 --bg          the screen background hex the image melts into (the frame fill)
 --blur        Gaussian blur radius as a fraction of the width, applied progressively
 --lead        the blur starts this fraction of the height above `start`

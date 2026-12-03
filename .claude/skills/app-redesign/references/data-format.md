@@ -48,6 +48,10 @@ All files live in `redesign/<app-slug>/` at the repo root (not in the skill).
 - …
 ```
 
+## fx/ (effects, `effects.md`)
+
+`fx/decode-<code>.json` (ui-visual `decode.js`, baseline and current screens; long lists arrive as `layerChunks`), `fx/baseline.md` and `fx/fx-profile.md` (`fx_profile.py` reports).
+
 ## inventory.*.json (scan.js)
 
 ```

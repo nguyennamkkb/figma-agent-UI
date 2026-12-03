@@ -36,6 +36,7 @@ Fill it before proposing directions and put it in `plan.md` §4:
 | Navigation pattern | | | | |
 | Icon set | | | | |
 | Copy tone | | | | |
+| Effect language (axis 11, `effects.md` §2) | measured: score, top techniques | | | |
 
 Rules:
 
@@ -43,6 +44,7 @@ Rules:
 2. The 3 directions differ from **each other**: with colour hidden they still look different (`figma-ui-flow/references/process/creative-process.md` §4).
 3. Each direction keeps the same distance from every released sibling (§1 #4).
 4. No axis may cost a function: parity must still pass.
+5. Axis 11 is not counted in the 6/10 but is required: every direction has its own effect language **and** an effect score ≥ 85 % of the original (`effects.md`). Differing from the original in effects means another material (neon vs pearl vs spark), never fewer effects.
 
 A direction that misses rule 1 is pushed further or dropped, not shown.
 

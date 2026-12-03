@@ -7,10 +7,15 @@
 - figma-tool: trang HTML tĩnh — bấm chip ra 1 câu prompt chuẩn để sửa màn Figma theo mức L1–L4, kèm thư viện prompt mẫu theo màn
 - Người mới dán prompt là hình dung được kết quả; mẫu đã test xong mới gom thành công cụ chọn nhanh
 
+## Waiting
+
+- ⏸ **Q-34** P1 Cập nhật Excel demo-seminar với target Figma sau khi user duyệt — on user
+
 ## Memory
 
 - 📌 **M-3** P1 figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)
-- · **M-2** P1 figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng
+- 📌 **M-2** P1 figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng
+- · **M-4** P1 sửa lại trả lời. đưa phần dán vào thêm vào luôn mục 10
 
 ## Lessons
 
@@ -20,18 +25,21 @@
 - **L-4** ×1 có thể tạo script check được chứ đừng bắt đọc ảnh mất thời gian
 - **L-5** ×1 chế độ auto mode đừng chặt bash vd Bash(git push:*)
 - **L-6** ×1 làm xong, cài dặt cho claudecode cli [Image #2] Đừng bắt tôi nhấn
+- **L-7** ×1 Tôi có thể thay đổi 1 chút không> về ý thì vẫn chưa đủ nhưung về nhu cầu khi seminar thì sẽ gặp rất nheieuf câu hoi về làm cái này đi lầm kia đi. chugns ta sẽ đi theo hướng theo thứ tự: 1 Vẽ lại từ ảnh. Mục tiêu lấy ý tưởng từ app khác. 2 Sử dụng mẫu đã vẽ đẻ vẽ lại 1 luồng chức
+- **L-8** ×1 không được nhắc là học app nào. phải lưu kiến thức theíet kế dạnh có thẻ chia sẻ
+- **L-9** ×1 Kiến thức lưu vào skill phải chia sẻ được: không nêu tên app/file/node id nguồn học, chỉ ghi kỹ thuật chung
 
 ## Recently closed
 
-- ⏹ **Q-1** Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai — Người dùng nói không cần test prompt mẫu trên màn thật
-- ✅ **Q-10** Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt — eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)
-- ✅ **Q-16** MCP: tool mở figma-tool.html trong trình duyệt (Windows + macOS) — tool open_prompt_builder; test macOS mở thật; chưa commit
-- ✅ **Q-17** Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder — npm run lint sạch (13 parse error đã hết), vitest 294 pass sau merge, push dev+main ea1aa43, tag v1.6.28
-- ✅ **Q-18** figma-tool: thêm tùy chọn 'Hiểu chức năng & giá trị màn' ở mục Màn / loại, ghép vào prompt Sửa màn (VI+EN) — node --check OK; build() bật understand → câu VI+EN có mặt, tắt → prompt y như cũ; state.understand nằm trong state nên lưu/chia sẻ đi kèm
-- ✅ **Q-19** figma-tool: Phong cách ≥ 20 tùy chọn, 'Theo màn mẫu' lên đầu — BUILT.style 24 mục, [0]=ref; build() VI/EN cho neo-brutalism đúng
-- ✅ **Q-20** figma-tool: mọi hàng tùy chọn (Tông, Màu, Ảnh, Thay đổi, Giữ) có 'Theo màn mẫu' ở đầu — BUILT[g][0]=ref cho 6 hàng; build VI/EN đúng, Màn mẫu: [link] khi thiếu; 40 mẫu không lỗi
-- ✅ **Q-21** figma-tool Redesign app: Tham khảo + Flow/link lên đầu form, thêm 'Theo tham chiếu' ở Theme/Kiểu ảnh/Cảm giác/Màu — fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng
-- ✅ **Q-22** Quy tắc shadow bị cắt vào traps.md §6, đồng bộ global — traps §6 committed 47ce2b6, synced to ~/.claude/skills/figma-ui-flow
-- ✅ **Q-23** Script check độ mượt/loop cho Lottie (không cần đọc ảnh) — motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md
-- ✅ **Q-24** Đóng gói tri thức product-design-intelligence thành bundle nén trong skill; install giải nén ghi đè ~/.figma-agent/design-knowledge (macOS+Windows) — typecheck+lint ok, knowledge/setup tests 27 pass, install/reinstall/doctor/uninstall/env-override verified in temp HOME, npm pack ships bundle
-- ✅ **Q-25** Commit skill figma-ui-flow mystical playbook + cập nhật global + push release — commit f1f8b0d; pushed dev 66bee99 + main 66bee99 + tag v1.6.32; install verified mystical-card-playbook.md in ~/.claude, ~/.config/opencode, ~/.agents
+- ✅ **Q-46** Sửa màn: bỏ chọn loại màn, tự bật Đọc hiểu — figma-tool.html: bấm lại chip Màn / loại để clear screen, tự bật Đọc hiểu chức năng; hint + seminar doc; browser test screen='' understand=true, prompt có clause đọc hiểu, errors=0
+- ✅ **Q-47** Kịch bản demo theo flow 5 bước + 2 module, bỏ PREP — demo-script.csv: 25 dòng B1→M7 + EVAL/FALLBACK, không PREP; demo-seminar.xlsx sheet Kịch bản demo 26 rows, 4 sheet parse OK, unzip OK; flow-seminar status/checklist cập nhật
+- ✅ **Q-48** B1: vẽ mẫu trong ảnh, frame mới bên phải ảnh mẫu — demo-script.csv: B1 chốt option 2, màn đích 'Frame mới bên phải ảnh mẫu', không sửa Home; flow-seminar output/criteria/error khớp; xlsx rebuild 26 rows, không còn 'cạnh Home', unzip/XML OK
+- ✅ **Q-49** Học cách tạo thẻ Hot/New trên màn có icon chức năng nhỏ (2 node AI Body F2 36191-46103, 36191-46108) — Đã đọc 2 node, ghi recipe vào emotion-and-icons.md (repo + ~/.claude), báo user
+- ✅ **Q-50** figma-tool: them o Yeu cau ve cho Ads board (one/all) — Da them field Yeu cau ve; Orca prompt /ads-board V2.0.0 + noi dung yeu cau; CSV 26 dong x 10 cot, khong con 3 cot da xoa
+- ✅ **Q-51** demo-script.csv: them M8 sua tieu tiet theo mau moi — CSV 28 dong x 10 cot; M8 2 dong; khong con 3 cot da xoa; Excel khong doi
+- ✅ **Q-52** demo-script.csv: chuyen M6/M7/B5 sang cac buoc danh so — CSV 28 dong x 10 cot; 6 dong hanh dong da danh so; Excel khong doi
+- ✅ **Q-53** demo-script.csv: xoa 4 cot Tieu chi, Man dich, Node, Ten man — CSV 28 dong x 6 cot; 4 cot da xoa; Excel khong doi
+- ✅ **Q-54** demo-script.csv: xoa cot Prototype — CSV 28 dong x 5 cot; cot Prototype da xoa; Excel khong doi
+- ✅ **Q-55** demo-script.csv: M6 chuyen sang hoc va ve lai — M6.1 'Hoc va ve lai visual phuc tap'; M6.2 'Kiem tra ban ve lai'; CSV 28x5
+- ✅ **Q-56** demo-script.csv: M6 nhan frame co san hoac anh — M6.1 'Anh / link dan anh reference hoac link frame Figma'; CSV 28x5; Excel khong doi
+- ✅ **Q-57** gop-y-flow.csv: doi sang form gop y tu nhien — CSV 12 dong x 5 cot; header cau hoi tu nhien; vi du o cuoi; Excel khong doi

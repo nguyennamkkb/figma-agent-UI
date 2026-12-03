@@ -1,9 +1,9 @@
 {
   "version": 2,
   "seq": {
-    "Q": 25,
-    "M": 3,
-    "L": 6,
+    "Q": 57,
+    "M": 4,
+    "L": 9,
     "P": 0
   },
   "goal": [
@@ -11,57 +11,6 @@
     "Người mới dán prompt là hình dung được kết quả; mẫu đã test xong mới gom thành công cụ chọn nhanh"
   ],
   "items": [
-    {
-      "id": "Q-1",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-12-01",
-      "uses": 2,
-      "status": "dropped",
-      "prio": "P0",
-      "text": "Test prompt mẫu figma-tool (10 màn × L1–L4) trên màn thật, bắt đầu Onboarding L3/L4; sửa câu agent hiểu sai",
-      "done": "Mỗi mẫu L1–L4 chạy 1 lần trên màn thật, kết quả đúng mức; câu sai đã chỉnh trong SAMPLES",
-      "history": [
-        {
-          "at": "2026-11-27T08:58:33Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-27T08:58:33Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-27T09:01:36Z",
-          "status": "doing",
-          "note": "user: urgent"
-        },
-        {
-          "at": "2026-11-27T09:05:02Z",
-          "status": "todo",
-          "note": "parked for Q-2"
-        },
-        {
-          "at": "2026-11-27T09:23:01Z",
-          "status": "todo",
-          "note": "edit text,done"
-        },
-        {
-          "at": "2026-11-27T09:31:59Z",
-          "status": "todo",
-          "note": "edit text"
-        },
-        {
-          "at": "2026-12-01T04:03:44Z",
-          "status": "dropped",
-          "note": "Người dùng nói không cần test prompt mẫu trên màn thật"
-        }
-      ],
-      "why": "Người dùng nói không cần test prompt mẫu trên màn thật",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
     {
       "id": "L-1",
       "kind": "lesson",
@@ -76,282 +25,40 @@
       "id": "M-2",
       "kind": "memory",
       "created": "2026-11-27",
-      "last": "2026-12-01",
-      "uses": 2,
+      "last": "2026-12-03",
+      "uses": 3,
       "prio": "P1",
-      "text": "figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng"
+      "text": "figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng",
+      "pin": true
     },
     {
       "id": "L-2",
       "kind": "lesson",
       "created": "2026-11-27",
-      "last": "2026-11-27",
-      "uses": 1,
+      "last": "2026-12-03",
+      "uses": 3,
       "text": "Không phải lúc nào cũng tạo ảnh xóa nền đúng khong, chỉ nhắc đến dùng hki cần",
       "seen": 1,
       "auto": true
     },
     {
-      "id": "Q-10",
-      "kind": "task",
-      "created": "2026-11-27",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P2",
-      "text": "Cho eslint bỏ qua .agentkit/.omp/.opencode/.pi (13 lỗi parse làm npm run lint đỏ) — cần user duyệt",
-      "done": "npm run lint xanh",
-      "history": [
-        {
-          "at": "2026-11-27T10:07:06Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T03:17:53Z",
-          "status": "done",
-          "note": "eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)"
-        }
-      ],
-      "proof": "eslint ignore .agentkit/.omp/.opencode/.pi: npm run lint exit 0 (0 problems)",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
-    {
       "id": "M-3",
       "kind": "memory",
       "created": "2026-11-27",
-      "last": "2026-12-01",
-      "uses": 3,
+      "last": "2026-12-03",
+      "uses": 5,
       "prio": "P1",
       "text": "figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)",
       "pin": true
     },
     {
-      "id": "Q-16",
-      "kind": "task",
-      "created": "2026-11-30",
-      "last": "2026-11-30",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "MCP: tool mở figma-tool.html trong trình duyệt (Windows + macOS)",
-      "done": "tool đăng ký, file ship trong package, test pass",
-      "history": [
-        {
-          "at": "2026-11-30T04:26:42Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-11-30T04:26:42Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-11-30T04:27:51Z",
-          "status": "done",
-          "note": "tool open_prompt_builder; test macOS mở thật; chưa commit"
-        }
-      ],
-      "proof": "tool open_prompt_builder; test macOS mở thật; chưa commit",
-      "closed": "2026-11-30",
-      "archived": "2026-11-30"
-    },
-    {
-      "id": "Q-17",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "Sửa lint đỏ (13 parse error .agentkit/.omp/.opencode/.pi) và phát hành 1.6.27 có open_prompt_builder",
-      "done": "npm run lint sạch, vitest 292 pass, commit+push dev/main+tag v1.6.27",
-      "history": [
-        {
-          "at": "2026-12-01T03:12:50Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T03:12:50Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T03:17:53Z",
-          "status": "done",
-          "note": "npm run lint sạch (13 parse error đã hết), vitest 294 pass sau merge, push dev+main ea1aa43, tag v1.6.28"
-        }
-      ],
-      "proof": "npm run lint sạch (13 parse error đã hết), vitest 294 pass sau merge, push dev+main ea1aa43, tag v1.6.28",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
-    {
       "id": "L-3",
       "kind": "lesson",
       "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
+      "last": "2026-12-03",
+      "uses": 2,
       "text": "Release: luôn git fetch trước khi bump — origin/dev đã có v1.6.27 (agy installer) trong lúc local đang sửa 1.6.27; phải merge rồi bump 1.6.28, nếu không sẽ push hai trạng thái khác nhau dưới cùng version.",
       "seen": 1
-    },
-    {
-      "id": "Q-18",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: thêm tùy chọn 'Hiểu chức năng & giá trị màn' ở mục Màn / loại, ghép vào prompt Sửa màn (VI+EN)",
-      "done": "bật tùy chọn → prompt VI/EN có câu phân tích chức năng+giá trị trước khi sửa; tắt → prompt như cũ; lưu/chia sẻ giữ trạng thái",
-      "history": [
-        {
-          "at": "2026-12-01T03:22:18Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T03:22:18Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T03:22:49Z",
-          "status": "done",
-          "note": "node --check OK; build() bật understand → câu VI+EN có mặt, tắt → prompt y như cũ; state.understand nằm trong state nên lưu/chia sẻ đi kèm"
-        }
-      ],
-      "proof": "node --check OK; build() bật understand → câu VI+EN có mặt, tắt → prompt y như cũ; state.understand nằm trong state nên lưu/chia sẻ đi kèm",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
-    {
-      "id": "Q-19",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: Phong cách ≥ 20 tùy chọn, 'Theo màn mẫu' lên đầu",
-      "done": "24 chip, ref đầu, prompt VI/EN đúng",
-      "history": [
-        {
-          "at": "2026-12-01T04:05:34Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T04:05:34Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T04:05:34Z",
-          "status": "done",
-          "note": "BUILT.style 24 mục, [0]=ref; build() VI/EN cho neo-brutalism đúng"
-        }
-      ],
-      "proof": "BUILT.style 24 mục, [0]=ref; build() VI/EN cho neo-brutalism đúng",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
-    {
-      "id": "Q-20",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool: mọi hàng tùy chọn (Tông, Màu, Ảnh, Thay đổi, Giữ) có 'Theo màn mẫu' ở đầu",
-      "done": "chip ref đứng đầu mỗi hàng, prompt VI/EN đúng, thiếu link thì nhắc",
-      "history": [
-        {
-          "at": "2026-12-01T04:06:15Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T04:06:15Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T04:06:15Z",
-          "status": "done",
-          "note": "BUILT[g][0]=ref cho 6 hàng; build VI/EN đúng, Màn mẫu: [link] khi thiếu; 40 mẫu không lỗi"
-        }
-      ],
-      "proof": "BUILT[g][0]=ref cho 6 hàng; build VI/EN đúng, Màn mẫu: [link] khi thiếu; 40 mẫu không lỗi",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
-    {
-      "id": "Q-21",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "figma-tool Redesign app: Tham khảo + Flow/link lên đầu form, thêm 'Theo tham chiếu' ở Theme/Kiểu ảnh/Cảm giác/Màu",
-      "done": "2 ô đầu form; chip ref đầu 4 hàng; prompt VI/EN có Tham khảo hoặc [link tham khảo]; gõ link tự chọn Phạm vi",
-      "history": [
-        {
-          "at": "2026-12-01T04:09:52Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T04:09:52Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T04:09:52Z",
-          "status": "done",
-          "note": "fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng"
-        }
-      ],
-      "proof": "fields[0..1]=ref,target; build VI/EN đúng; onText: F→section, FL-02→flow, trống→all, chọn tay thì không tự đổi; 7 mẫu ra đúng",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
-    {
-      "id": "Q-22",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "Quy tắc shadow bị cắt vào traps.md §6, đồng bộ global",
-      "done": "traps §6 có trong repo + ~/.claude/skills, commit 47ce2b6",
-      "history": [
-        {
-          "at": "2026-12-01T09:11:17Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T09:11:17Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T09:11:19Z",
-          "status": "done",
-          "note": "traps §6 committed 47ce2b6, synced to ~/.claude/skills/figma-ui-flow"
-        }
-      ],
-      "proof": "traps §6 committed 47ce2b6, synced to ~/.claude/skills/figma-ui-flow",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
     },
     {
       "id": "L-4",
@@ -364,37 +71,6 @@
       "auto": true
     },
     {
-      "id": "Q-23",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "Script check độ mượt/loop cho Lottie (không cần đọc ảnh)",
-      "done": "script chạy trên example, báo seam/velocity/key dày; ghi vào SKILL+qa",
-      "history": [
-        {
-          "at": "2026-12-01T09:20:59Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T09:20:59Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T09:22:13Z",
-          "status": "done",
-          "note": "motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md"
-        }
-      ],
-      "proof": "motion_smooth.py: closed loop pass, drift SEAM, fade-seam pass, stutter JUMP on synthetic cases; wired into SKILL.md + qa.md",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
-    },
-    {
       "id": "L-5",
       "kind": "lesson",
       "created": "2026-12-01",
@@ -403,37 +79,6 @@
       "text": "chế độ auto mode đừng chặt bash vd Bash(git push:*)",
       "seen": 1,
       "auto": true
-    },
-    {
-      "id": "Q-24",
-      "kind": "task",
-      "created": "2026-12-01",
-      "last": "2026-12-01",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "Đóng gói tri thức product-design-intelligence thành bundle nén trong skill; install giải nén ghi đè ~/.figma-agent/design-knowledge (macOS+Windows)",
-      "done": "pack + install + doctor/uninstall + test pass, SKILL.md đọc thư viện ngoài",
-      "history": [
-        {
-          "at": "2026-12-01T10:39:58Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-01T10:39:58Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-01T10:41:09Z",
-          "status": "done",
-          "note": "typecheck+lint ok, knowledge/setup tests 27 pass, install/reinstall/doctor/uninstall/env-override verified in temp HOME, npm pack ships bundle"
-        }
-      ],
-      "proof": "typecheck+lint ok, knowledge/setup tests 27 pass, install/reinstall/doctor/uninstall/env-override verified in temp HOME, npm pack ships bundle",
-      "closed": "2026-12-01",
-      "archived": "2026-12-01"
     },
     {
       "id": "L-6",
@@ -446,37 +91,441 @@
       "auto": true
     },
     {
-      "id": "Q-25",
+      "id": "Q-34",
       "kind": "task",
-      "created": "2026-12-02",
-      "last": "2026-12-02",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
       "uses": 1,
-      "status": "done",
+      "status": "waiting",
       "prio": "P1",
-      "text": "Commit skill figma-ui-flow mystical playbook + cập nhật global + push release",
-      "done": "commit f1f8b0d, push dev+main+tag v1.6.32, install 11 skills → 3 global folders",
+      "text": "Cập nhật Excel demo-seminar với target Figma sau khi user duyệt",
+      "done": "Excel/Google Sheet có cột figma_node_id và row D1-D3B trỏ đúng node; giữ nguyên các sửa tay của user",
       "history": [
         {
-          "at": "2026-12-02T07:19:41Z",
+          "at": "2026-12-03T02:13:50Z",
           "status": "todo",
           "note": "added"
         },
         {
-          "at": "2026-12-02T07:19:41Z",
+          "at": "2026-12-03T02:13:50Z",
+          "status": "waiting",
+          "note": "waiting on user"
+        }
+      ],
+      "on": "user"
+    },
+    {
+      "id": "L-7",
+      "kind": "lesson",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "text": "Tôi có thể thay đổi 1 chút không> về ý thì vẫn chưa đủ nhưung về nhu cầu khi seminar thì sẽ gặp rất nheieuf câu hoi về làm cái này đi lầm kia đi. chugns ta sẽ đi theo hướng theo thứ tự: 1 Vẽ lại từ ảnh. Mục tiêu lấy ý tưởng từ app khác. 2 Sử dụng mẫu đã vẽ đẻ vẽ lại 1 luồng chức",
+      "seen": 1,
+      "auto": true
+    },
+    {
+      "id": "Q-46",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Sửa màn: bỏ chọn loại màn, tự bật Đọc hiểu",
+      "done": "figma-tool.html: bấm lại chip loại màn để clear screen, auto bật understand; hint + docs; browser test clear screen, prompt read clause, errors=0",
+      "history": [
+        {
+          "at": "2026-12-03T05:31:29Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T05:31:29Z",
           "status": "doing",
           "note": "started"
         },
         {
-          "at": "2026-12-02T07:19:41Z",
+          "at": "2026-12-03T05:32:23Z",
           "status": "done",
-          "note": "commit f1f8b0d; pushed dev 66bee99 + main 66bee99 + tag v1.6.32; install verified mystical-card-playbook.md in ~/.claude, ~/.config/opencode, ~/.agents"
+          "note": "figma-tool.html: bấm lại chip Màn / loại để clear screen, tự bật Đọc hiểu chức năng; hint + seminar doc; browser test screen='' understand=true, prompt có clause đọc hiểu, errors=0"
         }
       ],
-      "proof": "commit f1f8b0d; pushed dev 66bee99 + main 66bee99 + tag v1.6.32; install verified mystical-card-playbook.md in ~/.claude, ~/.config/opencode, ~/.agents",
-      "closed": "2026-12-02",
-      "archived": "2026-12-02"
+      "proof": "figma-tool.html: bấm lại chip Màn / loại để clear screen, tự bật Đọc hiểu chức năng; hint + seminar doc; browser test screen='' understand=true, prompt có clause đọc hiểu, errors=0",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-47",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Kịch bản demo theo flow 5 bước + 2 module, bỏ PREP",
+      "done": "demo-script.csv 25 dòng B1→M7/EVAL/FALLBACK; demo-seminar.xlsx sheet Kịch bản demo 26 rows, không PREP; flow-seminar status/checklist cập nhật; unzip/XML OK",
+      "history": [
+        {
+          "at": "2026-12-03T06:40:22Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T06:40:22Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T06:41:10Z",
+          "status": "done",
+          "note": "demo-script.csv: 25 dòng B1→M7 + EVAL/FALLBACK, không PREP; demo-seminar.xlsx sheet Kịch bản demo 26 rows, 4 sheet parse OK, unzip OK; flow-seminar status/checklist cập nhật"
+        }
+      ],
+      "proof": "demo-script.csv: 25 dòng B1→M7 + EVAL/FALLBACK, không PREP; demo-seminar.xlsx sheet Kịch bản demo 26 rows, 4 sheet parse OK, unzip OK; flow-seminar status/checklist cập nhật",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-48",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "B1: vẽ mẫu trong ảnh, frame mới bên phải ảnh mẫu",
+      "done": "demo-script.csv B1 rõ option 2; flow-seminar output/criteria/error cập nhật; demo-seminar.xlsx rebuild, không còn 'cạnh Home', 26 rows, unzip OK",
+      "history": [
+        {
+          "at": "2026-12-03T06:49:42Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T06:49:42Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T06:50:24Z",
+          "status": "done",
+          "note": "demo-script.csv: B1 chốt option 2, màn đích 'Frame mới bên phải ảnh mẫu', không sửa Home; flow-seminar output/criteria/error khớp; xlsx rebuild 26 rows, không còn 'cạnh Home', unzip/XML OK"
+        }
+      ],
+      "proof": "demo-script.csv: B1 chốt option 2, màn đích 'Frame mới bên phải ảnh mẫu', không sửa Home; flow-seminar output/criteria/error khớp; xlsx rebuild 26 rows, không còn 'cạnh Home', unzip/XML OK",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "M-4",
+      "kind": "memory",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "prio": "P1",
+      "text": "sửa lại trả lời. đưa phần dán vào thêm vào luôn mục 10",
+      "auto": true
+    },
+    {
+      "id": "Q-49",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Học cách tạo thẻ Hot/New trên màn có icon chức năng nhỏ (2 node AI Body F2 36191-46103, 36191-46108)",
+      "done": "Tóm tắt quy tắc badge Hot/New rút từ 2 node, đã báo user",
+      "history": [
+        {
+          "at": "2026-12-03T08:08:26Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T08:08:26Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T08:08:52Z",
+          "status": "done",
+          "note": "Đã đọc 2 node, ghi recipe vào emotion-and-icons.md (repo + ~/.claude), báo user"
+        }
+      ],
+      "proof": "Đã đọc 2 node, ghi recipe vào emotion-and-icons.md (repo + ~/.claude), báo user",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "L-8",
+      "kind": "lesson",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "text": "không được nhắc là học app nào. phải lưu kiến thức theíet kế dạnh có thẻ chia sẻ",
+      "seen": 1,
+      "auto": true
+    },
+    {
+      "id": "L-9",
+      "kind": "lesson",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "text": "Kiến thức lưu vào skill phải chia sẻ được: không nêu tên app/file/node id nguồn học, chỉ ghi kỹ thuật chung",
+      "seen": 1
+    },
+    {
+      "id": "Q-50",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "figma-tool: them o Yeu cau ve cho Ads board (one/all)",
+      "done": "Da them field + verify prompt /ads-board V2.0.0 + yeu cau noi sau lenh",
+      "history": [
+        {
+          "at": "2026-12-03T09:15:59Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:15:59Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:17:58Z",
+          "status": "done",
+          "note": "Da them field Yeu cau ve; Orca prompt /ads-board V2.0.0 + noi dung yeu cau; CSV 26 dong x 10 cot, khong con 3 cot da xoa"
+        }
+      ],
+      "proof": "Da them field Yeu cau ve; Orca prompt /ads-board V2.0.0 + noi dung yeu cau; CSV 26 dong x 10 cot, khong con 3 cot da xoa",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-51",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "demo-script.csv: them M8 sua tieu tiet theo mau moi",
+      "done": "CSV 28 dong x 10 cot; M8 2 dong; khong con 3 cot da xoa; Excel khong doi",
+      "history": [
+        {
+          "at": "2026-12-03T09:20:17Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:20:17Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:20:17Z",
+          "status": "done",
+          "note": "CSV 28 dong x 10 cot; M8 2 dong; khong con 3 cot da xoa; Excel khong doi"
+        }
+      ],
+      "proof": "CSV 28 dong x 10 cot; M8 2 dong; khong con 3 cot da xoa; Excel khong doi",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-52",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "demo-script.csv: chuyen M6/M7/B5 sang cac buoc danh so",
+      "done": "CSV 28x10; M6.1/M6.2, M7.1/M7.2, B5.1/B5.2 da danh so; Excel khong doi",
+      "history": [
+        {
+          "at": "2026-12-03T09:24:20Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:24:20Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:24:20Z",
+          "status": "done",
+          "note": "CSV 28 dong x 10 cot; 6 dong hanh dong da danh so; Excel khong doi"
+        }
+      ],
+      "proof": "CSV 28 dong x 10 cot; 6 dong hanh dong da danh so; Excel khong doi",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-53",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "demo-script.csv: xoa 4 cot Tieu chi, Man dich, Node, Ten man",
+      "done": "CSV 28x6; header con Demo/Thu tu/Nhan/Noi dung/Prototype/Thao tac; Excel khong doi",
+      "history": [
+        {
+          "at": "2026-12-03T09:26:56Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:26:56Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:26:56Z",
+          "status": "done",
+          "note": "CSV 28 dong x 6 cot; 4 cot da xoa; Excel khong doi"
+        }
+      ],
+      "proof": "CSV 28 dong x 6 cot; 4 cot da xoa; Excel khong doi",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-54",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "demo-script.csv: xoa cot Prototype",
+      "done": "CSV 28x5; header con Demo/Thu tu/Nhan/Noi dung/Thao tac; Excel khong doi",
+      "history": [
+        {
+          "at": "2026-12-03T09:27:35Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:27:35Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:27:35Z",
+          "status": "done",
+          "note": "CSV 28 dong x 5 cot; cot Prototype da xoa; Excel khong doi"
+        }
+      ],
+      "proof": "CSV 28 dong x 5 cot; cot Prototype da xoa; Excel khong doi",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-55",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "demo-script.csv: M6 chuyen sang hoc va ve lai",
+      "done": "M6.1/M6.2 da doi wording; CSV 28x5; Excel khong doi",
+      "history": [
+        {
+          "at": "2026-12-03T09:29:01Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:29:01Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:29:01Z",
+          "status": "done",
+          "note": "M6.1 'Hoc va ve lai visual phuc tap'; M6.2 'Kiem tra ban ve lai'; CSV 28x5"
+        }
+      ],
+      "proof": "M6.1 'Hoc va ve lai visual phuc tap'; M6.2 'Kiem tra ban ve lai'; CSV 28x5",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-56",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "demo-script.csv: M6 nhan frame co san hoac anh",
+      "done": "M6.1 input ho tro anh/link frame; M6.2 so reference; CSV 28x5; Excel khong doi",
+      "history": [
+        {
+          "at": "2026-12-03T09:31:08Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:31:08Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:31:08Z",
+          "status": "done",
+          "note": "M6.1 'Anh / link dan anh reference hoac link frame Figma'; CSV 28x5; Excel khong doi"
+        }
+      ],
+      "proof": "M6.1 'Anh / link dan anh reference hoac link frame Figma'; CSV 28x5; Excel khong doi",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
+    },
+    {
+      "id": "Q-57",
+      "kind": "task",
+      "created": "2026-12-03",
+      "last": "2026-12-03",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "gop-y-flow.csv: doi sang form gop y tu nhien",
+      "done": "CSV 12x5; cau hoi first-person; bo cot quan tri; co vi du; Excel khong doi",
+      "history": [
+        {
+          "at": "2026-12-03T09:34:42Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-03T09:34:42Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-03T09:34:42Z",
+          "status": "done",
+          "note": "CSV 12 dong x 5 cot; header cau hoi tu nhien; vi du o cuoi; Excel khong doi"
+        }
+      ],
+      "proof": "CSV 12 dong x 5 cot; header cau hoi tu nhien; vi du o cuoi; Excel khong doi",
+      "closed": "2026-12-03",
+      "archived": "2026-12-03"
     }
   ],
   "leases": {},
-  "updated": "2026-12-02T07:19:41Z"
+  "updated": "2026-12-03T09:34:42Z"
 }

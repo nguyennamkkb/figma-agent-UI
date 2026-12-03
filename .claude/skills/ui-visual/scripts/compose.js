@@ -234,6 +234,176 @@ const handlers = {
     await handlers.glassStroke({ id: op.id, weight: op.weight ?? 1, alpha: 0.6 });
     return n.id;
   },
+
+  // ---- Screen-level ops (blend-recipes.md §8). Work on cards, buttons, chips and whole screens. ----
+
+  // Glossy top half: white α → 0 overlay inside a frame, same top radii; behind the content (index 0) by default.
+  async sheen(op) {
+    const n = await node(op.id);
+    const r = figma.createRectangle();
+    r.name = op.name || 'fx/sheen';
+    r.resize(n.width, Math.max(1, Math.round(n.height * (op.heightRatio ?? 0.55))));
+    r.fills = [linear(180, [[op.color || '#FFFFFF', op.alpha ?? 0.28, 0], [op.color || '#FFFFFF', 0, 1]])];
+    const rad = op.radius ?? (typeof n.cornerRadius === 'number' ? n.cornerRadius : 0);
+    r.topLeftRadius = r.topRightRadius = rad;
+    place(r, n, 0, 0, op.index ?? 0);
+    return r.id;
+  },
+
+  // Light-catch edge: overlay rect with a gradient stroke bright at one corner (default top-left) fading by 60%. Keeps the node's own stroke.
+  async rim(op) {
+    const n = await node(op.id);
+    const r = figma.createRectangle();
+    r.name = op.name || 'fx/rim';
+    r.resize(n.width, n.height);
+    r.fills = [];
+    r.cornerRadius = op.radius ?? (typeof n.cornerRadius === 'number' ? n.cornerRadius : 0);
+    const c = op.color || '#FFFFFF';
+    r.strokes = [linear(op.angle ?? 135, [[c, op.alpha ?? 0.7, 0], [c, 0, op.fadeAt ?? 0.6]])];
+    r.strokeWeight = op.weight ?? 1;
+    r.strokeAlign = 'INSIDE';
+    place(r, n, 0, 0, op.index);
+    return r.id;
+  },
+
+  // Specular dot / streak: small blurred white ellipse.
+  async glint(op) {
+    const parent = await parentOf(op);
+    const e = figma.createEllipse();
+    e.name = op.name || 'fx/glint';
+    e.resize(op.w ?? 24, op.h ?? 6);
+    e.fills = [solid(op.color || '#FFFFFF', op.alpha ?? 0.85)];
+    e.effects = [layerBlur(op.blur ?? 3)];
+    place(e, parent, op.x, op.y, op.index);
+    return e.id;
+  },
+
+  // Scattered pixels / dots / sparks in a box; deterministic (seed). shape: square | dot | spark (square rotated 45°).
+  async particles(op) {
+    const parent = await parentOf(op);
+    let seed = op.seed ?? 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const colors = op.colors || ['#FFFFFF'];
+    const sizes = op.sizes || [1, 2, 2, 3, 3, 4];
+    const minA = op.minAlpha ?? 0.35;
+    const nodes = [];
+    for (let i = 0; i < (op.count ?? 40); i++) {
+      const s = sizes[Math.floor(rnd() * sizes.length)];
+      const c = colors[i % colors.length];
+      const p = op.shape === 'dot' ? figma.createEllipse() : figma.createRectangle();
+      p.resize(s, s);
+      p.fills = [solid(c, minA + rnd() * (1 - minA))];
+      if (s >= (op.glowFrom ?? 3) && rnd() > 0.4) p.effects = [drop(c, 1, 0, 0, op.glowBlur ?? 4)];
+      parent.appendChild(p);
+      p.x = op.x + rnd() * op.w;
+      p.y = op.y + rnd() * op.h;
+      if (op.shape === 'spark') p.rotation = 45;
+      nodes.push(p);
+    }
+    const g = figma.group(nodes, parent, op.index ?? parent.children.length);
+    g.name = op.name || 'fx/particles';
+    if (op.opacity !== undefined) g.opacity = op.opacity;
+    return g.id;
+  },
+
+  // Coloured light pool under a 3D object (the coloured twin of groundShadow).
+  async floorLight(op) {
+    return handlers.groundShadow({ widthRatio: 0.75, heightRatio: 0.12, alpha: 0.9, lift: 0.7, ...op, blur: op.blur ?? 12 });
+  },
+
+  // Retro / 3D numerals: stacked hard shadows (blur 0) + optional soft glow. layers: [[hex, dx, dy], ...].
+  async textExtrude(op) {
+    const n = await node(op.id);
+    const layers = op.layers || [[op.color || '#FF5A1F', op.dx ?? 1, op.dy ?? 2]];
+    const fx = layers.map(([c, dx, dy]) => drop(c, 1, dx, dy, 0));
+    if (op.glow) fx.push(drop(op.glow, op.glowAlpha ?? 0.45, 0, 0, op.glowBlur ?? 16));
+    n.effects = op.keep ? [...n.effects, ...fx] : fx;
+    return n.id;
+  },
+
+  // Pressable 3D button: keeps inner shadows, adds a hard bottom lip (blur 0) and an optional soft tinted glow.
+  async buttonLip(op) {
+    const n = await node(op.id);
+    const keep = n.effects.filter((e) => e.type === 'INNER_SHADOW');
+    const fx = [...keep, drop(op.color || '#2B1E8F', 1, 0, op.depth ?? 5, 0)];
+    if (op.glow) fx.push(drop(op.glow, op.glowAlpha ?? 0.35, 0, op.glowY ?? 8, op.glowBlur ?? 24));
+    n.effects = fx;
+    return n.id;
+  },
+
+  // Premium lift: three tinted drop shadows of growing distance (measured on a PRO pill: y 3.7/10.3/24.7, blur 4.8/13.4/32.3, α .15/.22/.19).
+  async stackedShadow(op) {
+    const n = await node(op.id);
+    const c = op.color || '#9500E5';
+    const s = op.scale ?? 1;
+    const fx = [drop(c, 0.15, 0, 3.7 * s, 4.8 * s), drop(c, 0.22, 0, 10.3 * s, 13.4 * s), drop(c, 0.19, 0, 24.7 * s, 32.3 * s)];
+    n.effects = op.keep === false ? fx : [...n.effects.filter((e) => e.type !== 'DROP_SHADOW'), ...fx];
+    return n.id;
+  },
+
+  // Curved horizon: optional dark panel with an upward bulge + a neon line along the curve, glowing.
+  async horizon(op) {
+    const parent = await parentOf(op);
+    const w = op.w ?? parent.width;
+    const sag = op.sag ?? 60;
+    const ids = {};
+    const curve = `M-10 ${sag}Q${w / 2} ${-sag * 0.25} ${w + 10} ${sag}`;
+    if (op.panel !== false) {
+      const h = op.h ?? 400;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><defs><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${op.panelTop || '#0D1124'}'/><stop offset='1' stop-color='${op.panelBottom || '#06070E'}'/></linearGradient></defs><path d='${curve}V${h + 10}H-10Z' fill='url(#b)'/></svg>`;
+      const p = figma.createNodeFromSvg(svg);
+      p.name = 'fx/horizon-panel';
+      place(p, parent, op.x ?? 0, op.y, op.index);
+      ids.panel = p.id;
+    }
+    const c = op.color || '#7DF9FF';
+    const lineSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${sag + 4}' viewBox='0 0 ${w} ${sag + 4}'><defs><linearGradient id='l' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='${c}' stop-opacity='0'/><stop offset='0.5' stop-color='${c}'/><stop offset='1' stop-color='${c}' stop-opacity='0'/></linearGradient></defs><path d='${curve}' fill='none' stroke='url(#l)' stroke-width='${op.weight ?? 1.5}'/></svg>`;
+    const l = figma.createNodeFromSvg(lineSvg);
+    l.name = 'fx/horizon-line';
+    l.effects = [drop(op.glow || c, 0.9, 0, 0, op.glowBlur ?? 10)];
+    l.clipsContent = false;
+    place(l, parent, op.x ?? 0, op.y, op.index === undefined ? undefined : op.index + 1);
+    ids.line = l.id;
+    return ids;
+  },
+
+  // Glow from the shape itself: blurred clone right behind the node (gauge arcs, neon icons, logos).
+  async blurClone(op) {
+    const n = await node(op.id);
+    const parent = n.parent;
+    const c = n.clone();
+    parent.insertChild(parent.children.indexOf(n), c);
+    if (parent.layoutMode && parent.layoutMode !== 'NONE') c.layoutPositioning = 'ABSOLUTE';
+    c.x = n.x;
+    c.y = n.y;
+    c.name = (op.name || n.name) + ' · glow';
+    c.effects = [layerBlur(op.blur ?? 8)];
+    c.opacity = op.opacity ?? 0.85;
+    return c.id;
+  },
+
+  // Inactive siblings recede (measured 0.6 on unselected mode cards).
+  async dim(op) {
+    const out = [];
+    for (const id of op.ids) {
+      const n = await node(id);
+      n.opacity = op.opacity ?? 0.65;
+      out.push(n.id);
+    }
+    return out;
+  },
+
+  // Glows and blurs cut into boxes by clipping frames → clip off on every descendant frame (the root keeps its own clip).
+  async unclip(op) {
+    const root = await node(op.id);
+    const keep = new Set(op.keep || []);
+    let count = 0;
+    root.findAll((x) => x.type === 'FRAME' && x.clipsContent && !keep.has(x.id)).forEach((x) => {
+      x.clipsContent = false;
+      count++;
+    });
+    return { unclipped: count };
+  },
 };
 
 const results = [];

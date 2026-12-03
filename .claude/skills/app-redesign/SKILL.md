@@ -24,7 +24,7 @@ How far the Look may move is the **change level**, set in `start` and confirmed 
 
 A flow may run at another level than the project (`build FL-NN L1`).
 
-Two items have mandatory rules: **hero/onboarding images are regenerated from the original image as reference, and onboarding heroes get their bottom fade baked with `scripts/bake_fade.py`** (`references/imagery.md`), and **every CTA is a component instance of the right class; only Purchase carries the two diagonal bands** (`references/cta-rules.md`).
+Three items have mandatory rules: **hero/onboarding images are regenerated from the original image as reference, and onboarding heroes get their bottom fade baked with `scripts/bake_fade.py`** (`references/imagery.md`), **every CTA is a component instance of the right class; only Purchase carries the two diagonal bands** (`references/cta-rules.md`), and **the effect layer is never poorer than the original's**: measured in `start`, an effect recipe per direction, built with the screens, scored with `fx_profile.py` (`references/effects.md`).
 
 Let `SKILL_DIR` be this folder. Answer the user in their language (Vietnamese when they write Vietnamese).
 
@@ -51,6 +51,7 @@ redesign/<app-slug>/
   analysis.json · analysis.md   analyze.py
   screen-map.json            baseline screen → code/name → current node, status
   image-map.json             source image → new image, approved
+  fx/                        decode-<code>.json, baseline.md, fx-profile.md (effect richness)
   images/source/  images/new/
   plan.md                    the redesign plan the user approves (references/plan-template.md)
   parity.json · parity-report.md   parity.py
@@ -83,6 +84,7 @@ Vietnamese phrasings: "chỉ đổi màu" → level L1, "giữ bố cục" → L
 | Files and JSON formats, `project.md` template | `references/data-format.md` |
 | Screen archetypes, mandatory states, diagnosis checklist | `references/archetypes.md` |
 | Hero/onboarding images from the source image | `references/imagery.md` |
+| Effects: measure the original, effect recipe per direction, effect pass, FX-POOR | `references/effects.md` (techniques and ops: `ui-visual/references/blend-recipes.md` §8) |
 | CTA classes, effects, checks | `references/cta-rules.md` (recipes: `figma-ui-flow/references/standards/cta-playbook.md`) |
 | The plan document the user approves | `references/plan-template.md` |
 | Scripts | `scripts/scan.js` (inside Figma), `scripts/analyze.py`, `scripts/parity.py`, `scripts/bake_fade.py` (onboarding hero fade) |
@@ -93,6 +95,7 @@ Vietnamese phrasings: "chỉ đổi màu" → level L1, "giữ bố cục" → L
 execute_code{ file, code: <scan.js with OPTIONS edited>, savePath: "<abs>/redesign/<app>/inventory.baseline.json", timeoutMs: 300000 }
 python3 SKILL_DIR/scripts/analyze.py redesign/<app>/inventory.baseline.json
 python3 SKILL_DIR/scripts/bake_fade.py in.png out.png 0.76 0.92 --bg <screen bg hex>
+python3 ~/.claude/skills/ui-visual/scripts/fx_profile.py redesign/<app>/fx/decode-<base>.json redesign/<app>/fx/decode-<new>.json … --out redesign/<app>/fx/fx-profile.md
 python3 SKILL_DIR/scripts/parity.py redesign/<app>/inventory.baseline.json redesign/<app>/inventory.current.json --map redesign/<app>/screen-map.json --images redesign/<app>/image-map.json [--flow FL-03] [--level L1]
 ```
 

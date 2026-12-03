@@ -25,7 +25,7 @@ Never hand-write a cross-file copy with `execute_code`: snapshots on disk avoid 
 ## 2. Before you start
 
 1. Open both files in Figma desktop and run the figma-agent-UI plugin in each. `figma_status` must list both with the same build (`versionCheck` ✅). After a plugin update, reopen the plugin in **both** files.
-2. Get the node ids from the source link (`node-id=43206-6167` → `43206:6167`), or with `get_node` / `find_nodes` on the source file.
+2. Get the node ids from the source link (`node-id=123-456` → `123:456`), or with `get_node` / `find_nodes` on the source file.
 3. The source is only read. Nothing is hidden, moved or renamed there.
 
 ## 3. Copy
@@ -33,10 +33,10 @@ Never hand-write a cross-file copy with `execute_code`: snapshots on disk avoid 
 ```text
 copy_nodes{
   file: "<source file name>",
-  ids: ["43206:6167"],            // one screen, several screens, or a whole Section
+  ids: ["123:456"],                // one screen, several screens, or a whole Section
   name: "IAP",                    // snapshot name → ~/.figma-agent/snapshots/IAP.json
   targetFile: "<target file name>",
-  exclude: ["43030:14727"],       // optional: layers to leave out (badges baked over images)
+  exclude: ["123:789"],           // optional: layers to leave out (badges baked over images)
   outlineMissingFonts: false      // default: text stays editable
 }
 ```

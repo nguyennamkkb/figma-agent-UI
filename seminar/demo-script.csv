@@ -1,0 +1,108 @@
+﻿Demo,Thứ tự,Nhãn,Nội dung,Thao tác figma-tool
+B1,1,CHỌN PROMPT,"Chọn ảnh reference, copy prompt Vẽ từ ảnh","1. Chọn mode Vẽ từ ảnh.
+2. Ảnh / link → dán ảnh reference.
+3. Số màn → chọn 1 màn.
+4. Thêm → dán:
+```text
+Đặt ảnh mẫu bên trái, frame mới bên phải; không copy logo/asset; vẽ lại màn đầu tiên bên trái của ảnh mẫu;
+```
+5. Dùng ảnh → chọn Có + tham chiếu, sửa theo phong cách.
+6. MCP ảnh → chọn muse2api.
+7. Bấm Copy."
+B1,2,AI LÀM,Theo dõi agent đọc ảnh trước khi vẽ,
+B1,3,KIỂM TRA,Kiểm tra frame mẫu,
+B2,1,CHỌN PROMPT,"Chọn màn mẫu, Vẽ 3 hướng","1. Chọn mode Sửa màn.
+2. Phạm vi sửa → Cả màn.
+3. Màn / loại → Home.
+4. Đọc hiểu chức năng → tắt.
+5. Link → Frame cần sửa → dán link frame B1.
+6. Link → Màn mẫu → bỏ trống.
+7. Mức → L3.
+8. Phong cách → bỏ chọn.
+9. Tông → bỏ chọn.
+10. Màu → Theo phong cách.
+11. Ảnh → chọn Giữ nguyên.
+12. Thay đổi → để trống.
+13. Giữ → chọn Chức năng + Nút CTA.
+14. Thêm → dán:
+```text
+Vẽ 3 bản cạnh nhau, cùng L3, khác hướng rõ về bố cục và phong cách, không sửa bản gốc; dừng chờ tôi chọn 1 trước khi dựng flow.
+```
+15. Bấm Copy."
+B2,2,AI LÀM,Theo dõi agent dựng 3 hướng,Dán prompt; không thao tác thêm
+B2,3,CHỌN HƯỚNG,Chọn 1 hướng trước khi dựng flow,
+B3,1,CHỌN PROMPT,Copy prompt Dựng flow từ hướng đã chọn,"1. Chọn mode Redesign app.
+2. Tham khảo → bỏ trống.
+3. Flow / link → dán link section.
+4. Việc → chọn Dựng flow.
+5. Phạm vi → chọn Section link.
+6. Flow này → chọn Giống các flow đã làm.
+7. Mức → L3; nếu đang sẵn L3 thì để nguyên, đừng bấm lại.
+8. Kiểu ảnh → bỏ trống.
+9. Giữ → chọn Chức năng, luồng; Vị trí quảng cáo; CTA mua; Chữ / copy.
+10. Dùng ảnh → bỏ trống.
+11. Thêm → dán:
+```text
+Danh sách màn/state cần có: Home → Detail → Paywall; state loading/empty/error; giữ CTA + ad.
+```
+12. Bấm Copy."
+B3,2,AI LÀM,Theo dõi parity flow,Dán prompt; không thao tác thêm
+B3,3,KIỂM TRA,Kiểm tra flow và token/component,
+B4,1,CHỌN PROMPT,Copy prompt vẽ lại onboarding 01–05 trên ads board,"1. Chọn mode Ads board.
+2. Việc → chọn Vẽ 1 phiên bản.
+3. Luồng → nhập first-open.
+4. Phiên bản → chọn V2.0.0 (hoặc version có onboarding 01–05).
+5. Yêu cầu vẽ → dán:
+```text
+vẽ lại onboarding 01–05; giữ ad 1–3
+```
+6. Bấm Copy."
+B4,2,AI LÀM,Theo dõi parity onboarding,Dán prompt; không thao tác thêm
+B4,3,KIỂM TRA,Kiểm tra section onboarding trên ads board,
+B5,1,LÀM,Dựng template trang dự án mới bằng figma-ui-flow,"1. Không dùng prompt builder; gọi skill figma-ui-flow.
+2. manage_pages{template} để dựng skeleton.
+3. render_foundations để tạo token/style nền."
+B5,2,KIỂM TRA,Kiểm tra skeleton và token/style,"1. Liệt kê page.
+2. Kiểm tra token/style."
+M6,1,CHỌN PROMPT,Học và vẽ lại visual phức tạp từ frame có sẵn hoặc ảnh: paywall/sale/hero,"1. Chọn mode Vẽ từ ảnh.
+2. Ảnh / link → dán ảnh reference hoặc link frame Figma có sẵn.
+3. Số màn → chọn 1 màn.
+4. Thêm → dán:
+```text
+Học 4 lớp: nền, chủ thể, ánh sáng, typography; giữ price/legal/CTA; không copy asset; vẽ lại theo 4 lớp đã học.
+```
+5. Dùng ảnh → chọn Có + tham chiếu.
+6. MCP ảnh → chọn muse2api.
+7. Bấm Copy."
+M6,2,KIỂM TRA,Kiểm tra bản vẽ lại và CTA/price,"1. Screenshot bản vẽ lại.
+2. So với ảnh/frame reference: 4 lớp, CTA/price/legal."
+M7,1,CHỌN PROMPT,Tạo hiệu ứng Lottie cơ bản,"1. Chọn mode Lottie.
+2. Việc → chọn Dựng.
+3. Loại → chọn Loading / Thành công / Icon / Nút CTA.
+4. Link section chứa asset / mẫu → dán link section.
+5. Mô tả → nhập 1.2s, loop, màu brand.
+6. Nền tảng → chọn iOS/Android/Web.
+7. Mã motion → để trống hoặc nhập mã.
+8. Bấm Copy.
+9. Dùng lottie-motion để build/export/audit và preview trong frame."
+M7,2,KIỂM TRA,Kiểm tra file Lottie và preview,"1. lottie-motion audit file.
+2. Preview trong frame đích.
+3. Kiểm tra loop, 1–2s, <30KB, fallback."
+M8,1,CHỌN PROMPT,Sửa tiểu tiết màn đã dựng,"1. Chọn mode Sửa màn.
+2. Phạm vi sửa → Cả màn.
+3. Link → Frame cần sửa → dán link màn đã dựng.
+4. Mức → L1.
+5. Giữ → chọn Chức năng + Nút CTA.
+6. Thêm → dán:
+```text
+Chỉ sửa tiểu tiết: spacing 4px, 1 accent, icon 1 bộ, chữ rõ, CTA không bị che; không đổi cấu trúc/chức năng.
+```
+7. Bấm Copy."
+M8,2,KIỂM TRA,Kiểm tra before/after,
+EVAL,1,ĐÁNH GIÁ,Phát phiếu và chấm,
+EVAL,2,ĐÁNH GIÁ,Phân loại lỗi,
+EVAL,3,ĐÁNH GIÁ,Chốt 3 điểm yếu lặp lại,
+FALLBACK,1,DỰ PHÒNG,Mất kết nối plugin,
+FALLBACK,2,DỰ PHÒNG,Image MCP chết,
+FALLBACK,3,DỰ PHÒNG,Agent sai phạm vi,
+FALLBACK,4,DỰ PHÒNG,Hết thời gian,

@@ -1,0 +1,6 @@
+﻿Tiêu chí,Câu hỏi quan sát,Điểm 1,Điểm 3,Điểm 5,Demo 1 - màn,Demo 2 - ảnh,Demo 3 - section/flow,Ghi chú
+Đúng phạm vi,Có đúng màn/section/flow không? Có lan sang chỗ khác không?,"Lan sang màn/section khác, phải undo",Đúng phạm vi nhưng phải nhắc,"Tự giới hạn đúng, không đụng ngoài",,,,
+Giữ chức năng,"Đủ state, link, CTA, quảng cáo? Có bịa thêm hoặc bỏ bớt?",Mất state/link/CTA/ads,Đủ nhưng phải chỉ ra mới thấy,Tự liệt kê và giữ đủ,,,,
+Bám mức L,L1 chỉ đổi bề mặt; L3 có ≥3 thay đổi bố cục; L4 có cấu trúc?,L3 chỉ đổi màu,Đủ 3 thay đổi nhưng có 1 cái ngoài mức,"Đúng mức, không vượt",,,,
+Chất lượng thị giác,"Hierarchy, khoảng cách, chữ không cắt, ảnh đồng bộ?","Chữ cắt, lệch grid, ảnh lệch style",Ổn nhưng cần sửa tay,"Sạch, hierarchy rõ, ảnh đồng bộ",,,,
+Tự kiểm chứng,"Có screenshot, đọc lại số đo, audit/stress khi cần?","Không screenshot, không đọc số đo",Có screenshot nhưng không đọc lại số,Screenshot + đọc số + audit khi cần,,,,

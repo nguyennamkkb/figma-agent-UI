@@ -138,6 +138,8 @@ def main():
     try:
         with open(a.decode, encoding="utf-8") as f:
             d = json.load(f)
+        if "layerChunks" in d:  # decode.js splits long layer lists (savePath array cap)
+            d["layers"] = [L for ch in d.pop("layerChunks") for L in ch]
     except (OSError, ValueError) as e:
         print(f"cannot read {a.decode}: {e}", file=sys.stderr)
         sys.exit(1)

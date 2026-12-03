@@ -110,7 +110,7 @@ Ghi chú để không vấp lại:
 
 Ghi chú: `import_tokens` trên gói 1 mode ghi mode đầu (Light) và cảnh báo Dark — đúng thiết kế. Annotation đọc lại có cả `label` và `labelMarkdown`. Grid không hiện trong ảnh `screenshot` (Figma không export grid) — kiểm bằng `layoutGrids`.
 
-## J. FigJam (specs/001-figjam-integration, v1.4.0)
+## J. FigJam (v1.4.0)
 
 Chuẩn bị: `npm run build`, **import lại plugin** trong Figma (manifest thêm `figjam` vào `editorType`), mở một board FigJam nháp (không phải board workshop thật), chạy plugin, Connect.
 

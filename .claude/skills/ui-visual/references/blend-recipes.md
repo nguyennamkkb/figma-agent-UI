@@ -1,6 +1,6 @@
 # Blend recipes — native techniques with numbers
 
-Values measured on a reference set (AI Chatbot promo visuals). Scale them with the ratios given; `compose.js` op names in brackets.
+Values measured on a set of promo visuals (glossy 3D on light and dark grounds). Scale them with the ratios given; `compose.js` op names in brackets.
 
 ## §1 Blend-mode map
 
@@ -58,3 +58,42 @@ Range −1…1. Grade every AI picture so the set reads as one.
 - **Ground shadow** [`groundShadow`]: ellipse 0.6 × subject width, 6% of its height, palette dark (`#052E61`) α0.15–0.2, blur 0.4 × height, under the feet.
 - **Environment wrap** [`colorWrap`]: alpha-mask clone of the subject + palette colour rect in OVERLAY α0.2–0.4 (gradient from the light side). Makes a cut-out "sit" in the scene. A pure white subject barely changes in OVERLAY: use SOFT_LIGHT or COLOR at 0.15 instead.
 - **Display number**: heavy rounded face (e.g. Nunito Black) ≈ 0.5 × visual height, gradient white → palette tint, drop shadow palette-dark α0.15 (4, 2) blur 8; small side label rotated −90°.
+
+## §8 Screen-level effects (cards, buttons, whole screens)
+
+These recipes are not limited to banners: `app-redesign`, `figma-ui-flow` and `screen-from-image` use them on full screens. Numbers measured on a dense dark home screen with 3D objects (≈ 350 layers, ≈ 150 particles) and on three redesigns of it approved only after an effect pass. Ops are in `scripts/compose.js`; the score that tells you whether a screen is rich enough is `scripts/fx_profile.py` (§8.3).
+
+### §8.1 The ten techniques, in build order (bottom → top)
+
+| # | Technique | Numbers | Op |
+|---|---|---|---|
+| 1 | **Ambient glow** behind the hero | ellipse ≈ 0.85 × screen width, 3–4-stop gradient of the palette, layer blur 100–120, opacity 0.4–0.55 | `glow` / `blob` |
+| 2 | **Background pattern** | rounded tiles ≈ 110 × 92, radius 20, white α 0.03–0.10 → 0, group opacity 0.5–0.8; or a grid / scanline / speed-line set in the direction's language | native rects / `beam` |
+| 3 | **Curved horizon** where the hero meets the content | panel bulging up by ≈ 15 % of its width, dark gradient; 1–1.5 px neon line along the curve, fading at both ends, glow blur 10 | `horizon` |
+| 4 | **Particles** around the 3D subject | 40–80 squares/dots 1–4 px, palette light tones, α 0.35–1, the ≥ 3 px ones with a 4 px glow; sparks = squares rotated 45° | `particles` |
+| 5 | **Floor light** under every 3D object | ellipse 0.75 × object width, 12 % of its height, the object's emissive colour α 0.9, blur 10–14 | `floorLight` |
+| 6 | **Glow from the shape** (gauge arcs, neon icons) | blurred clone behind, blur 6–10, opacity 0.85; bright end-cap dot (white, 3 px stroke in the arc colour, glow 10) | `blurClone` |
+| 7 | **Glass sheen + rim** on selected cards, buttons, chips | sheen: white α 0.25–0.35 → 0 over the top 50–55 %; rim: stroke gradient white α 0.6–0.9 at the top-left → 0 at 60 %; 1–2 glints (white ellipse 20–60 × 5–6, blur 3) | `sheen`, `rim`, `glint` |
+| 8 | **Sparkles** | 4-point stars 8–14 px, 3–5 per screen, never symmetric, tinted glow 6 | `sparkle` (SCREEN on dark) |
+| 9 | **Extruded numerals / titles** | hard drop shadows, blur 0: (1, 1) for UI text, (2, 3) + (4, 6) darker for a display number; plus a soft palette glow 12–24 | `textExtrude` |
+| 10 | **Pressable 3D button + premium pill** | lip: hard drop y 5, blur 0, the button's darkest tone; keep 2 inner shadows (top white α 0.45–0.7 y 1; bottom dark α 0.25 y −3 blur 6); PRO pill: 3 stacked tinted shadows y 3.7 / 10.3 / 24.7, blur 4.8 / 13.4 / 32.3, α .15 / .22 / .19 | `buttonLip`, `stackedShadow` |
+
+Also: unselected siblings at opacity 0.6–0.7 (`dim`); the 3D subject breaks its card by 15–20 % of its own height (§7); icon chips get a glow in the icon's own colour (blur 12–16, y 4–6).
+
+### §8.2 Rules
+
+- **Every effect serves the direction's idea.** A neon line belongs to a tech direction, a pearl sheen to a glass one, sparks to an arcade one. Same ten slots, different material.
+- **Equal or richer than the original.** A redesign that scores below 85 % of the baseline in `fx_profile.py` reads poorer even with a better layout (typical feedback: "bố cục tốt nhưng cần tăng hiệu ứng").
+- **Unclip before judging.** Glows and layer blurs inside auto-layout frames are cut into boxes by `clipsContent` (render_tree frames clip by default) → run `unclip` on the screen; the screen frame keeps its clip.
+- **Overlays sit behind the content.** `sheen` goes at index 0 (under the label); `rim` and `glint` on top; overlays in auto-layout frames are `ABSOLUTE`.
+- CTA classes still rule buttons (`figma-ui-flow/references/standards/cta-playbook.md`): the two diagonal bands only on Purchase; a lip and sheen are allowed on Primary.
+- Blend modes and image grading are the techniques most often forgotten (three approved redesigns used neither before the check) → sparkles and glows in `SCREEN` / `LINEAR_DODGE` on dark screens, a `filter` pass on every 3D image so the set matches the palette.
+
+### §8.3 Measure it — `fx_profile.py`
+
+```
+execute_code{ code: decode.js (OPTIONS.rootId = screen), savePath: <dir>/decode-<name>.json }   # one per screen
+python3 scripts/fx_profile.py decode-base.json decode-A.json decode-B.json --out fx-profile.md
+```
+
+It counts the techniques above (system chrome — status bar, home indicator — excluded), weights them (ambient glow and frame break 3, most others 2, construction 0.5–1, log-scaled so 400 dots do not beat variety) and prints a score per screen. With several files the first is the baseline: **FX-POOR** when a screen scores < 85 % (`--min-ratio`) or uses 2+ fewer techniques, with the techniques the baseline relies on that the screen does not carry and the op that rebuilds each. Exit code 2 on FX-POOR. Reference values (measured): a dense dark 3D home scored 80; its redesigns after the ten-technique pass scored 63–66, and the remaining gap was blend modes and image grading.
