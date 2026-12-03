@@ -34,7 +34,7 @@ Things that go wrong **without a clear error**, or with an error that does not n
 
 ## 5. Feeling, icons and highlight sections
 
-- **First version boxy and flat** — sections built from blocks and solid fills, decoration added last → decide 3 emotion words + metaphor and a focal point per section in Pass 0; each key section ≥ 2 depth devices, squint test (`../process/emotion-and-icons.md` §1–4). *(seen: 2026-12-01, Novel Bite F7 FL-05 Home trial)*
+- **First version boxy and flat** — sections built from blocks and solid fills, decoration added last → decide 3 emotion words + metaphor and a focal point per section in Pass 0; each key section ≥ 2 depth devices, squint test (`../process/emotion-and-icons.md` §1–4). *(seen: 2026-12-01)*
 - **AI badges with baked-in words (HOT / TOP / NEW, enamel pins) rejected** as toy-like, all the same weight → status tags are native vectors with live text; AI only for one meaningful object per section (`emotion-and-icons.md` §3). *(seen: 2026-12-01, same build)*
 - **"Học cách làm nổi bật phần này" answered with a near copy** → take the technique, change the surface (motif + angle/direction/type) (`emotion-and-icons.md` §5). *(seen: 2026-12-01, original section `6003:31702`)*
 - **Borrowed Top-10 pattern half done** (filled numerals, wrong fade, cover not overlapping #1) → list the pattern's signature details before building (`emotion-and-icons.md` §6). *(seen: 2026-12-01)*
@@ -49,7 +49,7 @@ A shadow is painted outside its layer's box, so anything that crops or covers th
 - **Parent too tight** (hugging frame, tight stack) → a shadow never grows its parent; add the room as parent padding or gap.
 - Prefer a soft, short shadow (y 2–8, blur 8–24, 8–16 % opacity): a smaller extent needs less room.
 - Check after writing: `screenshot` at `scale: 2` on the top and bottom edges of every shadowed layer; read `effects` with `get_node` to compute the extent.
-- **Exporting `LINEAR_DODGE` / `SCREEN` / `BACKGROUND_BLUR` on transparent PNG leaves noisy coloured speckles around the blur edge** (Figma's premultiplied-alpha rounding divides near-zero alpha by a `0` backdrop) → group the exportable graphic layers (glow, card/orb, subject, sparkles, shadow) into a single `img_<name>` frame using `NORMAL` blend only (no `BACKGROUND_BLUR`), separate from live translatable text and interactive buttons (`Close`), and attach `@2x/@3x PNG` export settings there. *(seen: 2026-12-01, Novel Bite F7 `On Sale Floating` `6004:38746` → `6004:43569`)*
+- **Exporting `LINEAR_DODGE` / `SCREEN` / `BACKGROUND_BLUR` on transparent PNG leaves noisy coloured speckles around the blur edge** (Figma's premultiplied-alpha rounding divides near-zero alpha by a `0` backdrop) → group the exportable graphic layers (glow, card/orb, subject, sparkles, shadow) into a single `img_<name>` frame using `NORMAL` blend only (no `BACKGROUND_BLUR`), separate from live translatable text and interactive buttons (`Close`), and attach `@2x/@3x PNG` export settings there. *(seen: 2026-12-01)*
 
 ## 7. Mystical UI, Tarot cards and anti-slop
 *(seen: 2026-12-02, `AI Tarot F2` Draft)*

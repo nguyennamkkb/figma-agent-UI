@@ -35,6 +35,29 @@ A section that uses only the colour channel is a recolour, not a feeling.
 | 3 Emotional object | the focal point of a section | AI cut-out (`asset-generator` Part B) or native composite (`ui-visual`) | **at most one per section**; must answer "what does it say about this content?"; premium material |
 | 4 Atmosphere | depth behind a section | the tier-3 object again, large, 12–25 % opacity, rotated, cropped by the panel edge; glows, light streaks | never competes with content; nothing readable behind text |
 
+### Status tag (Hot / New on small-icon screens): technique fixed, surface follows the mood
+
+General technique for small status tags; the exact values are never copied from one screen to another.
+
+**Fixed (technique, same on every screen):**
+- Native frame + live text (Inter Bold or Bold Italic), tiny size (about 8 px text, ~16 px high, ~26 px wide, never scaled with the icon), auto layout centred.
+- One non-standard detail that makes it a tag, not a pill: a cut corner, a small tail pointing at the icon, or a slight tilt (italic).
+- Lift: soft shadow or glow so it separates from the icon.
+- Absolute position inside the icon tile, out of the layout flow, so grid spacing does not change.
+- At most one tag per tile and only on the 1–2 tiles that are really new/hot; component with a `Type` variant, named `tag/hot`, `tag/new`.
+
+**Follows the mood (decide per screen, write it in the screen contract):**
+- Colour: derive from the screen's palette, not a fixed pair. Pick one accent family from the brand/mood (e.g. neon violet-pink for tech/AI, warm amber-red for energy, soft gold for premium, mint for calm) and make Hot and New two steps of that same family (hue shift ≤ 40°, or one warm + one cool that already exist in the palette). Tag text and tail use the screen's tokens; text contrast ≥ 4.5:1.
+- Material: gradient, flat, glass or outline, matching how the screen's icons and cards are made.
+- Corner shape and radius: match the screen's radius scale (sharp UI → small cut corner, soft UI → pill with a round tail).
+- Position: choose the corner and overlap by the icon shape and its label. Top-right by default; move to top-left if the icon's own badge/notification dot or reading direction takes top-right; never cover the icon's main shape or label.
+- Intensity: calm moods (meditation, sleep) get quieter tags (low-saturation, no shadow); energetic moods get saturated gradient + glow.
+
+**Synchronised (stand out without breaking the system):**
+- All tags on one screen share size, radius, type, shadow and position rule; only the colour step and the word differ.
+- Tags are the only saturated small objects in the icon area, so they stand out by contrast, not by size.
+- Check at 25 % zoom: the tags read first, then the icons, and tags and icons look like one set.
+
 Typical mistake: tiers 2 and 3 merged into one set of AI badges with words in them, all with the same weight. They read as toys and none of them is a focal point.
 
 ## 4. Anti-boxy checklist (per section)
@@ -89,4 +112,3 @@ Missing one detail turns "the pattern" into "something like it".
 | Kids learning | play, discovery | clay 3D character | bounce, tilt, saturated colour |
 | Meditation, sleep | calm | fog, paper, moonlight | soft gradients, no loud tags, lots of space |
 
-*(Learned on Novel Bite F7, FL-05 Home trial, 2026-12-01: solid boxy first version; enamel AI badges rejected; fixed with crystal objects, native tags, a Netflix-style Top 10 and a reworked "You Might Like".)*
