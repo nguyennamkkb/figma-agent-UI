@@ -7,6 +7,11 @@
 - figma-tool: trang HTML tĩnh — bấm chip ra 1 câu prompt chuẩn để sửa màn Figma theo mức L1–L4, kèm thư viện prompt mẫu theo màn
 - Người mới dán prompt là hình dung được kết quả; mẫu đã test xong mới gom thành công cụ chọn nhanh
 
+## Now
+
+- 🔵 **Q-60** P1 Release tối ưu schema tools/list: cài lại máy, commit, push
+  - done: tag pushed + install doctor ok
+
 ## Waiting
 
 - ⏸ **Q-34** P1 Cập nhật Excel demo-seminar với target Figma sau khi user duyệt — on user
@@ -31,8 +36,6 @@
 
 ## Recently closed
 
-- ✅ **Q-46** Sửa màn: bỏ chọn loại màn, tự bật Đọc hiểu — figma-tool.html: bấm lại chip Màn / loại để clear screen, tự bật Đọc hiểu chức năng; hint + seminar doc; browser test screen='' understand=true, prompt có clause đọc hiểu, errors=0
-- ✅ **Q-47** Kịch bản demo theo flow 5 bước + 2 module, bỏ PREP — demo-script.csv: 25 dòng B1→M7 + EVAL/FALLBACK, không PREP; demo-seminar.xlsx sheet Kịch bản demo 26 rows, 4 sheet parse OK, unzip OK; flow-seminar status/checklist cập nhật
 - ✅ **Q-48** B1: vẽ mẫu trong ảnh, frame mới bên phải ảnh mẫu — demo-script.csv: B1 chốt option 2, màn đích 'Frame mới bên phải ảnh mẫu', không sửa Home; flow-seminar output/criteria/error khớp; xlsx rebuild 26 rows, không còn 'cạnh Home', unzip/XML OK
 - ✅ **Q-49** Học cách tạo thẻ Hot/New trên màn có icon chức năng nhỏ (2 node AI Body F2 36191-46103, 36191-46108) — Đã đọc 2 node, ghi recipe vào emotion-and-icons.md (repo + ~/.claude), báo user
 - ✅ **Q-50** figma-tool: them o Yeu cau ve cho Ads board (one/all) — Da them field Yeu cau ve; Orca prompt /ads-board V2.0.0 + noi dung yeu cau; CSV 26 dong x 10 cot, khong con 3 cot da xoa
@@ -43,3 +46,5 @@
 - ✅ **Q-55** demo-script.csv: M6 chuyen sang hoc va ve lai — M6.1 'Hoc va ve lai visual phuc tap'; M6.2 'Kiem tra ban ve lai'; CSV 28x5
 - ✅ **Q-56** demo-script.csv: M6 nhan frame co san hoac anh — M6.1 'Anh / link dan anh reference hoac link frame Figma'; CSV 28x5; Excel khong doi
 - ✅ **Q-57** gop-y-flow.csv: doi sang form gop y tu nhien — CSV 12 dong x 5 cot; header cau hoi tu nhien; vi du o cuoi; Excel khong doi
+- ✅ **Q-58** Sync repo to origin/dev (discard local changes + local agy commit) — git status clean; dev == origin/dev at 1.6.35; backup in stash@{0} + tag backup/pre-pull-47ff603
+- ✅ **Q-59** Đo và tối ưu token mà MCP figma-agent nạp vào context — tools/list 424K→123K chars; schema-compact.test round-trip == original; ajv validates example; 304 tests pass
