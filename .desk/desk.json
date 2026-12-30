@@ -1,7 +1,7 @@
 {
   "version": 2,
   "seq": {
-    "Q": 69,
+    "Q": 72,
     "M": 5,
     "L": 9,
     "P": 0
@@ -45,8 +45,8 @@
       "id": "M-3",
       "kind": "memory",
       "created": "2026-11-27",
-      "last": "2026-12-24",
-      "uses": 7,
+      "last": "2026-12-30",
+      "uses": 8,
       "prio": "P1",
       "text": "figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)",
       "pin": true
@@ -91,38 +91,6 @@
       "auto": true
     },
     {
-      "id": "Q-34",
-      "kind": "task",
-      "created": "2026-12-03",
-      "last": "2026-12-03",
-      "uses": 1,
-      "status": "dropped",
-      "prio": "P1",
-      "text": "Cập nhật Excel demo-seminar với target Figma sau khi user duyệt",
-      "done": "Excel/Google Sheet có cột figma_node_id và row D1-D3B trỏ đúng node; giữ nguyên các sửa tay của user",
-      "history": [
-        {
-          "at": "2026-12-03T02:13:50Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-03T02:13:50Z",
-          "status": "waiting",
-          "note": "waiting on user"
-        },
-        {
-          "at": "2026-12-03T10:34:26Z",
-          "status": "dropped",
-          "note": "demo-script da bo cot Node Figma; khong con target Figma de cap nhat"
-        }
-      ],
-      "on": "user",
-      "why": "demo-script da bo cot Node Figma; khong con target Figma de cap nhat",
-      "closed": "2026-12-03",
-      "archived": "2026-12-03"
-    },
-    {
       "id": "L-7",
       "kind": "lesson",
       "created": "2026-12-03",
@@ -150,68 +118,6 @@
       "uses": 2,
       "text": "Kiến thức lưu vào skill phải chia sẻ được: không nêu tên app/file/node id nguồn học, chỉ ghi kỹ thuật chung",
       "seen": 1
-    },
-    {
-      "id": "Q-59",
-      "kind": "task",
-      "created": "2026-12-03",
-      "last": "2026-12-03",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "gop-y-flow.csv: bo cot Phan",
-      "done": "CSV 13x1; chi con Gop y cua ban; 12 dong trong; khong nhap Excel",
-      "history": [
-        {
-          "at": "2026-12-03T09:52:15Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-03T09:52:15Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-03T09:52:15Z",
-          "status": "done",
-          "note": "CSV 13 dong x 1 cot; header Gop y cua ban; 12 dong trong"
-        }
-      ],
-      "proof": "CSV 13 dong x 1 cot; header Gop y cua ban; 12 dong trong",
-      "closed": "2026-12-03",
-      "archived": "2026-12-03"
-    },
-    {
-      "id": "Q-60",
-      "kind": "task",
-      "created": "2026-12-03",
-      "last": "2026-12-03",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "Gop y + demo-script vao demo-seminar.xlsx",
-      "done": "Workbook 2 sheet: Kich ban demo 28x5, Gop y 13x1; validate XML + QuickLook",
-      "history": [
-        {
-          "at": "2026-12-03T09:54:51Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-03T09:54:51Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-03T09:54:52Z",
-          "status": "done",
-          "note": "Workbook 2 sheet; Kich ban demo 28 dong, Gop y 13 dong; XML parse + QuickLook thumbnail OK"
-        }
-      ],
-      "proof": "Workbook 2 sheet; Kich ban demo 28 dong, Gop y 13 dong; XML parse + QuickLook thumbnail OK",
-      "closed": "2026-12-03",
-      "archived": "2026-12-03"
     },
     {
       "id": "Q-61",
@@ -248,8 +154,8 @@
       "id": "M-5",
       "kind": "memory",
       "created": "2026-12-04",
-      "last": "2026-12-04",
-      "uses": 1,
+      "last": "2026-12-30",
+      "uses": 2,
       "prio": "P1",
       "text": "huong-dan-su-dung-figma-agent.pptx (Downloads, 19/11) lỗi thời: ghi plugin 1.6.10 trong khi repo 1.6.35; gọi token là 'mã kết nối'; app-redesign mặc định L3 cho sibling, không phải L2"
     },
@@ -510,8 +416,122 @@
       "proof": "merge origin/dev 1.6.36 vào 1.6.37; typecheck/lint sạch; 304 tests pass; chưa push",
       "closed": "2026-12-30",
       "archived": "2026-12-30"
+    },
+    {
+      "id": "Q-70",
+      "kind": "task",
+      "created": "2026-12-30",
+      "last": "2026-12-30",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Plugin UI lag khi chạy lâu, nhiều log: tìm nguyên nhân + cách khắc phục",
+      "done": "nguyên nhân có file:line + phương án",
+      "history": [
+        {
+          "at": "2026-12-30T01:41:29Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-30T01:41:29Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-30T01:41:36Z",
+          "status": "done",
+          "note": "Nguyên nhân: ui.html renderLog dựng lại toàn bộ log ~4 lần/lệnh, detail giữ nguyên JSON/base64 trong pre + title; đã đề xuất phương án, chờ user duyệt sửa"
+        }
+      ],
+      "proof": "Nguyên nhân: ui.html renderLog dựng lại toàn bộ log ~4 lần/lệnh, detail giữ nguyên JSON/base64 trong pre + title; đã đề xuất phương án, chờ user duyệt sửa",
+      "closed": "2026-12-30",
+      "archived": "2026-12-30"
+    },
+    {
+      "id": "Q-71",
+      "kind": "task",
+      "created": "2026-12-30",
+      "last": "2026-12-30",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Panel log: chỉ giữ dòng tiêu đề, bỏ JSON bên trong, cập nhật từng dòng",
+      "done": "typecheck/lint/test pass; test đo log nhẹ; sync plugin",
+      "history": [
+        {
+          "at": "2026-12-30T01:43:36Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-30T01:43:36Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-30T01:44:29Z",
+          "status": "done",
+          "note": "Chrome headless, 80 ảnh 1MB: DOM log 80M→9K ký tự, 665→83ms; dữ liệu gửi agent giữ nguyên; 304 test pass; đã sync plugin 1.6.38"
+        }
+      ],
+      "proof": "Chrome headless, 80 ảnh 1MB: DOM log 80M→9K ký tự, 665→83ms; dữ liệu gửi agent giữ nguyên; 304 test pass; đã sync plugin 1.6.38",
+      "closed": "2026-12-30",
+      "archived": "2026-12-30"
+    },
+    {
+      "id": "Q-72",
+      "kind": "task",
+      "created": "2026-12-30",
+      "last": "2026-12-30",
+      "uses": 1,
+      "status": "done",
+      "prio": "P1",
+      "text": "Phát hành 1.6.38 (panel log chỉ giữ dòng tiêu đề, tối đa 20 lệnh)",
+      "done": "user thử trong Figma ổn; commit, merge main, push tag v1.6.38",
+      "files": [
+        "ui.html",
+        "README.md",
+        "package.json",
+        "package-lock.json"
+      ],
+      "history": [
+        {
+          "at": "2026-12-30T01:44:54Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-30T01:44:54Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-30T01:44:54Z",
+          "status": "waiting",
+          "note": "waiting on user"
+        },
+        {
+          "at": "2026-12-30T01:45:57Z",
+          "status": "waiting",
+          "note": "edit text"
+        },
+        {
+          "at": "2026-12-30T01:47:26Z",
+          "status": "todo",
+          "note": "resumed"
+        },
+        {
+          "at": "2026-12-30T01:47:26Z",
+          "status": "done",
+          "note": "user duyệt sau khi thử lệnh trên Mobile-Clone với plugin 1.6.38; typecheck/lint/304 test pass; phát hành v1.6.38"
+        }
+      ],
+      "proof": "user duyệt sau khi thử lệnh trên Mobile-Clone với plugin 1.6.38; typecheck/lint/304 test pass; phát hành v1.6.38",
+      "closed": "2026-12-30",
+      "archived": "2026-12-30"
     }
   ],
   "leases": {},
-  "updated": "2026-12-30T01:40:07Z"
+  "updated": "2026-12-30T01:47:26Z"
 }

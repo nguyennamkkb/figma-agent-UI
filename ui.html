@@ -119,9 +119,9 @@
   .entry-head {
     display: flex; align-items: center; gap: 0.4rem;
     width: 100%; padding: 0.35rem 0.6rem;
-    background: none; border: 0; border-radius: 0; text-align: left;
+    background: none; border: 0; border-radius: 0; text-align: left; font-weight: 600;
   }
-  .entry-head:hover { background: var(--bg2); }
+  button.entry-head:hover { background: var(--bg2); }
   .entry-icon { width: 1rem; text-align: center; flex: none; }
   .entry-icon.running { color: var(--accent); animation: spin 1.1s linear infinite; display: inline-block; }
   .entry-icon.queued { color: var(--muted); }
@@ -316,7 +316,8 @@ const PORT_TIMEOUT = 1000;
 const SCALE_MIN = 0.8;
 const SCALE_MAX = 1.5;
 const SCALE_STEP = 0.1;
-const LOG_MAX = 40;
+const LOG_MAX = 20;
+const ERROR_MAX = 4000;
 const SIZES = [
   { label: 'S', width: 240, height: 240 },
   { label: 'M', width: 300, height: 300 },
@@ -473,15 +474,9 @@ function summarize(result) {
   return Object.keys(result).length + ' keys';
 }
 
-function byteSize(value) {
-  try {
-    const text = typeof value === 'string' ? value : JSON.stringify(value);
-    if (!text) return '';
-    if (text.length < 1024) return text.length + 'B';
-    return (text.length / 1024).toFixed(1) + 'k';
-  } catch (_e) {
-    return '';
-  }
+function sizeLabel(length) {
+  if (!length) return '';
+  return length < 1024 ? length + 'B' : (length / 1024).toFixed(1) + 'k';
 }
 
 function findEntry(id) {
@@ -498,39 +493,62 @@ function upsertEntry(id, command) {
       state: 'running',
       ms: null,
       summary: '',
-      detail: '',
+      row: null,
       size: '',
       local: String(id).startsWith('local-'),
     };
     entries.unshift(entry);
-    if (entries.length > LOG_MAX) entries.length = LOG_MAX;
+    while (entries.length > LOG_MAX) {
+      const dropped = entries.pop();
+      if (dropped.row) dropped.row.remove();
+    }
   }
   return entry;
 }
 
-function renderLog() {
+function isShown(entry) {
+  return $('filter').value !== 'errors' || entry.state === 'failed';
+}
+
+function syncEmpty() {
   const box = $('log');
-  box.textContent = '';
-  const onlyErrors = $('filter').value === 'errors';
-  const shown = entries.filter((e) => !onlyErrors || e.state === 'failed');
   $('toolbar').hidden = entries.length === 0;
-  if (!shown.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.textContent = entries.length ? 'Không có lỗi nào.' : 'Chưa có lệnh nào.';
-    box.appendChild(empty);
-    return;
-  }
-  for (const entry of shown) box.appendChild(renderEntry(entry));
+  const old = box.querySelector('.empty');
+  if (old) old.remove();
+  if (entries.some(isShown)) return;
+  const empty = document.createElement('div');
+  empty.className = 'empty';
+  empty.textContent = entries.length ? 'Không có lỗi nào.' : 'Chưa có lệnh nào.';
+  box.appendChild(empty);
+}
+
+function updateEntry(entry) {
+  const row = renderEntry(entry);
+  row.hidden = !isShown(entry);
+  if (entry.row) entry.row.replaceWith(row);
+  else $('log').prepend(row);
+  entry.row = row;
+  syncEmpty();
+}
+
+function applyFilter() {
+  for (const entry of entries) if (entry.row) entry.row.hidden = !isShown(entry);
+  syncEmpty();
+}
+
+function clearLog() {
+  entries.length = 0;
+  $('log').textContent = '';
+  syncEmpty();
 }
 
 function renderEntry(entry) {
   const wrap = document.createElement('div');
   wrap.className = 'entry';
 
-  const head = document.createElement('button');
+  const failed = entry.state === 'failed';
+  const head = document.createElement(failed ? 'button' : 'div');
   head.className = 'entry-head';
-  head.setAttribute('aria-expanded', 'false');
 
   const icon = document.createElement('span');
   icon.className = 'entry-icon ' + entry.state;
@@ -558,9 +576,11 @@ function renderEntry(entry) {
   sum.className = 'entry-sum';
   sum.textContent = entry.summary ||
     (entry.state === 'running' ? 'đang chạy…' : entry.state === 'queued' ? 'đang chờ…' : '');
-  sum.title = entry.detail || entry.summary || '';
   head.appendChild(sum);
+  wrap.appendChild(head);
+  if (!failed) return wrap;
 
+  head.setAttribute('aria-expanded', 'false');
   const chevron = document.createElement('span');
   chevron.className = 'entry-chevron';
   chevron.setAttribute('aria-hidden', 'true');
@@ -571,10 +591,10 @@ function renderEntry(entry) {
   detail.className = 'entry-detail';
   detail.hidden = true;
   const pre = document.createElement('pre');
-  pre.textContent = entry.detail || '(không có dữ liệu)';
+  pre.textContent = entry.summary;
   const copy = document.createElement('button');
-  copy.textContent = '⧉ Copy JSON';
-  copy.onclick = () => copyText(entry.detail, 'Đã sao chép JSON');
+  copy.textContent = '⧉ Copy lỗi';
+  copy.onclick = () => copyText(entry.summary, 'Đã sao chép lỗi');
   detail.appendChild(pre);
   detail.appendChild(copy);
 
@@ -585,7 +605,6 @@ function renderEntry(entry) {
     chevron.textContent = open ? '▾' : '▸';
   };
 
-  wrap.appendChild(head);
   wrap.appendChild(detail);
   return wrap;
 }
@@ -593,7 +612,7 @@ function renderEntry(entry) {
 function logText() {
   return entries.map((e) => {
     const state = e.state === 'done' ? '✓' : e.state === 'failed' ? '✗' : e.state === 'queued' ? '⋯' : '⟳';
-    return [state, e.command, e.ms === null ? '' : e.ms + 'ms', e.summary || e.detail || '']
+    return [state, e.command, e.ms === null ? '' : e.ms + 'ms', e.summary]
       .filter(Boolean).join('  ');
   }).join('\n');
 }
@@ -749,7 +768,7 @@ function adopt(sock, port) {
       const entry = upsertEntry(msg.id, msg.command);
       entry.state = 'running';
       entry.summary = '';
-      renderLog();
+      updateEntry(entry);
       toPlugin(msg);
     } else if (msg.type === 'notice') {
       applyFiles(msg.files);
@@ -884,11 +903,8 @@ $('zoom-in').onclick = () => stepScale(SCALE_STEP);
 $('zoom-out').onclick = () => stepScale(-SCALE_STEP);
 $('zoom-value').onclick = () => applyScale(1);
 
-$('filter').onchange = renderLog;
-$('clear-btn').onclick = () => {
-  entries.length = 0;
-  renderLog();
-};
+$('filter').onchange = applyFilter;
+$('clear-btn').onclick = clearLog;
 $('copy-log-btn').onclick = () => copyText(logText(), 'Đã sao chép nhật ký');
 
 $('token-eye').onclick = () => {
@@ -967,31 +983,29 @@ window.onmessage = (ev) => {
     entry.state = msg.state;
     if (msg.ms !== undefined && msg.ms !== null) entry.ms = msg.ms;
     if (entry.state === 'running' || entry.state === 'queued') entry.summary = '';
-    renderLog();
+    updateEntry(entry);
   } else if (msg.type === 'response') {
     commandCount += 1;
+    const body = msg.ok ? JSON.stringify(msg.result) : undefined;
     const entry = upsertEntry(msg.id, msg.command);
     entry.state = msg.ok ? 'done' : 'failed';
     if (msg.ms !== undefined && msg.ms !== null) entry.ms = msg.ms;
     if (msg.ok) {
       entry.summary = summarize(msg.result);
-      entry.detail = JSON.stringify(msg.result, null, 2);
-      entry.size = byteSize(msg.result);
+      entry.size = sizeLabel(body ? body.length : 0);
     } else {
-      entry.summary = String(msg.error || 'Lỗi');
-      entry.detail = String(msg.error || 'Lỗi');
+      entry.summary = String(msg.error || 'Lỗi').slice(0, ERROR_MAX);
       entry.size = '';
     }
-    renderLog();
+    updateEntry(entry);
     updateDetails();
     if (!entry.local && ws && ws.readyState === 1) {
       const wire = { type: 'response', id: msg.id, ok: msg.ok };
-      if (msg.ok) wire.result = msg.result;
-      else {
+      if (!msg.ok) {
         wire.error = msg.error;
         wire.safeToRetryWithoutCanvasRead = !!msg.safeToRetryWithoutCanvasRead;
       }
-      try { ws.send(JSON.stringify(wire)); } catch (_e) { }
+      try { ws.send(body === undefined ? JSON.stringify(wire) : JSON.stringify(wire).slice(0, -1) + ',"result":' + body + '}'); } catch (_e) { }
     }
   } else if (msg.type === 'event') {
     info = msg.info;
@@ -1017,7 +1031,7 @@ window.onmessage = (ev) => {
   }
 };
 
-renderLog();
+syncEmpty();
 toPlugin({ type: 'ready' });
 </script>
 </body>

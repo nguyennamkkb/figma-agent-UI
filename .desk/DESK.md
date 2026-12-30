@@ -27,9 +27,6 @@
 
 ## Recently closed
 
-- ⏹ **Q-34** Cập nhật Excel demo-seminar với target Figma sau khi user duyệt — demo-script da bo cot Node Figma; khong con target Figma de cap nhat
-- ✅ **Q-59** gop-y-flow.csv: bo cot Phan — CSV 13 dong x 1 cot; header Gop y cua ban; 12 dong trong
-- ✅ **Q-60** Gop y + demo-script vao demo-seminar.xlsx — Workbook 2 sheet; Kich ban demo 28 dong, Gop y 13 dong; XML parse + QuickLook thumbnail OK
 - ✅ **Q-61** So sánh huong-dan-su-dung-figma-agent với công nghệ/giải pháp hiện tại (skill, figma-tool, MCP) — lead tổng hợp — 2 scout (GuideAudit 24 slide vs repo; TechLandscape official Figma MCP/skills) + lead đối chiếu trực tiếp: 36 tool, package 1.6.35, manifest slides, figma-tool 6 mode; báo cáo khớp/lệch/lỗi thời kèm file:line
 - ✅ **Q-62** Đọc hiểu dự án figma-agent-UI và đọc figma-agent huong-dan-su-dung-figma-agent — Đã đọc README.md, CLAUDE.md, package.json, cấu trúc src/ của figma-agent-UI và toàn bộ 24 slide trong file Figma Slides huong-dan-su-dung-figma-agent (id 0:3)
 - ✅ **Q-63** Lập kế hoạch cập nhật slide Figma huong-dan-su-dung-figma-agent theo đúng chức năng figma-agent-UI — Đã cập nhật deck Figma Slides huong-dan-su-dung-figma-agent từ 24 → 28 slide chuẩn chỉnh: sửa 20 nội dung cũ/lỗi chính tả, mở rộng Slide 15 (fx) & bảng Slide 23 (7 lệnh), thêm 4 slide mới kèm 4 minh hoạ 3D clay đồng bộ (09 figma-tool, 13 screen-from-image, 16 lottie-motion, 20 tri thức & unslop), đánh số lại 01/28 → 28/28 và kiểm tra screenshot
@@ -39,3 +36,6 @@
 - ✅ **Q-67** Convert Figma node 2-85 (uilane--temu-01) sang screen editable 360x800 bằng screen-from-image — Frame 11:2236 360x800 SCR-02 Temu spin-wheel trong mobile-universal; screenshot scale2 sau fix đối chiếu ref 2:85 khớp wheel/banner/CTA/legal; select_nodes đã chọn
 - ⏹ **Q-68** SCR-02 Temu: nền blur lớp ảnh chồng nhau + polish popup — User chon xoa han SCR-02 Temu (bỏ)
 - ✅ **Q-69** Commit thay đổi local rồi pull origin/dev — merge origin/dev 1.6.36 vào 1.6.37; typecheck/lint sạch; 304 tests pass; chưa push
+- ✅ **Q-70** Plugin UI lag khi chạy lâu, nhiều log: tìm nguyên nhân + cách khắc phục — Nguyên nhân: ui.html renderLog dựng lại toàn bộ log ~4 lần/lệnh, detail giữ nguyên JSON/base64 trong pre + title; đã đề xuất phương án, chờ user duyệt sửa
+- ✅ **Q-71** Panel log: chỉ giữ dòng tiêu đề, bỏ JSON bên trong, cập nhật từng dòng — Chrome headless, 80 ảnh 1MB: DOM log 80M→9K ký tự, 665→83ms; dữ liệu gửi agent giữ nguyên; 304 test pass; đã sync plugin 1.6.38
+- ✅ **Q-72** Phát hành 1.6.38 (panel log chỉ giữ dòng tiêu đề, tối đa 20 lệnh) — user duyệt sau khi thử lệnh trên Mobile-Clone với plugin 1.6.38; typecheck/lint/304 test pass; phát hành v1.6.38
