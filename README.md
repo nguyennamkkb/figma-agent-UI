@@ -24,7 +24,7 @@ MCP client ──stdio──► MCP server (dist/server.mjs)
 npx -y --prefer-online github:nguyennamkkb/figma-agent-UI install
 ```
 
-Lệnh này cài bản mới nhất của nhánh `main`. Muốn ghim một phiên bản cố định thì thêm tag: `github:nguyennamkkb/figma-agent-UI#v1.5.2`.
+Lệnh này cài bản mới nhất của nhánh `main`. Muốn ghim một phiên bản cố định thì thêm tag: `github:nguyennamkkb/figma-agent-UI#v1.6.35`.
 
 Lệnh này chạy được trên macOS, Windows và Linux, và làm 3 việc:
 - copy plugin ra `~/.figma-agent/plugin/` (Windows: `%USERPROFILE%\.figma-agent\plugin\`)
@@ -105,7 +105,7 @@ Biến môi trường: `FIGMA_AGENT_TOKEN` (cố định token), `FIGMA_AGENT_PO
 | Token bị từ chối | Token trong plugin khác `~/.figma-agent/token`: dán lại token mới, hoặc xoá file token rồi khởi động lại client |
 | `npx` lỗi 404 / đòi đăng nhập | Máy chưa có quyền truy cập repo GitHub hoặc thiếu git |
 | `npx` chạy xong không in gì (exit 128) | Git không lấy được repo: chưa có quyền vào repo private hoặc sai tag (nếu có ghim tag). Kiểm tra bằng `git ls-remote https://github.com/nguyennamkkb/figma-agent-UI` |
-| Client không thấy tool `figma-agent` | Khởi động lại client; kiểm tra bằng `claude mcp get figma-agent`, `opencode mcp list`, `codex mcp get figma-agent` `pi mcp list` hoặc `agy mcp list` |
+| Client không thấy tool `figma-agent` | Khởi động lại client; kiểm tra bằng `claude mcp get figma-agent`, `opencode mcp list`, `codex mcp get figma-agent`, `pi mcp list` hoặc `agy mcp list` |
 | Plugin bị treo sau `execute_code` | Vòng lặp vô hạn làm chết sandbox: đóng và mở lại plugin (server không cần khởi động lại) |
 
 ## Tool
@@ -115,13 +115,13 @@ Biến môi trường: `FIGMA_AGENT_TOKEN` (cố định token), `FIGMA_AGENT_PO
 | Kết nối | `figma_status` (kèm `versionCheck`: cảnh báo khi plugin trong Figma khác bản build của server; token được **mask**, thêm `includeToken: true` để lấy đầy đủ), `figma_doctor` (chẩn đoán 1 lệnh: port, token, plugin, version, capability, manifest — mỗi lỗi kèm cách sửa), `open_prompt_builder` (mở `figma-tool.html` — công cụ ghép prompt — trong trình duyệt mặc định, macOS / Windows / Linux, không cần plugin) |
 | Đọc | `get_document_info`, `set_current_page`, `get_selection`, `get_node`, `find_nodes`, `get_design_system` (`usedIn`: token đang bind trong một node), `list_fonts`, `search_design_system` |
 | Tạo | `render_tree`: dựng cả màn hình từ cây JSON (section/frame/auto layout/layout grid, text, rect, ellipse, svg, image, instance). Trên board FigJam dựng bằng FigJam types: `sticky`, `shape`, `connector` (from/to là id hoặc key cùng lệnh), `code`, `table` |
-| Sửa | `update_nodes`, `delete_nodes`, `move_nodes`, `clone_node`, `select_nodes` |
+| Sửa | `update_nodes`, `delete_nodes`, `move_nodes`, `clone_node`, `select_nodes`, `copy_nodes` / `paste_nodes` (chép chính xác giữa 2 file qua snapshot `~/.figma-agent/snapshots/`) |
 | Design system | `manage_pages`, `create_variables`, `import_tokens` (DTCG, lint giống `check_tokens.py`), `create_styles`, `render_foundations`, `create_component_set` |
 | Prototype | `set_interactions` (Smart Animate, motion token, interactive component, flow start) |
 | QA | `audit_design`, `stress_test`, `bind_variables`, `rename_by_rule` (hai tool sau mặc định dryRun) |
 | Bàn giao | `annotate`, `set_dev_status`, `export_tokens` (json/css/swift/kotlin), `export_assets` |
 | Mọi thứ khác | `execute_code`: chạy JS Plugin API (`figma`, helper `h`) |
-| Kiểm tra | `screenshot`: trả PNG để agent tự nhìn |
+| Kiểm tra | `screenshot`: trả ảnh WebP để agent tự nhìn |
 
 Mọi tool nhận `page` (id/tên) để chạy trên page đó rồi trả page cũ, nên nhiều agent chạy song song không ghi nhầm page.
 
@@ -129,7 +129,7 @@ Mọi tool nhận `page` (id/tên) để chạy trên page đó rồi trả page
 
 **Panel plugin (300×300):** panel mặc định nhỏ gọn 300×300. Menu `⋯` gộp mọi thứ: đổi kích thước (S 240×240 · M 300×300 · L 420×560), thu phóng 80–150%, chọn file đích cho agent, developer mode, và chi tiết kết nối (port, user, phiên bản, file key, số lệnh). Nhật ký lệnh ở giữa panel, có lọc / xoá / sao chép / mở rộng JSON. Mọi thành phần nằm trong luồng — không có gì chồng lên nhau.
 
-**FigJam:** plugin chạy trong FigJam (`editorType` gồm `figma`, `figjam`, `slides`; sửa manifest ⇒ import lại plugin). Trên board FigJam, `render_tree`/`update_nodes` dùng FigJam types (`sticky`, `shape`, `connector`, `code`, `table`); các tool Design-only (prototype, dev-mode, variables/styles) từ chối với message rõ ràng. Chi tiết: mục J trong `TESTING.md`.
+**FigJam:** plugin chạy trong FigJam (`editorType` gồm `figma`, `figjam`, `slides`; sửa manifest ⇒ import lại plugin). Trên board FigJam, `render_tree`/`update_nodes` dùng FigJam types (`sticky`, `shape`, `connector`, `code`, `table`); 13 tool Design-only (variables, styles, tokens, component set, prototype, dev-mode, `stress_test`, `render_foundations`, `get_design_system`, `search_design_system`) từ chối với message rõ ràng. Chi tiết: mục J trong `TESTING.md` và `DESIGN_ONLY_TOOLS` trong `src/shared/figjam.ts`.
 
 **Figma Slides:** agent đọc và dựng slide trong deck Slides. 7 tool chỉ dành cho Design bị từ chối (`set_interactions`, `annotate`, `set_dev_status`, `bind_variables`, `create_component_set`, `stress_test`, `render_foundations`); variables, styles và token (`create_variables`, `create_styles`, `import_tokens`, `export_tokens`, `get_design_system`, `search_design_system`) vẫn dùng được. Chi tiết: `DESIGN_ONLY_TOOLS` / `SLIDES_DESIGN_ONLY_TOOLS` trong `src/shared/figjam.ts`.
 

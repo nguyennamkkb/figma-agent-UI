@@ -7,15 +7,11 @@
 - figma-tool: trang HTML tĩnh — bấm chip ra 1 câu prompt chuẩn để sửa màn Figma theo mức L1–L4, kèm thư viện prompt mẫu theo màn
 - Người mới dán prompt là hình dung được kết quả; mẫu đã test xong mới gom thành công cụ chọn nhanh
 
-## Waiting
-
-- ⏸ **Q-34** P1 Cập nhật Excel demo-seminar với target Figma sau khi user duyệt — on user
-
 ## Memory
 
 - 📌 **M-3** P1 figma-tool có 6 chế độ: Sửa màn (figma-ui-flow), Redesign app, Clone visual, Vẽ từ ảnh, Ads board, Lottie — mỗi chế độ ra lệnh skill chuẩn + mẫu riêng (MODES trong figma-tool.html)
 - 📌 **M-2** P1 figma-tool: mỗi màn/loại phải có đủ 4 mẫu L1–L4 trong SAMPLES; Màn/loại luôn ở trên cùng, Link là khối riêng
-- · **M-4** P1 sửa lại trả lời. đưa phần dán vào thêm vào luôn mục 10
+- · **M-5** P1 huong-dan-su-dung-figma-agent.pptx (Downloads, 19/11) lỗi thời: ghi plugin 1.6.10 trong khi repo 1.6.35; gọi token là 'mã kết nối'; app-redesign mặc định L3 cho sibling, không phải L2
 
 ## Lessons
 
@@ -31,15 +27,15 @@
 
 ## Recently closed
 
-- ✅ **Q-46** Sửa màn: bỏ chọn loại màn, tự bật Đọc hiểu — figma-tool.html: bấm lại chip Màn / loại để clear screen, tự bật Đọc hiểu chức năng; hint + seminar doc; browser test screen='' understand=true, prompt có clause đọc hiểu, errors=0
-- ✅ **Q-47** Kịch bản demo theo flow 5 bước + 2 module, bỏ PREP — demo-script.csv: 25 dòng B1→M7 + EVAL/FALLBACK, không PREP; demo-seminar.xlsx sheet Kịch bản demo 26 rows, 4 sheet parse OK, unzip OK; flow-seminar status/checklist cập nhật
-- ✅ **Q-48** B1: vẽ mẫu trong ảnh, frame mới bên phải ảnh mẫu — demo-script.csv: B1 chốt option 2, màn đích 'Frame mới bên phải ảnh mẫu', không sửa Home; flow-seminar output/criteria/error khớp; xlsx rebuild 26 rows, không còn 'cạnh Home', unzip/XML OK
-- ✅ **Q-49** Học cách tạo thẻ Hot/New trên màn có icon chức năng nhỏ (2 node AI Body F2 36191-46103, 36191-46108) — Đã đọc 2 node, ghi recipe vào emotion-and-icons.md (repo + ~/.claude), báo user
-- ✅ **Q-50** figma-tool: them o Yeu cau ve cho Ads board (one/all) — Da them field Yeu cau ve; Orca prompt /ads-board V2.0.0 + noi dung yeu cau; CSV 26 dong x 10 cot, khong con 3 cot da xoa
-- ✅ **Q-51** demo-script.csv: them M8 sua tieu tiet theo mau moi — CSV 28 dong x 10 cot; M8 2 dong; khong con 3 cot da xoa; Excel khong doi
-- ✅ **Q-52** demo-script.csv: chuyen M6/M7/B5 sang cac buoc danh so — CSV 28 dong x 10 cot; 6 dong hanh dong da danh so; Excel khong doi
-- ✅ **Q-53** demo-script.csv: xoa 4 cot Tieu chi, Man dich, Node, Ten man — CSV 28 dong x 6 cot; 4 cot da xoa; Excel khong doi
-- ✅ **Q-54** demo-script.csv: xoa cot Prototype — CSV 28 dong x 5 cot; cot Prototype da xoa; Excel khong doi
-- ✅ **Q-55** demo-script.csv: M6 chuyen sang hoc va ve lai — M6.1 'Hoc va ve lai visual phuc tap'; M6.2 'Kiem tra ban ve lai'; CSV 28x5
-- ✅ **Q-56** demo-script.csv: M6 nhan frame co san hoac anh — M6.1 'Anh / link dan anh reference hoac link frame Figma'; CSV 28x5; Excel khong doi
-- ✅ **Q-57** gop-y-flow.csv: doi sang form gop y tu nhien — CSV 12 dong x 5 cot; header cau hoi tu nhien; vi du o cuoi; Excel khong doi
+- ⏹ **Q-34** Cập nhật Excel demo-seminar với target Figma sau khi user duyệt — demo-script da bo cot Node Figma; khong con target Figma de cap nhat
+- ✅ **Q-58** gop-y-flow.csv: doi sang gop y tu do — CSV 13 dong x 2 cot; header Phan/Gop y cua ban; 4 dong trong
+- ✅ **Q-59** gop-y-flow.csv: bo cot Phan — CSV 13 dong x 1 cot; header Gop y cua ban; 12 dong trong
+- ✅ **Q-60** Gop y + demo-script vao demo-seminar.xlsx — Workbook 2 sheet; Kich ban demo 28 dong, Gop y 13 dong; XML parse + QuickLook thumbnail OK
+- ✅ **Q-61** So sánh huong-dan-su-dung-figma-agent với công nghệ/giải pháp hiện tại (skill, figma-tool, MCP) — lead tổng hợp — 2 scout (GuideAudit 24 slide vs repo; TechLandscape official Figma MCP/skills) + lead đối chiếu trực tiếp: 36 tool, package 1.6.35, manifest slides, figma-tool 6 mode; báo cáo khớp/lệch/lỗi thời kèm file:line
+- ✅ **Q-62** Đọc hiểu dự án figma-agent-UI và đọc figma-agent huong-dan-su-dung-figma-agent — Đã đọc README.md, CLAUDE.md, package.json, cấu trúc src/ của figma-agent-UI và toàn bộ 24 slide trong file Figma Slides huong-dan-su-dung-figma-agent (id 0:3)
+- ✅ **Q-63** Lập kế hoạch cập nhật slide Figma huong-dan-su-dung-figma-agent theo đúng chức năng figma-agent-UI — Đã cập nhật deck Figma Slides huong-dan-su-dung-figma-agent từ 24 → 28 slide chuẩn chỉnh: sửa 20 nội dung cũ/lỗi chính tả, mở rộng Slide 15 (fx) & bảng Slide 23 (7 lệnh), thêm 4 slide mới kèm 4 minh hoạ 3D clay đồng bộ (09 figma-tool, 13 screen-from-image, 16 lottie-motion, 20 tri thức & unslop), đánh số lại 01/28 → 28/28 và kiểm tra screenshot
+- ✅ **Q-64** Dùng subagent rà soát lại dự án figma-agent-UI và đối chiếu deck 28 slide để tìm thiếu/thừa/sai lệch — 2 subagent (Repo Consistency Auditor + Deck Parity QA Auditor) đã rà soát toàn bộ repo figma-agent-UI và đối chiếu 28 slide huong-dan-su-dung-figma-agent; đã tổng hợp đầy đủ thiếu/thừa/sai lệch/ưu tiên P0–P2
+- ✅ **Q-65** Sửa toàn bộ lỗi P0/P1/P2 trên deck Figma (28→29 slide) và đồng bộ README.md/CLAUDE.md — Đã sửa toàn bộ P0/P1/P2 trên Figma (18 text edits, thêm Slide 28 Nâng cấp & xử lý lỗi nhanh, sắp xếp lại 27→28→29, sửa line ≤ 500 KB Slide 16, đánh số 01/29→29/29, screenshot sạch) và cập nhật README.md + CLAUDE.md khớp 36 tool & 11 skill
+- ✅ **Q-66** Convert Figma node 2-90 (mobile-universal) sang screen editable bằng screen-from-image — Frame 11:2148 360x800 trong mobile-universal, screenshot scale2 đối chiếu ref 2:90 khớp cấu trúc/chữ/màu; mascot tạo bằng gemini-image-mcp + remove_bg; select_nodes đã chọn màn mới
+- ✅ **Q-67** Convert Figma node 2-85 (uilane--temu-01) sang screen editable 360x800 bằng screen-from-image — Frame 11:2236 360x800 SCR-02 Temu spin-wheel trong mobile-universal; screenshot scale2 sau fix đối chiếu ref 2:85 khớp wheel/banner/CTA/legal; select_nodes đã chọn
+- ⏹ **Q-68** SCR-02 Temu: nền blur lớp ảnh chồng nhau + polish popup — User chon xoa han SCR-02 Temu (bỏ)
