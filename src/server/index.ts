@@ -7,6 +7,7 @@ import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { ListToolsRequestSchema, type ListToolsResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { DEFAULT_PORT, DEFAULT_PORT_RANGE, PROTOCOL_VERSION } from '../shared/protocol';
 import * as S from '../shared/schemas';
@@ -28,6 +29,7 @@ import {
 } from '../shared/snapshot';
 import sharp from 'sharp';
 import { Bridge, PluginError } from './bridge';
+import { compactSchema } from './schema-compact';
 import { inlineImages } from './images';
 import { openFileCommand, tokenCopyHint } from './setup-lib';
 
@@ -901,7 +903,27 @@ function writePortFile(actualPort: number) {
   renameSync(tmp, target);
 }
 
+type RawRequestHandler = (request: unknown, extra: unknown) => Promise<ListToolsResult>;
+
+function compactToolList() {
+  const handlers = (server.server as unknown as { _requestHandlers: Map<string, RawRequestHandler> })._requestHandlers;
+  const listTools = handlers.get('tools/list');
+  if (!listTools) return;
+  server.server.setRequestHandler(ListToolsRequestSchema, async (request: unknown, extra: unknown) => {
+    const result = await listTools(request, extra);
+    const tools: ListToolsResult['tools'] = result.tools;
+    return {
+      ...result,
+      tools: tools.map((t: ListToolsResult['tools'][number]) => ({
+        ...t,
+        inputSchema: compactSchema(t.inputSchema) as typeof t.inputSchema,
+      })),
+    };
+  });
+}
+
 async function main() {
+  compactToolList();
   await bridge.start();
   log(`token: ${token}  (stored in ~/.figma-agent/token, override with FIGMA_AGENT_TOKEN)`);
   log(`copy the token: ${tokenCopyHint(process.platform)}`);

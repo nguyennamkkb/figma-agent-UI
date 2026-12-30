@@ -28,7 +28,6 @@
 ## Recently closed
 
 - ⏹ **Q-34** Cập nhật Excel demo-seminar với target Figma sau khi user duyệt — demo-script da bo cot Node Figma; khong con target Figma de cap nhat
-- ✅ **Q-58** gop-y-flow.csv: doi sang gop y tu do — CSV 13 dong x 2 cot; header Phan/Gop y cua ban; 4 dong trong
 - ✅ **Q-59** gop-y-flow.csv: bo cot Phan — CSV 13 dong x 1 cot; header Gop y cua ban; 12 dong trong
 - ✅ **Q-60** Gop y + demo-script vao demo-seminar.xlsx — Workbook 2 sheet; Kich ban demo 28 dong, Gop y 13 dong; XML parse + QuickLook thumbnail OK
 - ✅ **Q-61** So sánh huong-dan-su-dung-figma-agent với công nghệ/giải pháp hiện tại (skill, figma-tool, MCP) — lead tổng hợp — 2 scout (GuideAudit 24 slide vs repo; TechLandscape official Figma MCP/skills) + lead đối chiếu trực tiếp: 36 tool, package 1.6.35, manifest slides, figma-tool 6 mode; báo cáo khớp/lệch/lỗi thời kèm file:line
@@ -39,3 +38,4 @@
 - ✅ **Q-66** Convert Figma node 2-90 (mobile-universal) sang screen editable bằng screen-from-image — Frame 11:2148 360x800 trong mobile-universal, screenshot scale2 đối chiếu ref 2:90 khớp cấu trúc/chữ/màu; mascot tạo bằng gemini-image-mcp + remove_bg; select_nodes đã chọn màn mới
 - ✅ **Q-67** Convert Figma node 2-85 (uilane--temu-01) sang screen editable 360x800 bằng screen-from-image — Frame 11:2236 360x800 SCR-02 Temu spin-wheel trong mobile-universal; screenshot scale2 sau fix đối chiếu ref 2:85 khớp wheel/banner/CTA/legal; select_nodes đã chọn
 - ⏹ **Q-68** SCR-02 Temu: nền blur lớp ảnh chồng nhau + polish popup — User chon xoa han SCR-02 Temu (bỏ)
+- ✅ **Q-69** Commit thay đổi local rồi pull origin/dev — merge origin/dev 1.6.36 vào 1.6.37; typecheck/lint sạch; 304 tests pass; chưa push

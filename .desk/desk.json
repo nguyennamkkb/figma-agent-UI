@@ -1,7 +1,7 @@
 {
   "version": 2,
   "seq": {
-    "Q": 68,
+    "Q": 69,
     "M": 5,
     "L": 9,
     "P": 0
@@ -150,37 +150,6 @@
       "uses": 2,
       "text": "Kiến thức lưu vào skill phải chia sẻ được: không nêu tên app/file/node id nguồn học, chỉ ghi kỹ thuật chung",
       "seen": 1
-    },
-    {
-      "id": "Q-58",
-      "kind": "task",
-      "created": "2026-12-03",
-      "last": "2026-12-03",
-      "uses": 1,
-      "status": "done",
-      "prio": "P1",
-      "text": "gop-y-flow.csv: doi sang gop y tu do",
-      "done": "CSV 13x2; chi con Phan + Gop y cua ban; 4 dong trong; khong nhap Excel",
-      "history": [
-        {
-          "at": "2026-12-03T09:51:10Z",
-          "status": "todo",
-          "note": "added"
-        },
-        {
-          "at": "2026-12-03T09:51:10Z",
-          "status": "doing",
-          "note": "started"
-        },
-        {
-          "at": "2026-12-03T09:51:10Z",
-          "status": "done",
-          "note": "CSV 13 dong x 2 cot; header Phan/Gop y cua ban; 4 dong trong"
-        }
-      ],
-      "proof": "CSV 13 dong x 2 cot; header Phan/Gop y cua ban; 4 dong trong",
-      "closed": "2026-12-03",
-      "archived": "2026-12-03"
     },
     {
       "id": "Q-59",
@@ -510,8 +479,39 @@
       "why": "User chon xoa han SCR-02 Temu (bỏ)",
       "closed": "2026-12-24",
       "archived": "2026-12-24"
+    },
+    {
+      "id": "Q-69",
+      "kind": "task",
+      "created": "2026-12-30",
+      "last": "2026-12-30",
+      "uses": 1,
+      "status": "done",
+      "prio": "P2",
+      "text": "Commit thay đổi local rồi pull origin/dev",
+      "done": "merge xong, test pass",
+      "history": [
+        {
+          "at": "2026-12-30T01:40:07Z",
+          "status": "todo",
+          "note": "added"
+        },
+        {
+          "at": "2026-12-30T01:40:07Z",
+          "status": "doing",
+          "note": "started"
+        },
+        {
+          "at": "2026-12-30T01:40:07Z",
+          "status": "done",
+          "note": "merge origin/dev 1.6.36 vào 1.6.37; typecheck/lint sạch; 304 tests pass; chưa push"
+        }
+      ],
+      "proof": "merge origin/dev 1.6.36 vào 1.6.37; typecheck/lint sạch; 304 tests pass; chưa push",
+      "closed": "2026-12-30",
+      "archived": "2026-12-30"
     }
   ],
   "leases": {},
-  "updated": "2026-12-24T06:46:49Z"
+  "updated": "2026-12-30T01:40:07Z"
 }
